@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WK13 — Authentication & Session | Politap IFK1317</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css">
+<style>
+:root{--pb:#1a5276;--pd:#0e2b3d;--pg:#f1c40f;--pl:#2980b9;}
+.reveal{font-family:'Segoe UI',sans-serif}
+section{text-align:left;padding:40px 60px}
+.center-slide{text-align:center}
+h1,h2{color:var(--pb);font-weight:800}h3{color:var(--pd)}
+ul{font-size:.85em}li{margin-bottom:.35em}
+code{background:#f4f4f4;padding:2px 6px;border-radius:4px;color:#c0392b;font-size:.85em}
+.cd{display:block;background:#1e1e1e;color:#d4d4d4;padding:15px;border-radius:8px;margin:10px 0;font-size:.6em;line-height:1.5}
+.bx{background:#eaf2f8;border-left:4px solid var(--pl);padding:15px 20px;border-radius:0 8px 8px 0;margin:15px 0;font-size:.8em}
+.gl{background:#fffde7;border-left:4px solid #f39c12;padding:15px 20px;border-radius:0 8px 8px 0;margin:15px 0;font-size:.8em}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.agenda-item{display:flex;gap:12px;align-items:center;margin-bottom:12px;font-size:.85em}
+.agenda-num{background:var(--pb);color:#fff;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8em;flex-shrink:0}
+.tag{display:inline-block;padding:2px 10px;border-radius:20px;font-size:.7em;font-weight:600;margin-right:5px}
+.tag-b{background:#eaf2f8;color:var(--pb)}.tag-g{background:#e8f8f5;color:#1a8a5c}.tag-r{background:#fdedec;color:#c0392b}
+</style></head>
+<body><div class="reveal"><div class="slides">
+
+<!-- SLIDE 1: COVER -->
+<section class="center-slide" data-background-color="#f8f9fa">
+  <p style="font-size:2em;margin-bottom:0">🔐</p>
+  <h1 style="font-size:2.8em;font-weight:900;color:var(--pb);line-height:1.1">USER AUTHENTICATION</h1>
+  <p style="font-size:1.3em;color:var(--pd);margin-top:.5em">Login, Logout, & Session Management</p>
+  <p style="color:#666;font-size:.8em;margin-top:2em">Pertemuan 13 — IFK1317 Desain dan Pemrograman Web 1<br>Politeknik Negeri Ketapang (POLITAP)</p>
+</section>
+
+<!-- SLIDE 2: AGENDA -->
+<section>
+  <h2>📋 Agenda</h2>
+  <div class="agenda-item"><span class="agenda-num">1</span> Session — State Management di PHP</div>
+  <div class="agenda-item"><span class="agenda-num">2</span> Password Hashing — password_hash & verify</div>
+  <div class="agenda-item"><span class="agenda-num">3</span> Register — Daftar Akun Baru</div>
+  <div class="agenda-item"><span class="agenda-num">4</span> Login — Form & Verifikasi</div>
+  <div class="agenda-item"><span class="agenda-num">5</span> auth.php — Protected Pages Pattern</div>
+  <div class="agenda-item"><span class="agenda-num">6</span> Logout — Destroy Session</div>
+  <div class="agenda-item"><span class="agenda-num">7</span> Pengayaan 2026: Passkeys & OAuth2.1</div>
+</section>
+
+<!-- SLIDE 3: MENGAPA AUTH? -->
+<section>
+  <h2>🤔 Mengapa Butuh Autentikasi?</h2>
+  <div class="g2">
+    <div>
+      <h3><span class="tag tag-r">Tanpa Auth</span></h3>
+      <ul>
+        <li>Semua orang bisa akses semua data</li>
+        <li>Semua orang bisa hapus data</li>
+        <li>Tidak ada jejak siapa yang melakukan apa</li>
+      </ul>
+    </div>
+    <div>
+      <h3><span class="tag tag-g">Dengan Auth</span></h3>
+      <ul>
+        <li>Hanya user terdaftar yang bisa login</li>
+        <li>Data diproteksi per user</li>
+        <li>Audit trail untuk setiap aksi</li>
+      </ul>
+    </div>
+  </div>
+  <div class="bx"><strong>Authentication</strong> = "Siapa kamu?" &nbsp;|&nbsp; <strong>Authorization</strong> = "Apa yang boleh kamu lakukan?" (W14)</div>
+</section>
+
+<!-- SLIDE 4: SESSION -->
+<section>
+  <h2>🍪 Session di PHP</h2>
+  <code class="cd"><?php<br>session_start(); // ⚠️ WAJIB di baris pertama! sebelum output apapun<br><br>// Set session data<br>$_SESSION['user_id'] = 42;<br>$_SESSION['nama'] = "Budi Santoso";<br>$_SESSION['role'] = "admin";<br><br>// Baca session<br>echo "Halo, " . $_SESSION['nama'];<br><br>// Cek session<br>if (isset($_SESSION['user_id'])) {<br>  // user sudah login<br>}<br>?></code>
+  <div class="gl">💡 Session disimpan di <strong>server</strong>, browser hanya punya Session ID via cookie.</div>
+</section>
+
+<!-- SLIDE 5: PASSWORD HASHING -->
+<section>
+  <h2>🔑 Password Hashing</h2>
+  <div class="g2">
+    <div>
+      <h3>Hash (saat register)</h3>
+      <code class="cd">$hash = password_hash(<br>  "rahasia123",<br>  PASSWORD_DEFAULT  // bcrypt<br>);<br>// Output: $2y$10$X4kV9...<br>// Simpan $hash ke DB</code>
+    </div>
+    <div>
+      <h3>Verify (saat login)</h3>
+      <code class="cd">$stmt = $pdo->prepare(<br>  "SELECT * FROM users WHERE email=?"<br>);<br>$stmt->execute([$email]);<br>$user = $stmt->fetch();<br><br>if ($user && password_verify(<br>  $input_password,<br>  $user['password']<br>)) {<br>  // Login berhasil!<br>}</code>
+    </div>
+  </div>
+  <div class="bx">🚫 <strong>JANGAN PERNAH</strong> simpan password plain text! <br>🚫 <strong>JANGAN</strong> <code>md5()</code> atau <code>sha1()</code> — sudah tidak aman!</div>
+</section>
+
+<!-- SLIDE 6: REGISTER -->
+<section>
+  <h2>📝 Register — Daftar Akun Baru</h2>
+  <code class="cd"><?php<br>if ($_SERVER['REQUEST_METHOD'] === 'POST') {<br>  $nama = trim($_POST['nama']);<br>  $email = filter_var($_POST['email'], FILTER_SANITIZE_EMAIL);<br>  $password = password_hash($_POST['password'], PASSWORD_DEFAULT);<br><br>  // Cek email duplikat<br>  $check = $pdo->prepare("SELECT id FROM users WHERE email=?");<br>  $check->execute([$email]);<br>  if ($check->fetch()) {<br>    $error = "Email sudah terdaftar!";<br>  } else {<br>    $stmt = $pdo->prepare("INSERT INTO users (nama,email,password) VALUES (?,?,?)");<br>    $stmt->execute([$nama, $email, $password]);<br>    header("Location: login.php");<br>  }<br>}<br>?></code>
+</section>
+
+<!-- SLIDE 7: LOGIN -->
+<section>
+  <h2>🔑 Login — Verifikasi & Session</h2>
+  <code class="cd"><?php<br>session_start();<br>if ($_SERVER['REQUEST_METHOD'] === 'POST') {<br>  $stmt = $pdo->prepare("SELECT * FROM users WHERE email=?");<br>  $stmt->execute([$_POST['email']]);<br>  $user = $stmt->fetch();<br><br>  if ($user && password_verify($_POST['password'], $user['password'])) {<br>    $_SESSION['user_id'] = $user['id'];<br>    $_SESSION['nama']    = $user['nama'];<br>    $_SESSION['role']    = $user['role'];<br>    header("Location: dashboard.php");<br>    exit();<br>  } else {<br>    $error = "Email atau password salah!";<br>  }<br>}<br>?></code>
+</section>
+
+<!-- SLIDE 8: AUTH.PHP -->
+<section>
+  <h2>🛡️ auth.php — Pattern Halaman Terproteksi</h2>
+  <code class="cd"><?php<br>// auth.php — save di folder terpisah, require di semua halaman<br>session_start();<br><br>if (!isset($_SESSION['user_id'])) {<br>  header("Location: login.php");<br>  exit();<br>}<br><br>function isLogin() {<br>  return isset($_SESSION['user_id']);<br>}<br>?></code>
+  <code class="cd" style="margin-top:10px">// Di setiap halaman terproteksi:<br>require __DIR__ . '/../config.php';<br>require __DIR__ . '/../auth.php';<br>echo "Selamat datang, " . htmlspecialchars($_SESSION['nama']);</code>
+</section>
+
+<!-- SLIDE 9: LOGOUT -->
+<section>
+  <h2>🚪 Logout — Hapus Session</h2>
+  <code class="cd"><?php<br>// logout.php<br>session_start();<br>session_unset();    // Hapus semua session data<br>session_destroy();  // Hapus session<br>header("Location: login.php");<br>exit();<br>?></code>
+  <div class="g2" style="margin-top:15px">
+    <div class="bx">
+      <strong>session_unset()</strong> → hapus isi <code>$_SESSION</code><br>
+      <strong>session_destroy()</strong> → hapus file session di server
+    </div>
+    <div class="gl">
+      💡 Praktik: Setelah <code>session_regenerate_id(true)</code> setelah login untuk cegah <strong>session fixation</strong>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 10: PENGAYAAN 2026 -->
+<section>
+  <h2>🚀 Pengayaan: Beyond Passwords</h2>
+  <div class="g2">
+    <div>
+      <span class="tag tag-b">Passkeys / WebAuthn</span>
+      <p style="font-size:.8em">Login tanpa password. Biometric (fingerprint/face). <strong>Phishing-resistant</strong>. Apple, Google, Microsoft sudah support.</p>
+      <span class="tag tag-g">OAuth 2.1</span>
+      <p style="font-size:.8em">Login dengan Google/GitHub. Standar baru menggantikan OAuth 2.0.</p>
+    </div>
+    <div>
+      <span class="tag tag-r">JWT (JSON Web Token)</span>
+      <p style="font-size:.8em">Stateless auth untuk API. Token ditandatangani, bisa diverifikasi tanpa DB lookup.</p>
+    </div>
+  </div>
+  <div class="gl">💡 Konsep session tetap relevan! Passkeys menggantikan <strong>cara input</strong>, bukan konsep "siapa kamu".</div>
+</section>
+
+<!-- SLIDE 11: CLOSING -->
+<section class="center-slide" data-background-color="#0e2b3d" data-background-opacity="0.9">
+  <p style="font-size:3em">🔐</p>
+  <h1 style="color:#fff;font-size:2em">Praktikum</h1>
+  <p style="color:var(--pg);font-size:1.1em">Integrasikan Autentikasi ke Proyek</p>
+  <ul style="color:#aaa;font-size:.8em;list-style:none;text-align:center">
+    <li>✅ Tabel users + password hashing</li>
+    <li>✅ register.php + login.php + logout.php</li>
+    <li>✅ auth.php untuk proteksi halaman</li>
+    <li>✅ CRUD hanya untuk user ter-login</li>
+    <li>✅ Navbar tampilkan status login</li>
+  </ul>
+  <p style="color:#aaa;font-size:.7em;margin-top:2em">POLITAP IFK1317 — DPW 1</p>
+</section>
+
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script>Reveal.initialize({hash:true,slideNumber:true,transition:'slide',center:false});</script>
+</body></html>

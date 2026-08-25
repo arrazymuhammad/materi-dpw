@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<!-- Proyek Referensi Dosen — Kedai Kopi Nusantara — Minggu 5 (multi-halaman + pola desain) -->
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kedai Kopi Nusantara — Menu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#6f4e37',
+            secondary: '#c9a876',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100">
+
+  <a href="#konten-utama" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 bg-primary text-white px-4 py-2 rounded-lg z-50">Lompat ke konten utama</a>
+
+  <header class="bg-primary dark:bg-gray-800 text-white p-4 md:p-6 relative">
+    <div class="max-w-4xl mx-auto flex justify-between items-center">
+      <p class="text-xl font-bold m-0">Kedai Kopi Nusantara</p>
+
+      <div class="flex items-center gap-3">
+        <button id="btn-dark-mode" aria-label="Ganti tema gelap/terang" class="text-xl">🌙</button>
+        <button id="btn-menu-mobile" aria-label="Buka menu navigasi" aria-expanded="false" class="md:hidden text-2xl">☰</button>
+
+        <nav id="nav-menu" aria-label="Navigasi utama" class="hidden md:block absolute md:static top-16 left-0 right-0 bg-primary dark:bg-gray-800 md:bg-transparent p-4 md:p-0">
+          <ul class="list-none m-0 p-0 flex flex-col md:flex-row gap-2 md:gap-4">
+            <li><a href="index.html" class="text-white no-underline hover:underline block py-2 md:py-0">Beranda</a></li>
+            <li><a href="katalog.html" class="text-white no-underline hover:underline block py-2 md:py-0">Menu</a></li>
+            <li><a href="tentang.html" class="text-white no-underline hover:underline block py-2 md:py-0">Tentang</a></li>
+            <li><a href="kontak.html" class="text-white no-underline hover:underline block py-2 md:py-0">Kontak</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="konten-utama" class="max-w-4xl mx-auto px-4 py-8 md:py-12">
+
+    <section class="mb-12">
+      <h1 class="text-2xl md:text-4xl font-bold text-primary dark:text-secondary mb-4">Menu Kami</h1>
+      <p class="text-gray-700 dark:text-gray-300">Semua menu kopi dan non-kopi favorit pelanggan Kedai Kopi Nusantara.</p>
+    </section>
+
+    <section class="mb-12">
+      <div class="flex flex-col md:flex-row gap-4 mb-4">
+        <input type="search" id="search-produk" placeholder="Cari produk..." class="w-full max-w-md border border-gray-300 dark:border-gray-600 dark:bg-gray-800 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-primary">
+        <select id="sort-harga" class="border border-gray-300 dark:border-gray-600 dark:bg-gray-800 rounded-lg p-2">
+          <option value="default">Urutkan</option>
+          <option value="termurah">Harga: Termurah</option>
+          <option value="termahal">Harga: Termahal</option>
+        </select>
+      </div>
+
+      <div class="flex flex-wrap gap-2 mb-6">
+        <button class="filter-btn active px-4 py-2 rounded-full bg-primary text-white" data-kategori="semua">Semua</button>
+        <button class="filter-btn px-4 py-2 rounded-full bg-gray-200 dark:bg-gray-700" data-kategori="Kopi Susu">Kopi Susu</button>
+        <button class="filter-btn px-4 py-2 rounded-full bg-gray-200 dark:bg-gray-700" data-kategori="Kopi Hitam">Kopi Hitam</button>
+        <button class="filter-btn px-4 py-2 rounded-full bg-gray-200 dark:bg-gray-700" data-kategori="Non-Kopi">Non-Kopi</button>
+        <button class="filter-btn px-4 py-2 rounded-full bg-gray-200 dark:bg-gray-700" data-kategori="Snack">Snack</button>
+      </div>
+
+      <div id="katalog-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Produk dirender otomatis lewat assets/js/main.js dari assets/data/produk.json -->
+      </div>
+    </section>
+
+    <section>
+      <h2 class="text-2xl font-semibold mb-4">Ringkasan Harga</h2>
+      <table class="w-full border-collapse">
+        <caption class="text-left font-semibold mb-2">Daftar Harga Menu Kedai Kopi Nusantara</caption>
+        <thead>
+          <tr>
+            <th scope="col" class="bg-primary text-white text-left p-2">Menu</th>
+            <th scope="col" class="bg-primary text-white text-left p-2">Kategori</th>
+            <th scope="col" class="bg-primary text-white text-left p-2">Harga</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row" class="text-left p-2 border-b border-gray-200 dark:border-gray-700">Kopi Susu Gula Aren</th>
+            <td class="p-2 border-b border-gray-200 dark:border-gray-700">Kopi Susu</td>
+            <td class="p-2 border-b border-gray-200 dark:border-gray-700">Rp 18.000</td>
+          </tr>
+          <tr>
+            <th scope="row" class="text-left p-2 border-b border-gray-200 dark:border-gray-700">Es Kopi Kenangan</th>
+            <td class="p-2 border-b border-gray-200 dark:border-gray-700">Kopi Susu</td>
+            <td class="p-2 border-b border-gray-200 dark:border-gray-700">Rp 20.000</td>
+          </tr>
+          <tr>
+            <th scope="row" class="text-left p-2 border-b border-gray-200 dark:border-gray-700">Americano</th>
+            <td class="p-2 border-b border-gray-200 dark:border-gray-700">Kopi Hitam</td>
+            <td class="p-2 border-b border-gray-200 dark:border-gray-700">Rp 15.000</td>
+          </tr>
+          <tr>
+            <th scope="row" class="text-left p-2 border-b border-gray-200 dark:border-gray-700">Matcha Latte</th>
+            <td class="p-2 border-b border-gray-200 dark:border-gray-700">Non-Kopi</td>
+            <td class="p-2 border-b border-gray-200 dark:border-gray-700">Rp 22.000</td>
+          </tr>
+          <tr>
+            <th scope="row" class="text-left p-2 border-b border-gray-200 dark:border-gray-700">Roti Bakar Coklat</th>
+            <td class="p-2 border-b border-gray-200 dark:border-gray-700">Snack</td>
+            <td class="p-2 border-b border-gray-200 dark:border-gray-700">Rp 12.000</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <div id="modal-galeri" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-xl max-w-md w-full p-6 relative">
+      <button id="btn-tutup-modal" aria-label="Tutup" class="absolute top-3 right-3 text-gray-400 hover:text-gray-700 dark:hover:text-white text-2xl leading-none">&times;</button>
+      <img id="modal-gambar" src="" alt="" class="w-full rounded-lg mb-4">
+      <h2 id="modal-nama" class="text-xl font-bold mb-1"></h2>
+      <p id="modal-harga" class="text-lg text-primary dark:text-secondary"></p>
+    </div>
+  </div>
+
+  <footer class="bg-primary dark:bg-gray-800 text-white pt-12 pb-6 px-4">
+    <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+      <div>
+        <h3 class="font-semibold mb-3">Kedai Kopi Nusantara</h3>
+        <p class="text-sm opacity-80 m-0">Kopi asli Nusantara dengan racikan modern, sejak 2020.</p>
+      </div>
+      <div>
+        <h3 class="font-semibold mb-3">Navigasi</h3>
+        <ul class="list-none p-0 space-y-2 text-sm opacity-80">
+          <li><a href="index.html" class="hover:underline">Beranda</a></li>
+          <li><a href="katalog.html" class="hover:underline">Menu</a></li>
+          <li><a href="tentang.html" class="hover:underline">Tentang</a></li>
+          <li><a href="kontak.html" class="hover:underline">Kontak</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-semibold mb-3">Kontak</h3>
+        <address class="not-italic text-sm opacity-80">
+          <p class="m-0">Jl. Merdeka No. 10, Ketapang</p>
+          <p class="m-0"><a href="tel:081234567890" class="hover:underline">0812-3456-7890</a></p>
+          <p class="m-0"><a href="mailto:halo@kedaikopinusantara.id" class="hover:underline">halo@kedaikopinusantara.id</a></p>
+        </address>
+      </div>
+    </div>
+    <div class="max-w-4xl mx-auto border-t border-white/20 pt-6 text-center text-sm opacity-70">
+      <p class="m-0">&copy; 2026 Kedai Kopi Nusantara. Semua hak dilindungi.</p>
+    </div>
+  </footer>
+
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

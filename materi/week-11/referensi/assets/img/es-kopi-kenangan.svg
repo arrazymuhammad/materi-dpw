@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#a97a4a"/>
+  <circle cx="200" cy="130" r="70" fill="#e4c9a5"/>
+  <text x="200" y="230" font-family="Arial, sans-serif" font-size="22" fill="#ffffff" text-anchor="middle">Es Kopi Kenangan</text>
+  <text x="200" y="260" font-family="Arial, sans-serif" font-size="14" fill="#fbf0e2" text-anchor="middle">Foto placeholder</text>
+</svg>

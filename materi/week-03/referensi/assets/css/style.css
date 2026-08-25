@@ -1,0 +1,220 @@
+/* Kedai Kopi Nusantara — style.css — Minggu 3 (CSS Fundamentals) */
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  /* Warna */
+  --warna-primary: #6f4e37;
+  --warna-secondary: #c9a876;
+  --warna-text: #2d2d2d;
+  --warna-background: #fdfaf6;
+  --warna-putih: #ffffff;
+
+  /* Typography */
+  --font-heading: 'Poppins', Arial, sans-serif;
+  --font-body: 'Inter', Arial, sans-serif;
+
+  /* Spacing */
+  --spasi-xs: 4px;
+  --spasi-sm: 8px;
+  --spasi-md: 16px;
+  --spasi-lg: 32px;
+  --spasi-xl: 64px;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--warna-text);
+  background-color: var(--warna-background);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.container {
+  width: 900px;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 var(--spasi-md);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  line-height: 1.2;
+}
+
+h1 { font-size: 2.5rem; font-weight: 700; }
+h2 { font-size: 2rem; font-weight: 600; margin-top: var(--spasi-lg); }
+h3 { font-size: 1.25rem; font-weight: 600; }
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--warna-primary);
+  color: white;
+  padding: var(--spasi-sm) var(--spasi-md);
+  z-index: 100;
+}
+
+.skip-link:focus {
+  left: var(--spasi-sm);
+  top: var(--spasi-sm);
+}
+
+header {
+  background-color: var(--warna-primary);
+  color: var(--warna-putih);
+  padding: var(--spasi-md) var(--spasi-lg);
+}
+
+header p {
+  margin: 0 0 var(--spasi-sm) 0;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: var(--spasi-md);
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--warna-putih);
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: var(--spasi-lg) var(--spasi-md);
+}
+
+section {
+  margin-bottom: var(--spasi-lg);
+}
+
+article {
+  padding: var(--spasi-md);
+  border: 1px solid #e0d5c8;
+  border-radius: 6px;
+  margin-bottom: var(--spasi-md);
+  background-color: var(--warna-putih);
+}
+
+article img {
+  border-radius: 4px;
+  max-width: 100%;
+  height: auto;
+}
+
+blockquote {
+  margin: var(--spasi-md) 0;
+  padding-left: var(--spasi-md);
+  border-left: 3px solid var(--warna-secondary);
+  color: #5a5a5a;
+  font-style: italic;
+}
+
+aside {
+  background-color: #fff3cd;
+  border: 1px solid #ffe69c;
+  border-radius: 6px;
+  padding: var(--spasi-md);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: var(--spasi-md) 0;
+}
+
+caption {
+  text-align: left;
+  font-weight: 600;
+  margin-bottom: var(--spasi-sm);
+}
+
+th, td {
+  padding: var(--spasi-sm);
+  text-align: left;
+  border-bottom: 1px solid #e0d5c8;
+}
+
+th {
+  background-color: var(--warna-primary);
+  color: white;
+}
+
+label {
+  font-weight: 600;
+  display: inline-block;
+  margin-bottom: var(--spasi-xs);
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: var(--spasi-sm);
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: 2px solid var(--warna-primary);
+  border-color: var(--warna-primary);
+}
+
+fieldset {
+  border: 1px solid #e0d5c8;
+  border-radius: 4px;
+  padding: var(--spasi-md);
+  margin: var(--spasi-md) 0;
+}
+
+legend {
+  font-weight: 600;
+  padding: 0 var(--spasi-xs);
+}
+
+button {
+  display: inline-block;
+  background-color: var(--warna-primary);
+  color: white;
+  padding: var(--spasi-sm) var(--spasi-md);
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+button:hover {
+  background-color: var(--warna-secondary);
+}
+
+button:focus {
+  outline: 3px solid var(--warna-secondary);
+  outline-offset: 2px;
+}
+
+footer {
+  background-color: var(--warna-primary);
+  color: var(--warna-putih);
+  padding: var(--spasi-lg) var(--spasi-md);
+  text-align: center;
+}
+
+footer a {
+  color: var(--warna-secondary);
+}

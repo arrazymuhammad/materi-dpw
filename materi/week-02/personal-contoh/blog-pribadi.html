@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<!-- Contoh Project Personal (warm-up, tidak dinilai) — hasil akhir Minggu 2 -->
+<!-- Ini CONTOH tujuan akhir, bukan template untuk disalin persis - isi punya kalian sendiri -->
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog Pribadi — Ahmad Fauzi</title>
+</head>
+<body>
+
+  <a href="#konten-utama" class="skip-link">Lompat ke konten utama</a>
+
+  <header>
+    <h1>Blog Ahmad Fauzi</h1>
+    <nav aria-label="Navigasi utama">
+      <a href="#tentang-saya">Tentang</a>
+      <a href="#hobi">Hobi</a>
+      <a href="#skill">Skill</a>
+      <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub Saya</a>
+    </nav>
+  </header>
+
+  <main id="konten-utama">
+
+    <section id="tentang-saya">
+      <h2>Tentang Saya</h2>
+      <p>Saya mahasiswa Teknologi Informasi POLITAP semester 1, sedang belajar web development lewat mata kuliah Desain dan Pemrograman Web 1.</p>
+      <figure>
+        <img src="../referensi/assets/img/kopi-susu-gula-aren.svg" alt="Ilustrasi placeholder — nanti diganti foto profil asli" width="200">
+        <figcaption>Ahmad Fauzi — Mahasiswa TI POLITAP (foto placeholder, ganti dengan foto asli)</figcaption>
+      </figure>
+      <blockquote>Coding itu seperti menyusun puzzle — <em>menyenangkan</em> begitu potongannya ketemu.</blockquote>
+    </section>
+
+    <section id="hobi">
+      <h2>Hobi</h2>
+      <article>
+        <h3>Fotografi</h3>
+        <p>Suka motret pemandangan sekitar Ketapang, terutama <strong>saat matahari terbenam</strong> di tepi sungai.</p>
+      </article>
+      <article>
+        <h3>Coding</h3>
+        <p>Baru mulai belajar HTML minggu ini — targetnya semester ini bisa bikin website UMKM sendiri dari nol.</p>
+      </article>
+      <ul>
+        <li>Fotografi landscape</li>
+        <li>Ngoding HTML/CSS</li>
+        <li>Main badminton tiap Minggu pagi</li>
+      </ul>
+    </section>
+
+    <section id="skill">
+      <h2>Skill yang Sedang Dipelajari</h2>
+      <table>
+        <caption>Progress Belajar Ahmad Fauzi — DPW1</caption>
+        <thead>
+          <tr>
+            <th scope="col">Skill</th>
+            <th scope="col">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">HTML5 Semantic</th>
+            <td>Sedang belajar (Minggu 2)</td>
+          </tr>
+          <tr>
+            <th scope="row">CSS</th>
+            <td>Belum mulai (mulai Minggu 3)</td>
+          </tr>
+          <tr>
+            <th scope="row">JavaScript</th>
+            <td>Belum mulai (mulai Minggu 7)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <aside>
+      <p>Sedang belajar: HTML5 Semantic Markup, Forms &amp; Accessibility (Minggu 2, DPW1)</p>
+    </aside>
+
+    <section>
+      <h2>Tinggalkan Komentar</h2>
+      <form action="#" method="POST">
+        <p>
+          <label for="nama-komentar">Nama</label><br>
+          <input type="text" id="nama-komentar" name="nama" required minlength="3" placeholder="contoh: Budi Santoso">
+        </p>
+
+        <p>
+          <label for="komentar">Komentar</label><br>
+          <textarea id="komentar" name="komentar" rows="3" required minlength="5"></textarea>
+        </p>
+
+        <button type="submit">Kirim Komentar</button>
+      </form>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Ahmad Fauzi — dibuat untuk latihan mata kuliah IFK1317 DPW1, tidak dinilai.</p>
+  </footer>
+
+</body>
+</html>

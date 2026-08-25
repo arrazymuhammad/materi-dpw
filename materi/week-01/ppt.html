@@ -1,0 +1,258 @@
+ <!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WK01 — Introduction to Web Technology | Politap IFK1317</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/monokai.css">
+<link rel="stylesheet" href="../shared/styles.css">
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- SLIDE 1: COVER -->
+<section class="center-slide" data-background-color="#f8f9fa">
+  <p style="font-size:2em; margin-bottom:0">🌐</p>
+  <h1 class="cover-title">DESAIN DAN PEMROGRAMAN WEB 1</h1>
+  <p class="cover-subtitle">Pertemuan 1: Introduction to Web Technology</p>
+  <p class="cover-meta">
+    <strong>Dosen Pengampu:</strong> Tim Dosen Teknologi Informasi<br>
+    <strong>Politeknik Negeri Ketapang (POLITAP)</strong><br>
+    Semester 1 · 3 SKS · Project Based Learning
+  </p>
+</section>
+
+<!-- SLIDE 2: AGENDA -->
+<section>
+  <h2>📋 Agenda Hari Ini</h2>
+  <div class="agenda-item"><span class="agenda-num">1</span> Orientasi Perkuliahan — Kontrak & PBL</div>
+  <div class="agenda-item"><span class="agenda-num">2</span> Evolusi Web — Internet vs Web</div>
+  <div class="agenda-item"><span class="agenda-num">3</span> Jenis Website — Statis, Dinamis, Interaktif</div>
+  <div class="agenda-item"><span class="agenda-num">4</span> Arsitektur Web — Client-Server</div>
+  <div class="agenda-item"><span class="agenda-num">5</span> Protokol HTTP — Request, Response, Status Code</div>
+  <div class="agenda-item"><span class="agenda-num">6</span> Ekosistem Pemrograman — Client-Side vs Server-Side</div>
+  <div class="agenda-item"><span class="agenda-num">7</span> Web Server — Pengenalan Laragon + Project Kickoff</div>
+  <div class="agenda-item"><span class="agenda-num">8</span> Tugas Mandiri</div>
+</section>
+
+<!-- SLIDE 3: KONTRAK -->
+<section>
+  <h2>📜 Kontrak Perkuliahan</h2>
+  <ul>
+    <li><strong>Kehadiran:</strong> Minimal 80% (syarat mengikuti UAS)</li>
+    <li><strong>Keterlambatan:</strong> Maksimal 15 menit</li>
+    <li><strong>Budaya Kelas:</strong> Aktif bertanya, diskusi, dan berani salah</li>
+    <li><strong>Laptop:</strong> Wajib bawa sendiri & siap ngoding</li>
+    <li><strong>Etika:</strong> Larangan keras plagiasi & copy-paste tanpa pemahaman</li>
+  </ul>
+  <div class="highlight-box">
+    💡 <strong>Prinsip:</strong> "Tidak ada pertanyaan bodoh — hanya ada pertanyaan yang belum ditanyakan!"
+  </div>
+</section>
+
+<!-- SLIDE 4: PENILAIAN -->
+<section>
+  <h2>📊 Komponen Penilaian</h2>
+  <table style="font-size:0.8em; width:100%;">
+    <thead><tr style="background:var(--politap-blue);color:#fff;"><th style="padding:10px;">Komponen</th><th style="padding:10px;">Bobot</th><th style="padding:10px;">Keterangan</th></tr></thead>
+    <tbody>
+      <tr><td style="padding:8px;"><strong>Proyek Semester (PBL)</strong></td><td style="padding:8px;">40%</td><td style="padding:8px;">Evaluasi berlanjut minggu 1-16</td></tr>
+      <tr><td style="padding:8px;background:#f9f9f9;"><strong>Ujian Tengah Semester (UTS)</strong></td><td style="padding:8px;background:#f9f9f9;">20%</td><td style="padding:8px;background:#f9f9f9;">Minggu ke-8 — Presentasi Frontend</td></tr>
+      <tr><td style="padding:8px;"><strong>Ujian Akhir Semester (UAS)</strong></td><td style="padding:8px;">20%</td><td style="padding:8px;">Minggu ke-16 — Presentasi Fullstack</td></tr>
+      <tr><td style="padding:8px;background:#f9f9f9;"><strong>Tugas Mandiri & Quiz</strong></td><td style="padding:8px;background:#f9f9f9;">10%</td><td style="padding:8px;background:#f9f9f9;">Latihan mingguan</td></tr>
+      <tr><td style="padding:8px;"><strong>Keaktifan & Partisipasi</strong></td><td style="padding:8px;">10%</td><td style="padding:8px;">Diskusi & problem solving</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- SLIDE 5: PBL -->
+<section>
+  <h2>🔄 Alur Project Based Learning (PBL)</h2>
+  <ul>
+    <li>Setiap minggu membangun <strong>satu proyek utuh</strong></li>
+    <li>Week 1-7: <strong>Frontend</strong> — HTML, CSS, Tailwind</li>
+    <li>Week 8: <strong>UTS</strong> — Presentasi Proyek Frontend</li>
+    <li>Week 9-15: <strong>Backend</strong> — PHP, MySQL, CRUD, Auth</li>
+    <li>Week 16: <strong>UAS</strong> — Presentasi Fullstack</li>
+  </ul>
+  <div class="warn-box">⚠️ Setiap minggu: materi baru → praktikum 5 jam → submit tugas</div>
+</section>
+
+<!-- SLIDE 6: INTERNET vs WEB -->
+<section>
+  <h2>🌐 Internet ≠ World Wide Web</h2>
+  <div class="two-col">
+    <div>
+      <h3><span class="tag tag-blue">Internet</span></h3>
+      <ul>
+        <li>Jaringan global komputer</li>
+        <li>Infrastructure — kabel, router, protokol</li>
+        <li>Launched: <strong>1969</strong> (ARPANET)</li>
+        <li>Bisa akses: email, FTP, SSH, games…</li>
+      </ul>
+    </div>
+    <div>
+      <h3><span class="tag tag-green">WWW</span></h3>
+      <ul>
+        <li>Sistem dokumen hypertext</li>
+        <li>SERVICE berjalan di atas Internet</li>
+        <li>Invented: <strong>1989</strong> (Tim Berners-Lee)</li>
+        <li>Akses via <code>browser</code></li>
+      </ul>
+    </div>
+  </div>
+  <div class="highlight-box">Analogi: Internet = Jalan raya &nbsp;|&nbsp; WWW = Toko-toko di jalan raya</div>
+</section>
+
+<!-- SLIDE 7: JENIS WEBSITE -->
+<section>
+  <h2>📁 Jenis Website</h2>
+  <div class="two-col" style="font-size:0.85em;">
+    <div>
+      <h3><span class="tag tag-green">Statis</span></h3>
+      <ul>
+        <li>Konten sama untuk semua user</li>
+        <li>Contoh: halaman profil, brosur digital</li>
+        <li>Teknologi: HTML + CSS saja</li>
+      </ul>
+      <h3 style="margin-top:20px;"><span class="tag tag-blue">Dinamis</span></h3>
+      <ul>
+        <li>Konten berubah berdasarkan data/user</li>
+        <li>Contoh: Instagram, Tokopedia</li>
+        <li>Teknologi: PHP/MySQL</li>
+      </ul>
+    </div>
+    <div>
+      <h3><span class="tag tag-red">Interaktif</span></h3>
+      <ul>
+        <li>User bisa mengontrol konten</li>
+        <li>Contoh: Google Maps, YouTube</li>
+        <li>Teknologi: HTML + CSS + PHP + <strong>JavaScript</strong></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 8: CLIENT-SERVER -->
+<section>
+  <h2>🏛️ Arsitektur Client-Server</h2>
+  <pre style="font-size:0.7em; background:#f8f9fa; padding:15px; border-radius:8px;">
+┌──────────────┐  HTTP Request   ┌──────────────┐
+│   CLIENT     │ ──────────────→ │   SERVER     │
+│  (Browser)   │ ←────────────── │  (Apache)    │
+│  Chrome/Edge │  HTTP Response  │  PHP + MySQL │
+└──────────────┘                 └──────────────┘
+  </pre>
+  <div class="highlight-box">
+    <strong>Analogi Restoran:</strong> Client (Pelanggan) → pesan makanan → Server (Dapur) → masak → hidangkan → Client (makan)
+  </div>
+  <ul style="font-size:0.8em; margin-top:15px;">
+    <li><strong>Client:</strong> Mengirim permintaan, menampilkan hasil</li>
+    <li><strong>Server:</strong> Menerima permintaan, memproses, mengirim respons</li>
+  </ul>
+</section>
+
+<!-- SLIDE 9: HTTP -->
+<section>
+  <h2>📡 Protokol HTTP</h2>
+  <p style="font-size:0.8em;"><strong>HyperText Transfer Protocol</strong> — aturan komunikasi antara client dan server</p>
+  <table style="font-size:0.75em; width:100%; margin-top:15px;">
+    <thead><tr style="background:var(--politap-blue);color:#fff;"><th style="padding:8px;">Status Code</th><th style="padding:8px;">Arti</th></tr></thead>
+    <tbody>
+      <tr><td style="padding:6px;"><strong class="good">200</strong> OK</td><td style="padding:6px;">Request berhasil</td></tr>
+      <tr><td style="padding:6px;background:#f9f9f9;"><strong>301</strong> Redirect</td><td style="padding:6px;background:#f9f9f9;">Pindah halaman baru</td></tr>
+      <tr><td style="padding:6px;"><strong class="bad">404</strong> Not Found</td><td style="padding:6px;">Halaman tidak ditemukan</td></tr>
+      <tr><td style="padding:6px;background:#f9f9f9;"><strong class="bad">500</strong> Server Error</td><td style="padding:6px;background:#f9f9f9;">Kesalahan di server</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- SLIDE 10: CLIENT vs SERVER SIDE -->
+<section>
+  <h2>💻 Client-Side vs Server-Side</h2>
+  <div class="two-col" style="font-size:0.8em;">
+    <div>
+      <h3>Client-Side (Browser)</h3>
+      <ul>
+        <li>HTML — struktur</li>
+        <li>CSS — tampilan</li>
+        <li>JavaScript — interaksi</li>
+        <li>Tampak oleh user ✅</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Server-Side (Server)</h3>
+      <ul>
+        <li>PHP — logika</li>
+        <li>MySQL — database</li>
+        <li>Tampak oleh user ❌</li>
+        <li>Output saja yang dikirim</li>
+      </ul>
+    </div>
+  </div>
+  <div class="highlight-box">
+    Contoh PHP: User hanya lihat hasil query (tabel HTML) — kode <code>mysqli_connect</code> tidak terlihat!
+  </div>
+</section>
+
+<!-- SLIDE 11: LARAGON -->
+<section>
+  <h2>⚙️ Laragon — Development Stack</h2>
+  <ul style="font-size:0.85em;">
+    <li><strong>Apache</strong> — web server (menerima HTTP request)</li>
+    <li><strong>MySQL</strong> — database server</li>
+    <li><strong>PHP</strong> — bahasa pemrograman server-side</li>
+    <li><strong>phpMyAdmin</strong> — GUI kelola database (dipakai mulai W12)</li>
+  </ul>
+  <div class="highlight-box">
+    <strong>Cara Mulai:</strong> Buka Laragon → klik <strong>Start All</strong><br>
+    <strong>Proyek disimpan di:</strong> <code>D:/laragon/www/&lt;nama-proyek&gt;/</code><br>
+    <strong>Tombol Root:</strong> membuka folder <code>www</code> langsung di Explorer<br>
+    <strong>Test:</strong> Buka <code>http://localhost</code> di browser
+  </div>
+</section>
+
+<!-- SLIDE 12: TOOLS -->
+<section>
+  <h2>🛠️ Tools Yang Kita Pakai</h2>
+  <table style="font-size:0.8em; width:100%;">
+    <tbody>
+      <tr><td style="padding:8px;"><strong>VS Code</strong></td><td style="padding:8px;">Code editor</td></tr>
+      <tr><td style="padding:8px;background:#f9f9f9;"><strong>Laragon</strong></td><td style="padding:8px;background:#f9f9f9;">Local server (Apache + MySQL), folder proyek di <code>www</code></td></tr>
+      <tr><td style="padding:8px;"><strong>Chrome/Edge</strong></td><td style="padding:8px;">Browser + DevTools</td></tr>
+      <tr><td style="padding:8px;background:#f9f9f9;"><strong>phpMyAdmin</strong></td><td style="padding:8px;background:#f9f9f9;">Database GUI</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- SLIDE 13: PENGAYAAN 2026 -->
+<section>
+  <h2>🔥 Vibes Coding 2026: AI Pair Programming</h2>
+  <div class="gl">
+    <p><strong>AI coding assistant</strong> bukan masa depan — ini sudah terjadi. Tools seperti <strong>Cursor</strong>, <strong>GitHub Copilot</strong>, dan <strong>Claude Code</strong> membantu developer menulis kode 2-3x lebih cepat.</p>
+    <p style="margin-top:10px">2026: AI bukan menggantikan developer, tapi developer <em>dengan AI</em> menggantikan developer <em>tanpa AI</em>.</p>
+    <p style="margin-top:10px"><strong>🎬 Cari di YouTube:</strong> "Cursor AI Tutorial 2026" | "GitHub Copilot Tips"</p>
+  </div>
+</section>
+
+<!-- SLIDE 14: CLOSING -->
+<section class="center-slide" data-background-color="#0e2b3d" data-background-opacity="0.9">
+  <p style="font-size:3em;">✅</p>
+  <h1 style="color:#fff; font-size:2em;">Pertemuan 1 Selesai!</h1>
+  <p style="color:var(--politap-gold); font-size:1.1em;">
+    Tugas: Install Laragon, pilih tema UMKM, buat folder proyek + git init
+  </p>
+  <p style="color:#aaa; font-size:0.7em; margin-top:2em;">
+    Politeknik Negeri Ketapang (POLITAP) — IFK1317 Desain dan Pemrograman Web 1
+  </p>
+</section>
+
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script>Reveal.initialize({ hash: true, slideNumber: true, transition: 'slide', center: false });</script>
+</body>
+</html>

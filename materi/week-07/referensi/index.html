@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<!-- Proyek Referensi Dosen — Kedai Kopi Nusantara — Minggu 5 (multi-halaman + pola desain) -->
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kedai Kopi Nusantara — Beranda</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#6f4e37',
+            secondary: '#c9a876',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100">
+
+  <a href="#konten-utama" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 bg-primary text-white px-4 py-2 rounded-lg z-50">Lompat ke konten utama</a>
+
+  <header class="bg-primary dark:bg-gray-800 text-white p-4 md:p-6">
+    <div class="max-w-4xl mx-auto flex flex-col md:flex-row justify-between items-center gap-2">
+      <p class="text-xl font-bold m-0">Kedai Kopi Nusantara</p>
+      <nav aria-label="Navigasi utama">
+        <ul class="list-none m-0 p-0 flex flex-wrap gap-4 justify-center">
+          <li><a href="index.html" class="text-white no-underline hover:underline">Beranda</a></li>
+          <li><a href="katalog.html" class="text-white no-underline hover:underline">Menu</a></li>
+          <li><a href="tentang.html" class="text-white no-underline hover:underline">Tentang</a></li>
+          <li><a href="kontak.html" class="text-white no-underline hover:underline">Kontak</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="konten-utama" class="max-w-4xl mx-auto px-4 py-8 md:py-12">
+
+    <section class="mb-12">
+      <h1 class="text-2xl md:text-4xl lg:text-5xl font-bold text-primary dark:text-secondary mb-4">Selamat Datang di Kedai Kopi Nusantara</h1>
+      <p class="text-gray-700 dark:text-gray-300 mb-2">Kedai Kopi Nusantara menyajikan kopi asli Nusantara dengan racikan modern sejak tahun 2020, berlokasi di jantung kota Ketapang.</p>
+      <p class="text-gray-700 dark:text-gray-300">Kami percaya secangkir kopi yang baik dimulai dari biji kopi pilihan dan tangan barista yang terlatih.</p>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="text-2xl font-semibold mb-4">Kenapa Memilih Kami</h2>
+      <ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-1">
+        <li>Biji kopi lokal pilihan dari petani Nusantara</li>
+        <li>Barista bersertifikat dengan racikan konsisten</li>
+        <li>Suasana nyaman untuk kerja maupun bersantai</li>
+      </ul>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="text-2xl font-semibold mb-4">Produk Unggulan</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <article class="bg-white dark:bg-gray-800 rounded-lg shadow-md p-4 relative transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+          <span class="absolute top-2 left-2 bg-red-500 text-white text-xs font-semibold px-2 py-1 rounded-full">Promo</span>
+          <img src="assets/img/kopi-susu-gula-aren.svg" alt="Segelas kopi susu gula aren dengan es batu di gelas plastik bening" class="w-full h-40 object-cover rounded-md mb-3">
+          <h3 class="font-semibold mb-1">Kopi Susu Gula Aren</h3>
+          <p class="text-sm text-gray-500 dark:text-gray-400 mb-1">Kategori: Kopi Susu</p>
+          <p class="text-gray-700 dark:text-gray-300 mb-2">Espresso, susu segar, gula aren asli. Rp 18.000</p>
+          <a href="detail-produk.html" class="text-primary dark:text-secondary font-semibold hover:underline text-sm">Lihat Detail →</a>
+        </article>
+
+        <article class="bg-white dark:bg-gray-800 rounded-lg shadow-md p-4 relative transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+          <span class="absolute top-2 left-2 bg-green-500 text-white text-xs font-semibold px-2 py-1 rounded-full">Baru</span>
+          <img src="assets/img/es-kopi-kenangan.svg" alt="Es kopi kenangan dengan lapisan susu dan kopi dalam gelas tinggi" class="w-full h-40 object-cover rounded-md mb-3">
+          <h3 class="font-semibold mb-1">Es Kopi Kenangan</h3>
+          <p class="text-sm text-gray-500 dark:text-gray-400 mb-1">Kategori: Kopi Susu</p>
+          <p class="text-gray-700 dark:text-gray-300">Signature blend dengan es batu. Rp 20.000</p>
+        </article>
+
+        <article class="bg-white dark:bg-gray-800 rounded-lg shadow-md p-4 transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+          <img src="assets/img/matcha-latte.svg" alt="Matcha latte hijau dengan buih susu di atasnya" class="w-full h-40 object-cover rounded-md mb-3">
+          <h3 class="font-semibold mb-1">Matcha Latte</h3>
+          <p class="text-sm text-gray-500 dark:text-gray-400 mb-1">Kategori: Non-Kopi</p>
+          <p class="text-gray-700 dark:text-gray-300">Bubuk matcha premium dengan susu. Rp 22.000</p>
+        </article>
+
+      </div>
+    </section>
+
+    <aside class="mb-12 bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-4">
+      <h2 class="text-lg font-semibold mb-2">Promo Minggu Ini</h2>
+      <p class="text-gray-700 dark:text-gray-300 m-0">Beli 2 gratis 1 untuk semua menu kopi susu, khusus hari Senin.</p>
+    </aside>
+
+    <section class="mb-12">
+      <h2 class="text-2xl font-semibold mb-4">Kata Pelanggan Kami</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6">
+          <div class="text-secondary text-lg mb-2" aria-label="Rating 5 dari 5 bintang">★★★★★</div>
+          <blockquote class="text-gray-700 dark:text-gray-300 mb-4 italic">"Kopi susu gula arennya juara! Selalu jadi andalan tiap pagi sebelum kerja."</blockquote>
+          <p class="font-semibold m-0">Budi Santoso</p>
+          <p class="text-sm text-gray-500 dark:text-gray-400 m-0">Pelanggan Setia</p>
+        </div>
+        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6">
+          <div class="text-secondary text-lg mb-2" aria-label="Rating 5 dari 5 bintang">★★★★★</div>
+          <blockquote class="text-gray-700 dark:text-gray-300 mb-4 italic">"Suasananya nyaman buat kerja remote, wifi kencang, dan baristanya ramah-ramah."</blockquote>
+          <p class="font-semibold m-0">Siti Rahayu</p>
+          <p class="text-sm text-gray-500 dark:text-gray-400 m-0">Pekerja Lepas</p>
+        </div>
+        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6">
+          <div class="text-secondary text-lg mb-2" aria-label="Rating 4 dari 5 bintang">★★★★☆</div>
+          <blockquote class="text-gray-700 dark:text-gray-300 mb-4 italic">"Harga terjangkau untuk kualitas sekelas ini. Roti bakarnya juga enak!"</blockquote>
+          <p class="font-semibold m-0">Andi Wijaya</p>
+          <p class="text-sm text-gray-500 dark:text-gray-400 m-0">Mahasiswa</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="text-2xl font-semibold mb-4">Jam Operasional</h2>
+      <table class="w-full border-collapse">
+        <caption class="text-left font-semibold mb-2">Jam Buka Kedai Kopi Nusantara</caption>
+        <thead>
+          <tr>
+            <th scope="col" class="bg-primary text-white text-left p-2">Hari</th>
+            <th scope="col" class="bg-primary text-white text-left p-2">Jam Buka</th>
+            <th scope="col" class="bg-primary text-white text-left p-2">Jam Tutup</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row" class="text-left p-2 border-b border-gray-200 dark:border-gray-700">Senin - Jumat</th>
+            <td class="p-2 border-b border-gray-200 dark:border-gray-700">08.00</td>
+            <td class="p-2 border-b border-gray-200 dark:border-gray-700">21.00</td>
+          </tr>
+          <tr>
+            <th scope="row" class="text-left p-2 border-b border-gray-200 dark:border-gray-700">Sabtu - Minggu</th>
+            <td class="p-2 border-b border-gray-200 dark:border-gray-700">09.00</td>
+            <td class="p-2 border-b border-gray-200 dark:border-gray-700">22.00</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="bg-primary dark:bg-gray-800 text-white text-center py-12 px-4 rounded-lg">
+      <h2 class="text-2xl md:text-3xl font-bold mb-3">Siap Menikmati Kopi Terbaik di Ketapang?</h2>
+      <p class="mb-6 opacity-90">Kunjungi kedai kami hari ini atau hubungi untuk pemesanan grup.</p>
+      <div class="flex flex-col md:flex-row gap-4 justify-center">
+        <a href="katalog.html" class="bg-white text-primary px-6 py-3 rounded-lg font-semibold transition-colors duration-200 hover:bg-gray-100">Lihat Menu</a>
+        <a href="kontak.html" class="bg-secondary text-white px-6 py-3 rounded-lg font-semibold transition-colors duration-200 hover:opacity-90">Hubungi Kami</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-primary dark:bg-gray-800 text-white pt-12 pb-6 px-4 mt-12">
+    <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+      <div>
+        <h3 class="font-semibold mb-3">Kedai Kopi Nusantara</h3>
+        <p class="text-sm opacity-80 m-0">Kopi asli Nusantara dengan racikan modern, sejak 2020.</p>
+      </div>
+      <div>
+        <h3 class="font-semibold mb-3">Navigasi</h3>
+        <ul class="list-none p-0 space-y-2 text-sm opacity-80">
+          <li><a href="index.html" class="hover:underline">Beranda</a></li>
+          <li><a href="katalog.html" class="hover:underline">Menu</a></li>
+          <li><a href="tentang.html" class="hover:underline">Tentang</a></li>
+          <li><a href="kontak.html" class="hover:underline">Kontak</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-semibold mb-3">Kontak</h3>
+        <address class="not-italic text-sm opacity-80">
+          <p class="m-0">Jl. Merdeka No. 10, Ketapang</p>
+          <p class="m-0"><a href="tel:081234567890" class="hover:underline">0812-3456-7890</a></p>
+          <p class="m-0"><a href="mailto:halo@kedaikopinusantara.id" class="hover:underline">halo@kedaikopinusantara.id</a></p>
+        </address>
+      </div>
+    </div>
+    <div class="max-w-4xl mx-auto border-t border-white/20 pt-6 text-center text-sm opacity-70">
+      <p class="m-0">&copy; 2026 Kedai Kopi Nusantara. Semua hak dilindungi.</p>
+    </div>
+  </footer>
+
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

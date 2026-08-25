@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WK02 — HTML Dasar | Politap IFK1317</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css">
+<style>:root{--politap-blue:#1a5276;--politap-dark:#0e2b3d;--politap-gold:#f1c40f;--politap-light:#2980b9;}
+.reveal{font-family:'Segoe UI',sans-serif}.reveal h1,.reveal h2{color:var(--politap-blue);font-weight:800;}.reveal h3{color:var(--politap-dark);}
+.reveal .slides section{text-align:left;padding:40px 60px}.reveal .slides section.center-slide{text-align:center;}
+.reveal .cover-title{color:var(--politap-blue);font-size:2.8em;font-weight:900;line-height:1.1;}
+.reveal .cover-subtitle{color:var(--politap-dark);font-size:1.3em;margin-top:0.5em;}
+.reveal .cover-meta{color:#666;font-size:0.8em;margin-top:2em;}
+.reveal ul{font-size:0.85em}.reveal li{margin-bottom:0.4em;}
+.reveal code{background:#f4f4f4;padding:2px 6px;border-radius:4px;font-size:0.85em;color:#c0392b;}
+.reveal pre{font-size:0.65em}.reveal .agenda-item{display:flex;gap:12px;align-items:center;margin-bottom:12px;font-size:0.85em;}
+.reveal .agenda-num{background:var(--politap-blue);color:#fff;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.8em;flex-shrink:0;}
+.reveal .highlight-box{background:#eaf2f8;border-left:4px solid var(--politap-light);padding:15px 20px;border-radius:0 8px 8px 0;margin:15px 0;font-size:0.8em;}
+.reveal .two-col{display:grid;grid-template-columns:1fr 1fr;gap:30px;}
+.reveal .tag{display:inline-block;padding:2px 10px;border-radius:20px;font-size:0.7em;font-weight:600;margin-right:5px;}
+.reveal .tag-blue{background:#eaf2f8;color:var(--politap-blue);}
+.reveal code.block{display:block;background:#1e1e1e;color:#d4d4d4;padding:15px;border-radius:8px;margin:10px 0;font-size:0.7em;line-height:1.5;}
+</style></head>
+<body><div class="reveal"><div class="slides">
+
+<section class="center-slide" data-background-color="#f8f9fa">
+  <h1 class="cover-title">HTML DASAR</h1>
+  <p class="cover-subtitle">Tag, Atribut, Struktur Halaman, & Semantic HTML</p>
+  <p class="cover-meta">Pertemuan 2 — IFK1317 Desain dan Pemrograman Web 1<br>Politeknik Negeri Ketapang (POLITAP)</p>
+</section>
+
+<section>
+  <h2>📋 Agenda</h2>
+  <div class="agenda-item"><span class="agenda-num">1</span> Pengertian HTML & Sejarah</div>
+  <div class="agenda-item"><span class="agenda-num">2</span> Struktur Dokumen HTML5</div>
+  <div class="agenda-item"><span class="agenda-num">3</span> Tag Dasar (Heading, Paragraf, Link, Gambar, List, Tabel)</div>
+  <div class="agenda-item"><span class="agenda-num">4</span> Semantic HTML</div>
+  <div class="agenda-item"><span class="agenda-num">5</span> HTML Form & Input</div>
+  <div class="agenda-item"><span class="agenda-num">6</span> Praktikum: Web Profil Pribadi</div>
+</section>
+
+<section>
+  <h2>Apa Itu HTML?</h2>
+  <p><strong>HyperText Markup Language</strong> — bahasa markup untuk membuat struktur halaman web.</p>
+  <ul>
+    <li>Bukan bahasa pemrograman (tidak ada logika/loop)</li>
+    <li>Menggunakan <strong>tag</strong> untuk membungkus konten</li>
+    <li>HTML5 → versi terbaru (2014)</li>
+  </ul>
+  <code class="block"><h1>Hello World!</h1><br><p>Ini paragraf pertama</p></code>
+</section>
+
+<section>
+  <h2>Struktur Dokumen HTML5</h2>
+  <code class="block"><!DOCTYPE html><br><html lang="id"><br>  <head><br>    <meta charset="UTF-8"><br>    <title>Judul Halaman</title><br>  </head><br>  <body><br>    <h1>Hello World!</h1><br>    <p>Ini konten halaman.</p><br>  </body><br></html></code>
+  <ul style="font-size:0.8em;">
+    <li><code><!DOCTYPE html></code> → deklarasi HTML5</li>
+    <li><code><head></code> → metadata (judul, charset, CSS/JS)</li>
+    <li><code><body></code> → konten yang tampil di browser</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Tag Dasar</h2>
+  <div class="two-col">
+    <div>
+      <h4>Heading & Teks</h4>
+      <code class="block" style="font-size:0.6em"><h1>Heading 1</h1><br><h2>Heading 2</h2><br><p>Paragraf teks</p><br><strong>Bold</strong><br><em>Italic</em><br><br> (baris baru)</code>
+    </div>
+    <div>
+      <h4>Link & Gambar</h4>
+      <code class="block" style="font-size:0.6em"><a href="https://politap.ac.id">Kunjungi Politap>/a><br><img src="foto.jpg" alt="Deskripsi"></code>
+      <h4 style="margin-top:20px;">List</h4>
+      <code class="block" style="font-size:0.6em"><ul><li>Item 1</li><li>Item 2</li></ul><br><ol><li>Pertama</li><li>Kedua</li></ol></code>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>HTML Semantic</h2>
+  <p>Tag yang <strong>memberi makna</strong> pada konten, bukan hanya tampilan.</p>
+  <div class="two-col" style="font-size:0.75em;">
+    <div>
+      <span class="tag tag-blue">✅ Semantic</span>
+      <code class="block"><header><br><nav><br><main><br><article><br><section><br><aside><br><footer></code>
+    </div>
+    <div>
+      <span class="tag tag-red">❌ Non-Semantic</span>
+      <code class="block"><div class="header"><br><div class="nav"><br><div class="main"><br><span></code>
+    </div>
+  </div>
+  <div class="highlight-box">💡 Semantic HTML membantu SEO, aksesibilitas, dan maintainability!</div>
+</section>
+
+<section>
+  <h2>Tabel HTML</h2>
+  <code class="block"><table><br>  <thead><br>    <tr><th>Nama</th><th>NIM</th></tr><br>  </thead><br>  <tbody><br>    <tr><td>Budi</td><td>32026001</td></tr><br>  </tbody><br></table></code>
+  <ul style="font-size:0.8em;">
+    <li><code><table></code> — wadah tabel</li>
+    <li><code><tr></code> — baris</li>
+    <li><code><th></code> — header kolom (bold + centered)</li>
+    <li><code><td></code> — data sel</li>
+  </ul>
+</section>
+
+<section>
+  <h2>HTML Form</h2>
+  <code class="block"><form action="proses.php" method="POST"><br>  <input type="text" name="nama" placeholder="Nama"><br>  <input type="email" name="email"><br>  <select name="prodi"><br>    <option>TI</option><option>TE</option><br>  </select><br>  <button type="submit">Kirim</button><br></form></code>
+  <div class="highlight-box" style="margin-top:10px;">Method: <code>GET</code> (data di URL) vs <code>POST</code> (data tersembunyi)</div>
+</section>
+
+<section>
+  <h2>⚡ Emmet Shortcuts — Ngoding Kilat!</h2>
+  <p>Gunakan Emmet di VS Code untuk generate struktur HTML dalam hitungan detik:</p>
+  <div class="two-col" style="font-size:0.8em">
+    <div>
+      <span class="tag tag-blue">Ketik Ini + Tab</span>
+      <code class="block">!</code>
+      <code class="block">ul>li*5</code>
+      <code class="block">.card>h3+p</code>
+    </div>
+    <div>
+      <span class="tag tag-green">Hasilnya</span>
+      <code class="block" style="font-size:0.8em"><!DOCTYPE html><br><html lang="en"><br><head>...</head><br><body></body><br></html></code>
+      <code class="block" style="font-size:0.8em"><ul><br>  <li></li><br>  <li></li>... (5x)<br></ul></code>
+      <code class="block" style="font-size:0.8em"><div class="card"><br>  <h3></h3><br>  <p></p><br></div></code>
+    </div>
+  </div>
+  <div class="highlight-box">💡 <strong>Tips:</strong> Jangan ketik manual tanda kurung siku <code><></code> dan tag penutup! Biarkan Emmet bekerja.</div>
+</section>
+
+<section>
+  <h2>🔥 Emmet AI: Generate HTML from Natural Language</h2>
+  <div class="highlight-box">
+    <p><strong>Emmet 2026:</strong> Bukan lagi singkatan kriptik. Sekarang Emmet bisa generate HTML dari <strong>natural language</strong> — "buat form login dengan 2 input" → langsung jadi!</p>
+    <p style="margin-top:10px">VS Code built-in, tinggal <code>Ctrl+Space</code> di file HTML → deskripsikan dalam bahasa Indonesia → kode muncul.</p>
+    <p style="margin-top:10px"><strong>🎬 Cari di YouTube:</strong> "Emmet AI Demo 2026" | "VS Code AI HTML Generator"</p>
+  </div>
+</section>
+
+<section class="center-slide" data-background-color="#0e2b3d" data-background-opacity="0.9">
+  <p style="font-size:3em;">✅</p>
+  <h1 style="color:#fff; font-size:2em;">Praktikum</h1>
+  <p style="color:var(--politap-gold); font-size:1.1em;">Buat website profil pribadi 5 halaman dengan HTML semantic!</p>
+  <p style="color:#aaa;font-size:0.7em;margin-top:2em;">POLITAP IFK1317</p>
+</section>
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script>Reveal.initialize({hash:true,slideNumber:true,transition:'slide',center:false});</script>
+</body></html>

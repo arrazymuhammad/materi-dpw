@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<!-- Proyek Referensi Dosen — Kedai Kopi Nusantara — Minggu 4 (migrasi penuh ke Tailwind CSS) -->
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kedai Kopi Nusantara — Beranda</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#6f4e37',
+            secondary: '#c9a876',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100">
+
+  <a href="#konten-utama" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 bg-primary text-white px-4 py-2 rounded-lg z-50">Lompat ke konten utama</a>
+
+  <header class="bg-primary dark:bg-gray-800 text-white p-4 md:p-6">
+    <div class="max-w-4xl mx-auto flex flex-col md:flex-row justify-between items-center gap-2">
+      <p class="text-xl font-bold m-0">Kedai Kopi Nusantara</p>
+      <nav aria-label="Navigasi utama">
+        <ul class="list-none m-0 p-0 flex gap-4">
+          <li><a href="index.html" class="text-white no-underline hover:underline">Beranda</a></li>
+          <li><a href="katalog.html" class="text-white no-underline hover:underline">Menu</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="konten-utama" class="max-w-4xl mx-auto px-4 py-8 md:py-12">
+
+    <section class="mb-12">
+      <h1 class="text-2xl md:text-4xl lg:text-5xl font-bold text-primary dark:text-secondary mb-4">Selamat Datang di Kedai Kopi Nusantara</h1>
+      <p class="text-gray-700 dark:text-gray-300 mb-2">Kedai Kopi Nusantara menyajikan kopi asli Nusantara dengan racikan modern sejak tahun 2020, berlokasi di jantung kota Ketapang.</p>
+      <p class="text-gray-700 dark:text-gray-300">Kami percaya secangkir kopi yang baik dimulai dari biji kopi pilihan dan tangan barista yang terlatih.</p>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="text-2xl font-semibold mb-4">Kenapa Memilih Kami</h2>
+      <ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-1">
+        <li>Biji kopi lokal pilihan dari petani Nusantara</li>
+        <li>Barista bersertifikat dengan racikan konsisten</li>
+        <li>Suasana nyaman untuk kerja maupun bersantai</li>
+      </ul>
+      <blockquote class="mt-4 pl-4 border-l-4 border-secondary italic text-gray-600 dark:text-gray-400">"Pelayanannya ramah dan kopinya selalu konsisten enak!" — Pelanggan Setia</blockquote>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="text-2xl font-semibold mb-4">Produk Unggulan</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <article class="bg-white dark:bg-gray-800 rounded-lg shadow-md p-4 transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+          <img src="assets/img/kopi-susu-gula-aren.svg" alt="Segelas kopi susu gula aren dengan es batu di gelas plastik bening" class="w-full h-40 object-cover rounded-md mb-3">
+          <h3 class="font-semibold mb-1">Kopi Susu Gula Aren</h3>
+          <p class="text-sm text-gray-500 dark:text-gray-400 mb-1">Kategori: Kopi Susu</p>
+          <p class="text-gray-700 dark:text-gray-300">Espresso, susu segar, gula aren asli. Rp 18.000</p>
+        </article>
+
+        <article class="bg-white dark:bg-gray-800 rounded-lg shadow-md p-4 transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+          <img src="assets/img/es-kopi-kenangan.svg" alt="Es kopi kenangan dengan lapisan susu dan kopi dalam gelas tinggi" class="w-full h-40 object-cover rounded-md mb-3">
+          <h3 class="font-semibold mb-1">Es Kopi Kenangan</h3>
+          <p class="text-sm text-gray-500 dark:text-gray-400 mb-1">Kategori: Kopi Susu</p>
+          <p class="text-gray-700 dark:text-gray-300">Signature blend dengan es batu. Rp 20.000</p>
+        </article>
+
+        <article class="bg-white dark:bg-gray-800 rounded-lg shadow-md p-4 transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+          <img src="assets/img/matcha-latte.svg" alt="Matcha latte hijau dengan buih susu di atasnya" class="w-full h-40 object-cover rounded-md mb-3">
+          <h3 class="font-semibold mb-1">Matcha Latte</h3>
+          <p class="text-sm text-gray-500 dark:text-gray-400 mb-1">Kategori: Non-Kopi</p>
+          <p class="text-gray-700 dark:text-gray-300">Bubuk matcha premium dengan susu. Rp 22.000</p>
+        </article>
+
+      </div>
+    </section>
+
+    <aside class="mb-12 bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-4">
+      <h2 class="text-lg font-semibold mb-2">Promo Minggu Ini</h2>
+      <p class="text-gray-700 dark:text-gray-300 m-0">Beli 2 gratis 1 untuk semua menu kopi susu, khusus hari Senin.</p>
+    </aside>
+
+    <section class="mb-12">
+      <h2 class="text-2xl font-semibold mb-4">Jam Operasional</h2>
+      <table class="w-full border-collapse">
+        <caption class="text-left font-semibold mb-2">Jam Buka Kedai Kopi Nusantara</caption>
+        <thead>
+          <tr>
+            <th scope="col" class="bg-primary text-white text-left p-2">Hari</th>
+            <th scope="col" class="bg-primary text-white text-left p-2">Jam Buka</th>
+            <th scope="col" class="bg-primary text-white text-left p-2">Jam Tutup</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row" class="text-left p-2 border-b border-gray-200 dark:border-gray-700">Senin - Jumat</th>
+            <td class="p-2 border-b border-gray-200 dark:border-gray-700">08.00</td>
+            <td class="p-2 border-b border-gray-200 dark:border-gray-700">21.00</td>
+          </tr>
+          <tr>
+            <th scope="row" class="text-left p-2 border-b border-gray-200 dark:border-gray-700">Sabtu - Minggu</th>
+            <td class="p-2 border-b border-gray-200 dark:border-gray-700">09.00</td>
+            <td class="p-2 border-b border-gray-200 dark:border-gray-700">22.00</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2 class="text-2xl font-semibold mb-4">Hubungi Kami</h2>
+      <form action="#" method="POST" class="flex flex-col gap-4 max-w-md">
+        <p>
+          <label for="nama" class="block font-semibold mb-1">Nama</label><br>
+          <input type="text" id="nama" name="nama" required minlength="3" placeholder="contoh: Ahmad Fauzi"
+            class="w-full border border-gray-300 dark:border-gray-600 dark:bg-gray-800 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-primary">
+        </p>
+
+        <p>
+          <label for="email" class="block font-semibold mb-1">Email</label><br>
+          <input type="email" id="email" name="email" required placeholder="contoh: nama@email.com"
+            class="w-full border border-gray-300 dark:border-gray-600 dark:bg-gray-800 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-primary">
+        </p>
+
+        <p>
+          <label for="hp" class="block font-semibold mb-1">No. HP</label><br>
+          <input type="tel" id="hp" name="hp" required pattern="[0-9]{10,13}" title="Masukkan 10-13 digit angka tanpa spasi" placeholder="contoh: 081234567890"
+            class="w-full border border-gray-300 dark:border-gray-600 dark:bg-gray-800 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-primary">
+        </p>
+
+        <fieldset class="border border-gray-300 dark:border-gray-600 rounded-lg p-4">
+          <legend class="font-semibold px-1">Topik Pesan</legend>
+          <input type="radio" id="tanya" name="topik" value="tanya">
+          <label for="tanya">Pertanyaan</label><br>
+
+          <input type="radio" id="saran" name="topik" value="saran">
+          <label for="saran">Saran</label><br>
+
+          <input type="radio" id="komplain" name="topik" value="komplain">
+          <label for="komplain">Komplain</label>
+        </fieldset>
+
+        <p>
+          <label for="pesan" class="block font-semibold mb-1">Pesan</label><br>
+          <textarea id="pesan" name="pesan" rows="4" required minlength="10"
+            class="w-full border border-gray-300 dark:border-gray-600 dark:bg-gray-800 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-primary"></textarea>
+        </p>
+
+        <p class="flex gap-3">
+          <button type="submit" class="bg-primary text-white px-4 py-2 rounded-lg transition-colors duration-200 hover:bg-secondary">Kirim Pesan</button>
+          <button type="reset" class="bg-gray-200 dark:bg-gray-700 px-4 py-2 rounded-lg transition-colors duration-200 hover:bg-gray-300 dark:hover:bg-gray-600">Kosongkan</button>
+        </p>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="bg-primary dark:bg-gray-800 text-white text-center p-8">
+    <address class="not-italic">
+      Jl. Merdeka No. 10, Ketapang<br>
+      Telepon: <a href="tel:081234567890" class="text-secondary">0812-3456-7890</a> |
+      Email: <a href="mailto:halo@kedaikopinusantara.id" class="text-secondary">halo@kedaikopinusantara.id</a>
+    </address>
+    <p class="mt-2 mb-0">&copy; 2026 Kedai Kopi Nusantara</p>
+  </footer>
+
+</body>
+</html>

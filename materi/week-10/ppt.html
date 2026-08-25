@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WK10 — Form Processing | Politap IFK1317</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css">
+<style>:root{--pb:#1a5276;--pd:#0e2b3d;--pg:#f1c40f;--pl:#2980b9;}
+.reveal{font-family:'Segoe UI',sans-serif}section{text-align:left;padding:40px 60px}.center-slide{text-align:center}
+h1,h2{color:var(--pb);font-weight:800}h3{color:var(--pd)}ul{font-size:.85em}li{margin-bottom:.35em}
+code{background:#f4f4f4;padding:2px 6px;border-radius:4px;color:#c0392b;font-size:.85em}
+.cd{display:block;background:#1e1e1e;color:#d4d4d4;padding:15px;border-radius:8px;margin:10px 0;font-size:.6em}
+.bx{background:#eaf2f8;border-left:4px solid var(--pl);padding:15px 20px;border-radius:0 8px 8px 0;margin:15px 0;font-size:.8em}
+.gl{background:#fffde7;border-left:4px solid #f39c12;padding:15px 20px;border-radius:0 8px 8px 0;margin:15px 0;font-size:.8em}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+</style></head><body><div class="reveal"><div class="slides">
+
+<section class="center-slide" data-background-color="#f8f9fa">
+<h1 style="font-size:2.8em">FORM PROCESSING</h1>
+<p style="font-size:1.3em;color:var(--pd)">Form HTML + PHP Validation + XSS Prevention</p>
+<p style="color:#666;font-size:.8em">Pertemuan 10 — IFK1317 | POLITAP</p>
+</section>
+
+<section>
+<h2>📋 Agenda</h2>
+<ul style="font-size:.9em">
+<li><strong>1</strong> HTML Form + GET vs POST</li>
+<li><strong>2</strong> PHP Form Processing</li>
+<li><strong>3</strong> Server-Side Validation</li>
+<li><strong>4</strong> htmlspecialchars() & XSS Prevention</li>
+<li><strong>5</strong> Sticky Form</li>
+<li><strong>6</strong> Praktikum</li>
+</ul>
+</section>
+
+<section>
+<h2>📋 GET vs POST</h2>
+<table style="font-size:.8em;width:100%">
+<thead><tr style="background:var(--pb);color:#fff"><th style="padding:8px">Aspek</th><th style="padding:8px">GET</th><th style="padding:8px">POST</th></tr></thead>
+<tbody>
+<tr><td style="padding:6px">Data di URL</td><td style="padding:6px">✅ Terlihat</td><td style="padding:6px">❌ Tersembunyi</td></tr>
+<tr style="background:#f9f9f9"><td style="padding:6px">Keamanan</td><td style="padding:6px">Rendah</td><td style="padding:6px">Sedang</td></tr>
+<tr><td style="padding:6px">Kapasitas</td><td style="padding:6px">~2KB</td><td style="padding:6px">Tidak terbatas</td></tr>
+<tr style="background:#f9f9f9"><td style="padding:6px">Kapan pakai</td><td style="padding:6px">Search, filter</td><td style="padding:6px">Login, register, input data</td></tr>
+</tbody>
+</table>
+</section>
+
+<section>
+<h2>📝 PHP Form Processing</h2>
+<code class="cd" style="font-size:.5em"><?php<br>if ($_SERVER["REQUEST_METHOD"] == "POST") {<br>&nbsp;&nbsp;$nama  = trim($_POST['nama']);<br>&nbsp;&nbsp;$email = trim($_POST['email']);<br><br>&nbsp;&nbsp;if (empty($nama)) {<br>&nbsp;&nbsp;&nbsp;&nbsp;$errors[] = "Nama wajib diisi";<br>&nbsp;&nbsp;}<br>&nbsp;&nbsp;if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {<br>&nbsp;&nbsp;&nbsp;&nbsp;$errors[] = "Email tidak valid";<br>&nbsp;&nbsp;}<br><br>&nbsp;&nbsp;if (empty($errors)) {<br>&nbsp;&nbsp;&nbsp;&nbsp;echo "✅ Berhasil!";<br>&nbsp;&nbsp;}<br>}<br>?></code>
+</section>
+
+<section>
+<h2>🛡️ XSS Prevention</h2>
+<code class="cd" style="font-size:.5em"><?php<br>$input = $_POST['nama'];<br><br>// ❌ BERBAHAYA — script bisa dijalankan<br>echo $input;<br><br>// ✅ AMAN — diubah jadi teks biasa<br>echo htmlspecialchars($input);<br><br>// Output dari user: <script>alert('hack!')</script><br>// htmlspecialchars output: &lt;script&gt;alert('hack!')&lt;/script&gt;<br>?></code>
+<div class="bx">⚠️ <strong>Selalu</strong> gunakan <code>htmlspecialchars()</code> pada semua output yang berasal dari user!</div>
+</section>
+
+<section>
+<h2>⚡ Pengayaan: CSRF Protection 2026</h2>
+<div class="gl">🔐 <strong>CSRF Token</strong> — serangan yang pakai sessionmu untuk melakukan aksi tanpa sadar. Setiap form POST harus punya token unik!</div>
+<code class="cd" style="font-size:.5em"><?php<br>session_start();<br>$_SESSION['csrf_token'] = bin2hex(random_bytes(32));<br>?><br><br><form method="POST"><br>&nbsp;&nbsp;<input type="hidden" name="csrf_token" <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;value="<?= $_SESSION['csrf_token'] ?>"><br>&nbsp;&nbsp;<input type="text" name="nama" required><br>&nbsp;&nbsp;<button type="submit">Kirim</button><br></form></code>
+<div class="bx">🎬 Cari: "CSRF attack explained OWASP 2026" — pemahaman ini sangat dicari employer!</div>
+</section>
+
+<section class="center-slide" data-background-color="#0e2b3d">
+<p style="font-size:3em">✅</p>
+<h1 style="color:#fff">Praktikum</h1>
+<p style="color:var(--pg)">Buat form registrasi + kalkulator + proses PHP!</p>
+<p style="color:#aaa;font-size:.7em;margin-top:2em">POLITAP IFK1317</p>
+</section>
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script>Reveal.initialize({hash:true,slideNumber:true,transition:'slide',center:false});</script>
+</body></html>

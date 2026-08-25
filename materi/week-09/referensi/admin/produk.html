@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<!-- Proyek Referensi Dosen — Kedai Kopi Nusantara — Minggu 6 -->
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar Produk — Admin Kedai Kopi Nusantara</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: { primary: '#6f4e37', secondary: '#c9a876' } } } }
+  </script>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100">
+  <div class="flex flex-col md:flex-row min-h-screen">
+
+    <aside class="w-full md:w-64 md:flex-shrink-0 bg-primary dark:bg-gray-800 text-white p-4">
+      <h2 class="text-xl font-bold mb-6">Admin Kedai Kopi</h2>
+      <nav aria-label="Navigasi admin">
+        <ul class="list-none p-0 space-y-1">
+          <li><a href="dashboard.html" class="block px-3 py-2 rounded-lg hover:bg-white/10">📊 Dashboard</a></li>
+          <li><a href="produk.html" class="block px-3 py-2 rounded-lg bg-white/20 font-semibold">☕ Produk</a></li>
+        </ul>
+      </nav>
+      <a href="../index.html" class="block mt-8 text-sm opacity-70 hover:opacity-100">← Kembali ke Website</a>
+    </aside>
+
+    <main class="flex-grow p-6">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+        <h1 class="text-2xl font-bold m-0">Daftar Produk</h1>
+        <a href="tambah-produk.html" class="bg-primary text-white px-4 py-2 rounded-lg transition-colors duration-200 hover:bg-secondary inline-block">+ Tambah Produk</a>
+      </div>
+
+      <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-x-auto">
+        <table class="w-full border-collapse">
+          <caption class="sr-only">Daftar Produk Kedai Kopi Nusantara</caption>
+          <thead>
+            <tr class="bg-gray-100 dark:bg-gray-700">
+              <th scope="col" class="text-left p-3 font-semibold">Gambar</th>
+              <th scope="col" class="text-left p-3 font-semibold">Nama Produk</th>
+              <th scope="col" class="text-left p-3 font-semibold">Kategori</th>
+              <th scope="col" class="text-left p-3 font-semibold">Harga</th>
+              <th scope="col" class="text-left p-3 font-semibold">Status</th>
+              <th scope="col" class="text-left p-3 font-semibold">Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-b border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700/50">
+              <td class="p-3"><img src="../assets/img/kopi-susu-gula-aren.svg" alt="Kopi susu gula aren" class="w-12 h-12 object-cover rounded"></td>
+              <td class="p-3 font-medium">Kopi Susu Gula Aren</td>
+              <td class="p-3 text-gray-600 dark:text-gray-400">Kopi Susu</td>
+              <td class="p-3">Rp 18.000</td>
+              <td class="p-3"><span class="inline-block bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 text-xs font-semibold px-2 py-1 rounded-full">Tersedia</span></td>
+              <td class="p-3">
+                <div class="flex gap-2">
+                  <a href="edit-produk.html" class="text-blue-600 dark:text-blue-400 hover:underline text-sm font-medium">Edit</a>
+                  <span class="text-gray-300 dark:text-gray-600">|</span>
+                  <a href="#" class="btn-hapus text-red-600 dark:text-red-400 hover:underline text-sm font-medium">Hapus</a>
+                </div>
+              </td>
+            </tr>
+            <tr class="border-b border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700/50">
+              <td class="p-3"><img src="../assets/img/es-kopi-kenangan.svg" alt="Es kopi kenangan" class="w-12 h-12 object-cover rounded"></td>
+              <td class="p-3 font-medium">Es Kopi Kenangan</td>
+              <td class="p-3 text-gray-600 dark:text-gray-400">Kopi Susu</td>
+              <td class="p-3">Rp 20.000</td>
+              <td class="p-3"><span class="inline-block bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400 text-xs font-semibold px-2 py-1 rounded-full">Stok Sedikit</span></td>
+              <td class="p-3">
+                <div class="flex gap-2">
+                  <a href="edit-produk.html" class="text-blue-600 dark:text-blue-400 hover:underline text-sm font-medium">Edit</a>
+                  <span class="text-gray-300 dark:text-gray-600">|</span>
+                  <a href="#" class="btn-hapus text-red-600 dark:text-red-400 hover:underline text-sm font-medium">Hapus</a>
+                </div>
+              </td>
+            </tr>
+            <tr class="border-b border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700/50">
+              <td class="p-3"><img src="../assets/img/americano.svg" alt="Americano" class="w-12 h-12 object-cover rounded"></td>
+              <td class="p-3 font-medium">Americano</td>
+              <td class="p-3 text-gray-600 dark:text-gray-400">Kopi Hitam</td>
+              <td class="p-3">Rp 15.000</td>
+              <td class="p-3"><span class="inline-block bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400 text-xs font-semibold px-2 py-1 rounded-full">Habis</span></td>
+              <td class="p-3">
+                <div class="flex gap-2">
+                  <a href="edit-produk.html" class="text-blue-600 dark:text-blue-400 hover:underline text-sm font-medium">Edit</a>
+                  <span class="text-gray-300 dark:text-gray-600">|</span>
+                  <a href="#" class="btn-hapus text-red-600 dark:text-red-400 hover:underline text-sm font-medium">Hapus</a>
+                </div>
+              </td>
+            </tr>
+            <tr class="border-b border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700/50">
+              <td class="p-3"><img src="../assets/img/matcha-latte.svg" alt="Matcha latte" class="w-12 h-12 object-cover rounded"></td>
+              <td class="p-3 font-medium">Matcha Latte</td>
+              <td class="p-3 text-gray-600 dark:text-gray-400">Non-Kopi</td>
+              <td class="p-3">Rp 22.000</td>
+              <td class="p-3"><span class="inline-block bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 text-xs font-semibold px-2 py-1 rounded-full">Tersedia</span></td>
+              <td class="p-3">
+                <div class="flex gap-2">
+                  <a href="edit-produk.html" class="text-blue-600 dark:text-blue-400 hover:underline text-sm font-medium">Edit</a>
+                  <span class="text-gray-300 dark:text-gray-600">|</span>
+                  <a href="#" class="btn-hapus text-red-600 dark:text-red-400 hover:underline text-sm font-medium">Hapus</a>
+                </div>
+              </td>
+            </tr>
+            <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50">
+              <td class="p-3"><img src="../assets/img/roti-bakar-coklat.svg" alt="Roti bakar coklat" class="w-12 h-12 object-cover rounded"></td>
+              <td class="p-3 font-medium">Roti Bakar Coklat</td>
+              <td class="p-3 text-gray-600 dark:text-gray-400">Snack</td>
+              <td class="p-3">Rp 12.000</td>
+              <td class="p-3"><span class="inline-block bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 text-xs font-semibold px-2 py-1 rounded-full">Tersedia</span></td>
+              <td class="p-3">
+                <div class="flex gap-2">
+                  <a href="edit-produk.html" class="text-blue-600 dark:text-blue-400 hover:underline text-sm font-medium">Edit</a>
+                  <span class="text-gray-300 dark:text-gray-600">|</span>
+                  <a href="#" class="btn-hapus text-red-600 dark:text-red-400 hover:underline text-sm font-medium">Hapus</a>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+
+  </div>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

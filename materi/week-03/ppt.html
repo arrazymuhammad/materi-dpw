@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WK03 — HTML Lanjutan | Politap IFK1317</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css">
+<style>:root{--politap-blue:#1a5276;--politap-dark:#0e2b3d;--politap-gold:#f1c40f;--politap-light:#2980b9;}
+.reveal{font-family:'Segoe UI',sans-serif}.reveal h1,.reveal h2{color:var(--politap-blue);font-weight:800;}
+.reveal .slides section{padding:40px 60px}.reveal .slides section.center-slide{text-align:center;}
+.cover-title{color:var(--politap-blue);font-size:2.8em;font-weight:900;}
+.cover-subtitle{color:var(--politap-dark);font-size:1.3em;}
+.cover-meta{color:#666;font-size:0.8em;margin-top:2em;}
+.reveal ul{font-size:0.85em}.reveal li{margin-bottom:0.4em;}
+.reveal code{background:#f4f4f4;padding:2px 6px;border-radius:4px;color:#c0392b;}
+.reveal pre{font-size:0.65em}.reveal .agenda-item{display:flex;gap:12px;align-items:center;margin-bottom:12px;font-size:0.85em;}
+.reveal .agenda-num{background:var(--politap-blue);color:#fff;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;}
+.reveal .highlight-box{background:#eaf2f8;border-left:4px solid var(--politap-light);padding:15px 20px;border-radius:0 8px 8px 0;margin:15px 0;font-size:0.8em;}
+.reveal code.block{display:block;background:#1e1e1e;color:#d4d4d4;padding:15px;border-radius:8px;margin:10px 0;font-size:0.65em;}
+.flex-2{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+</style></head>
+<body><div class="reveal"><div class="slides">
+
+<section class="center-slide" data-background-color="#f8f9fa">
+  <h1 class="cover-title">HTML LANJUTAN</h1>
+  <p class="cover-subtitle">Multimedia, Semantic Layout, CSS Dasar, Validasi</p>
+  <p class="cover-meta">Pertemuan 3 — IFK1317 | POLITAP</p>
+</section>
+
+<section>
+  <h2>📋 Agenda</h2>
+  <div class="agenda-item"><span class="agenda-num">1</span> Multimedia: Video, Audio, Iframe</div>
+  <div class="agenda-item"><span class="agenda-num">2</span> Semantic Layout — <code><header> <nav> <main> <aside> <footer></code></div>
+  <div class="agenda-item"><span class="agenda-num">3</span> CSS Dasar: Inline, Internal, External</div>
+  <div class="agenda-item"><span class="agenda-num">4</span> CSS Selector & Property</div>
+  <div class="agenda-item"><span class="agenda-num">5</span> HTML Form + Validasi</div>
+  <div class="agenda-item"><span class="agenda-num">6</span> Praktikum: Portal Berita POLITAP</div>
+</section>
+
+<section>
+  <h2>🎬 Multimedia HTML5</h2>
+  <div class="flex-2">
+    <div>
+      <h4>Video</h4>
+      <code class="block" style="font-size:0.55em"><video controls width="400"><br>  <source src="intro.mp4" type="video/mp4"><br>  Browser tidak support video.<br></video></code>
+      <p style="font-size:0.75em;">Atribut: <code>controls</code>, <code>autoplay</code>, <code>loop</code>, <code>muted</code></p>
+    </div>
+    <div>
+      <h4>Audio & Iframe</h4>
+      <code class="block" style="font-size:0.55em"><audio controls><br>  <source src="lagu.mp3" type="audio/mpeg"><br></audio><br><br><iframe src="https://politap.ac.id"></iframe></code>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>🧱 Semantic Layout</h2>
+  <pre style="font-size:0.5em;background:#f8f9fa;padding:15px;border-radius:8px;">
+<body>
+  <header>  Judul & Logo        </header>
+  <nav>     Menu Navigasi       </nav>
+  <main>
+    <article>  Konten Utama  </article>
+    <aside>    Sidebar       </aside>
+  </main>
+  <footer>  Copyright & Link   </footer>
+</body></pre>
+  <div class="highlight-box">✅ Semantic → SEO naik, screen reader paham struktur, kode rapi</div>
+</section>
+
+<section>
+  <h2>🎨 CSS Dasar</h2>
+  <div class="flex-2" style="font-size:0.85em;">
+    <div>
+      <h4>3 Cara Pakai CSS</h4>
+      <ul>
+        <li><strong>Inline:</strong> <code>style="color:red"</code></li>
+        <li><strong>Internal:</strong> <code><style></code> di <code><head></code></li>
+        <li><strong>External:</strong> <code><link rel="stylesheet" href="style.css"></code></li>
+      </ul>
+    </div>
+    <div>
+      <h4>CSS Selector</h4>
+      <ul>
+        <li><code>h1</code> — element selector</li>
+        <li><code>.card</code> — class selector</li>
+        <li><code>#header</code> — id selector</li>
+        <li><code>h1, p</code> — group selector</li>
+        <li><code>*</code> — universal selector</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>✔️ Validasi Form HTML5</h2>
+  <code class="block"><form><br>  <input type="text" <strong>required</strong>><br>  <input type="email"><br>  <input type="number" <strong>min="1" max="100"</strong>><br>  <input type="password" <strong>minlength="8"</strong>><br>  <button type="submit">Kirim</button><br></form></code>
+  <ul style="font-size:0.8em;">
+    <li><code>required</code> — field wajib</li>
+    <li><code>type="email"</code> — validasi format email</li>
+    <li><code>minlength</code> / <code>maxlength</code> — panjang karakter</li>
+    <li><code>pattern</code> — regex custom</li>
+  </ul>
+</section>
+
+<section>
+  <h2>🔥 Schema.org for AI Search (Google SGE 2026)</h2>
+  <div class="highlight-box">
+    <p><strong>Google SGE (Search Generative Experience)</strong> menggunakan <strong>Schema.org structured data</strong> (JSON-LD) untuk menghasilkan jawaban AI di halaman pencarian.</p>
+    <p style="margin-top:10px">Website tanpa Schema.org = tidak terlihat oleh AI. Website dengan Schema.org = muncul di "AI Overview" Google — traffic gratis!</p>
+    <p style="margin-top:10px">Gunakan <code><script type="application/ld+json"></code> di <code><head></code> untuk menambah structured data.</p>
+    <p style="margin-top:10px"><strong>🎬 Cari di YouTube:</strong> "Schema.org JSON-LD Tutorial 2026" | "Google SGE SEO Tips"</p>
+  </div>
+</section>
+
+<section class="center-slide" data-background-color="#0e2b3d">
+  <p style="font-size:3em;">✅</p>
+  <h1 style="color:#fff;">Portal Berita POLITAP</h1>
+  <p style="color:var(--politap-gold);">Praktikum: 3 halaman semantic HTML + CSS</p>
+  <p style="color:#aaa;font-size:0.7em;margin-top:2em;">POLITAP IFK1317</p>
+</section>
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script>Reveal.initialize({hash:true,slideNumber:true,transition:'slide',center:false});</script>
+</body></html>

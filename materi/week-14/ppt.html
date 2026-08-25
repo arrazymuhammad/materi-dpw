@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WK14 — Authorization & RBAC | Politap IFK1317</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css">
+<style>
+:root{--pb:#1a5276;--pd:#0e2b3d;--pg:#f1c40f;--pl:#2980b9;}
+.reveal{font-family:'Segoe UI',sans-serif}
+section{text-align:left;padding:40px 60px}
+.center-slide{text-align:center}
+h1,h2{color:var(--pb);font-weight:800}h3{color:var(--pd)}
+ul{font-size:.85em}li{margin-bottom:.35em}
+code{background:#f4f4f4;padding:2px 6px;border-radius:4px;color:#c0392b;font-size:.85em}
+.cd{display:block;background:#1e1e1e;color:#d4d4d4;padding:15px;border-radius:8px;margin:10px 0;font-size:.6em;line-height:1.5}
+.bx{background:#eaf2f8;border-left:4px solid var(--pl);padding:15px 20px;border-radius:0 8px 8px 0;margin:15px 0;font-size:.8em}
+.gl{background:#fffde7;border-left:4px solid #f39c12;padding:15px 20px;border-radius:0 8px 8px 0;margin:15px 0;font-size:.8em}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.agenda-item{display:flex;gap:12px;align-items:center;margin-bottom:12px;font-size:.85em}
+.agenda-num{background:var(--pb);color:#fff;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8em;flex-shrink:0}
+.tag{display:inline-block;padding:2px 10px;border-radius:20px;font-size:.7em;font-weight:600;margin-right:5px}
+.tag-b{background:#eaf2f8;color:var(--pb)}.tag-g{background:#e8f8f5;color:#1a8a5c}.tag-r{background:#fdedec;color:#c0392b}
+table{font-size:.8em;width:100%;border-collapse:collapse}
+table th{background:var(--pb);color:#fff;padding:8px}
+table td{padding:6px;border-bottom:1px solid #eee}
+</style></head>
+<body><div class="reveal"><div class="slides">
+
+<!-- SLIDE 1: COVER -->
+<section class="center-slide" data-background-color="#f8f9fa">
+  <p style="font-size:2em;margin-bottom:0">👑</p>
+  <h1 style="font-size:2.8em;font-weight:900;color:var(--pb);line-height:1.1">AUTHORIZATION & RBAC</h1>
+  <p style="font-size:1.3em;color:var(--pd);margin-top:.5em">Role-Based Access Control</p>
+  <p style="color:#666;font-size:.8em;margin-top:2em">Pertemuan 14 — IFK1317 Desain dan Pemrograman Web 1<br>Politeknik Negeri Ketapang (POLITAP)</p>
+</section>
+
+<!-- SLIDE 2: AGENDA -->
+<section>
+  <h2>📋 Agenda</h2>
+  <div class="agenda-item"><span class="agenda-num">1</span> AuthN vs AuthZ — Perbedaan</div>
+  <div class="agenda-item"><span class="agenda-num">2</span> RBAC — Konsep Role-Based Access</div>
+  <div class="agenda-item"><span class="agenda-num">3</span> Implementasi Helper Functions</div>
+  <div class="agenda-item"><span class="agenda-num">4</span> Dashboard Berbeda per Role</div>
+  <div class="agenda-item"><span class="agenda-num">5</span> Kondisional UI — Tombol & Menu</div>
+  <div class="agenda-item"><span class="agenda-num">6</span> Folder Structure untuk RBAC</div>
+  <div class="agenda-item"><span class="agenda-num">7</span> Pengayaan 2026: Zero Trust Architecture</div>
+</section>
+
+<!-- SLIDE 3: AUTHN VS AUTHZ -->
+<section>
+  <h2>🔐 Authentication vs Authorization</h2>
+  <div class="g2">
+    <div style="background:#eaf2f8;padding:20px;border-radius:8px">
+      <h3>Authentication (AuthN)</h3>
+      <p style="font-size:.8em"><strong>"Siapa kamu?"</strong></p>
+      <ul>
+        <li>Login dengan email + password</li>
+        <li>Verifikasi identitas user</li>
+        <li>Dilakukan di <code>login.php</code></li>
+        <li>Hasil: session + user data</li>
+      </ul>
+    </div>
+    <div style="background:#fffde7;padding:20px;border-radius:8px">
+      <h3>Authorization (AuthZ)</h3>
+      <p style="font-size:.8em"><strong>"Apa yang boleh kamu lakukan?"</strong></p>
+      <ul>
+        <li>Cek role/permission user</li>
+        <li>Batasi akses ke fitur tertentu</li>
+        <li>Dilakukan di <code>auth.php</code> + halaman</li>
+        <li>Hasil: allow / deny</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 4: RBAC -->
+<section>
+  <h2>👥 Role-Based Access Control (RBAC)</h2>
+  <table>
+    <tr><th>Role</th><th>Login</th><th>Lihat Data</th><th>CRUD</th><th>Manajemen User</th></tr>
+    <tr><td><span class="tag tag-r">admin</span></td><td>✅</td><td>Semua</td><td>✅</td><td>✅</td></tr>
+    <tr><td><span class="tag tag-b">user</span></td><td>✅</td><td>Profil sendiri</td><td>Terbatas</td><td>❌</td></tr>
+    <tr><td><span class="tag tag-g">guest</span></td><td>❌</td><td>Hanya publik</td><td>❌</td><td>❌</td></tr>
+  </table>
+  <div class="bx">💡 Mulai dari <strong>2 role</strong> dulu: admin & user. Nanti bisa diperluas ke 3+ role.</div>
+</section>
+
+<!-- SLIDE 5: HELPER FUNCTIONS -->
+<section>
+  <h2>🛠️ auth.php — Dengan Role Helpers</h2>
+  <code class="cd"><?php<br>// auth.php<br>session_start();<br><br>if (!isset($_SESSION['user_id'])) {<br>  header("Location: login.php");<br>  exit();<br>}<br><br>function isAdmin(): bool {<br>  return ($_SESSION['role'] ?? '') === 'admin';<br>}<br><br>function isUser(): bool {<br>  return ($_SESSION['role'] ?? '') === 'user';<br>}<br><br>function requireRole(string $role): void {<br>  if (($_SESSION['role'] ?? '') !== $role) {<br>    header("Location: /403.php");<br>    exit();<br>  }<br>}<br>?></code>
+</section>
+
+<!-- SLIDE 6: ROLE-BASED ROUTING -->
+<section>
+  <h2>🔀 Redirect Berdasarkan Role</h2>
+  <code class="cd"><?php<br>// dashboard.php — entry point setelah login<br>require 'auth.php';<br><br>if (isAdmin()) {<br>  header("Location: admin/dashboard.php");<br>} elseif (isUser()) {<br>  header("Location: user/dashboard.php");<br>} else {<br>  header("Location: /login.php");<br>}<br>exit();<br>?></code>
+  <div class="g2" style="margin-top:15px">
+    <div class="bx">
+      <strong>admin/dashboard.php</strong><br>
+      ✅ Lihat semua data<br>
+      ✅ CRUD lengkap<br>
+      ✅ Manajemen user
+    </div>
+    <div class="gl">
+      <strong>user/dashboard.php</strong><br>
+      👤 Lihat profil sendiri<br>
+      ✏️ Edit data sendiri<br>
+      ❌ Tidak bisa hapus data lain
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 7: KONDISIONAL UI -->
+<section>
+  <h2>🎨 Tombol & Menu Kondisional</h2>
+  <div class="g2">
+    <div>
+      <h3>Navbar Kondisional</h3>
+      <code class="cd"><nav><br>  <a href="index.php">Beranda</a><br>  <?php if (isLogin()): ?><br>    <a href="dashboard.php">Dashboard</a><br>  <?php endif; ?><br>  <?php if (isAdmin()): ?><br>    <a href="admin/data.php">Kelola Data</a><br>  <?php endif; ?><br></nav></code>
+    </div>
+    <div>
+      <h3>Tombol Hapus (admin only)</h3>
+      <code class="cd"><?php if (isAdmin()): ?><br>  <a href="hapus.php?id=<?= $row['id'] ?>"<br>     onclick="return confirm('Yakin?')"<br>     class="bg-red-500 text-white<br>            px-3 py-1 rounded<br>            text-sm"><br>    🗑️ Hapus<br>  </a><br><?php endif; ?></code>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 8: FOLDER STRUCTURE -->
+<section>
+  <h2>📁 Struktur Folder RBAC</h2>
+  <code class="cd">proyek/<br>├── config.php          ← koneksi DB<br>├── auth.php            ← session + helpers<br>├── login.php           ← form login<br>├── register.php        ← form register<br>├── logout.php          ← destroy session<br>├── index.php           ← halaman publik<br>├── 403.php             ← akses ditolak<br>├── admin/<br>│   ├── dashboard.php   ← admin view<br>│   ├── data.php        ← CRUD lengkap<br>│   ├── tambah.php      ← tambah data<br>│   ├── edit.php        ← edit data<br>│   └── hapus.php       ← hapus data<br>└── user/<br>    ├── dashboard.php   ← user view<br>    └── profil.php      ← edit profil</code>
+</section>
+
+<!-- SLIDE 9: PENGAYAAN 2026 -->
+<section>
+  <h2>🚀 Pengayaan: Zero Trust Architecture</h2>
+  <div class="g2">
+    <div>
+      <span class="tag tag-b">Zero Trust</span>
+      <p style="font-size:.8em"><strong>"Never trust, always verify"</strong> — setiap request harus autentikasi & otorisasi, termasuk dari dalam jaringan.</p>
+      <span class="tag tag-g">OAuth 2.1</span>
+      <p style="font-size:.8em">Standar terbaru untuk delegated authorization. Login via third-party.</p>
+    </div>
+    <div>
+      <span class="tag tag-r">Laravel Gates</span>
+      <p style="font-size:.8em"><code>Gate::define('edit-user', fn($u,$t) => $u->id === $t->id)</code></p>
+      <p style="font-size:.8em">Framework-level authorization: Policy, Gate, Middleware.</p>
+    </div>
+  </div>
+  <div class="gl">💡 Prinsip: <strong>Principle of Least Privilege</strong> — beri akses minimum yang diperlukan.</div>
+</section>
+
+<!-- SLIDE 10: CLOSING -->
+<section class="center-slide" data-background-color="#0e2b3d" data-background-opacity="0.9">
+  <p style="font-size:3em">👑</p>
+  <h1 style="color:#fff;font-size:2em">Praktikum</h1>
+  <p style="color:var(--pg);font-size:1.1em">RBAC untuk Proyek</p>
+  <ul style="color:#aaa;font-size:.8em;list-style:none;text-align:center">
+    <li>✅ 2+ role (admin, user)</li>
+    <li>✅ Admin: CRUD lengkap</li>
+    <li>✅ User: lihat profil sendiri</li>
+    <li>✅ Tombol Hapus hanya untuk admin</li>
+    <li>✅ Dashboard berbeda per role</li>
+    <li>✅ Folder structure terpisah</li>
+  </ul>
+  <p style="color:#aaa;font-size:.7em;margin-top:2em">POLITAP IFK1317 — DPW 1</p>
+</section>
+
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script>Reveal.initialize({hash:true,slideNumber:true,transition:'slide',center:false});</script>
+</body></html>

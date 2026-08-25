@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Template Slide UTS - Politap</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 p-10 min-h-screen flex items-center justify-center">
+    <div class="max-w-4xl w-full bg-white rounded-2xl shadow-2xl overflow-hidden">
+        <!-- Slide 1: Cover -->
+        <div class="bg-gradient-to-r from-slate-900 to-blue-900 text-white p-10 text-center">
+            <p class="text-sm uppercase tracking-widest text-amber-400 font-semibold">Politeknik Negeri Ketapang (POLITAP)</p>
+            <h1 class="text-3xl font-extrabold mt-4">SISTEM INFORMASI AKADEMIK</h1>
+            <p class="text-slate-300 mt-2">Mata Kuliah: IFK1317 - Desain dan Pemrograman Web 1</p>
+            <p class="text-amber-400 mt-6 font-semibold">Kelompok 1:</p>
+            <p class="text-sm">Budi Santoso (32026001) | Siti Rahma (32026002) | Ahmad Zulkarnain (32026003)</p>
+        </div>
+
+        <!-- Slide 2: Sitemap -->
+        <div class="p-10">
+            <h2 class="text-xl font-bold text-slate-800 mb-4">🗺️ Sitemap & Arsitektur</h2>
+            <div class="bg-slate-50 p-4 rounded-lg border text-sm text-slate-700">
+                <pre>
+BERANDA (index.html)
+├── Header + Nav (Link ke semua halaman)
+├── Hero Section
+├── Grid: 4 Program Studi
+├── Berita Terbaru (2 artikel)
+└── Footer
+
+PROFIL (profil.html)
+├── Biodata Diri + Foto
+├── Tabel Data Mahasiswa
+└── Hobi & Minat
+
+KONTAK (kontak.html)
+├── Form Kontak
+└── Info Email & Telepon
+                </pre>
+            </div>
+        </div>
+
+        <!-- Slide 3: Tech Stack -->
+        <div class="p-10 bg-slate-50">
+            <h2 class="text-xl font-bold text-slate-800 mb-4">🛠️ Technology Stack</h2>
+            <div class="grid grid-cols-2 gap-4 text-sm">
+                <div class="bg-white p-4 rounded-lg shadow"><span class="font-bold">Frontend:</span><br>HTML5 Semantic, Tailwind CSS, JavaScript</div>
+                <div class="bg-white p-4 rounded-lg shadow"><span class="font-bold">Tools:</span><br>VS Code, Laragon, Chrome DevTools</div>
+                <div class="bg-white p-4 rounded-lg shadow"><span class="font-bold">Backend (Next):</span><br>PHP Native, MySQL (mulai W11)</div>
+                <div class="bg-white p-4 rounded-lg shadow"><span class="font-bold">Metode:</span><br>Project Based Learning (PBL)</div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Demo -->
+        <div class="p-10">
+            <h2 class="text-xl font-bold text-slate-800 mb-4">📱 Demo Fitur</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
+                <div class="bg-green-50 p-4 rounded-lg border border-green-200 text-center">
+                    <p class="font-bold">✅ Responsif</p>
+                    <p class="text-slate-600">Berfungsi di HP & Laptop</p>
+                </div>
+                <div class="bg-blue-50 p-4 rounded-lg border border-blue-200 text-center">
+                    <p class="font-bold">✅ Navigasi</p>
+                    <p class="text-slate-600">6 halaman terhubung</p>
+                </div>
+                <div class="bg-purple-50 p-4 rounded-lg border border-purple-200 text-center">
+                    <p class="font-bold">✅ UI Modern</p>
+                    <p class="text-slate-600">Tailwind + Flexbox/Grid</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

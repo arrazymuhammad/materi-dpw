@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<!-- Proyek Referensi Dosen — Kedai Kopi Nusantara — Minggu 2 -->
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kedai Kopi Nusantara — Beranda</title>
+</head>
+<body>
+
+  <a href="#konten-utama" class="skip-link">Lompat ke konten utama</a>
+
+  <header>
+    <p>Kedai Kopi Nusantara</p>
+    <nav aria-label="Navigasi utama">
+      <a href="index.html">Beranda</a>
+      <a href="katalog.html">Menu</a>
+    </nav>
+  </header>
+
+  <main id="konten-utama">
+
+    <section>
+      <h1>Selamat Datang di Kedai Kopi Nusantara</h1>
+      <p>Kedai Kopi Nusantara menyajikan kopi asli Nusantara dengan racikan modern sejak tahun 2020, berlokasi di jantung kota Ketapang.</p>
+      <p>Kami percaya secangkir kopi yang baik dimulai dari biji kopi pilihan dan tangan barista yang terlatih.</p>
+    </section>
+
+    <section>
+      <h2>Kenapa Memilih Kami</h2>
+      <ul>
+        <li>Biji kopi lokal pilihan dari petani Nusantara</li>
+        <li>Barista bersertifikat dengan racikan konsisten</li>
+        <li>Suasana nyaman untuk kerja maupun bersantai</li>
+      </ul>
+      <blockquote>"Pelayanannya ramah dan kopinya selalu konsisten enak!" — Pelanggan Setia</blockquote>
+    </section>
+
+    <section>
+      <h2>Produk Unggulan</h2>
+
+      <article>
+        <img src="assets/img/kopi-susu-gula-aren.svg" alt="Segelas kopi susu gula aren dengan es batu di gelas plastik bening" width="250">
+        <h3>Kopi Susu Gula Aren</h3>
+        <p>Kategori: Kopi Susu</p>
+        <p>Espresso, susu segar, gula aren asli. Rp 18.000</p>
+      </article>
+
+      <article>
+        <img src="assets/img/es-kopi-kenangan.svg" alt="Es kopi kenangan dengan lapisan susu dan kopi dalam gelas tinggi" width="250">
+        <h3>Es Kopi Kenangan</h3>
+        <p>Kategori: Kopi Susu</p>
+        <p>Signature blend dengan es batu. Rp 20.000</p>
+      </article>
+
+      <article>
+        <img src="assets/img/matcha-latte.svg" alt="Matcha latte hijau dengan buih susu di atasnya" width="250">
+        <h3>Matcha Latte</h3>
+        <p>Kategori: Non-Kopi</p>
+        <p>Bubuk matcha premium dengan susu. Rp 22.000</p>
+      </article>
+    </section>
+
+    <aside>
+      <h2>Promo Minggu Ini</h2>
+      <p>Beli 2 gratis 1 untuk semua menu kopi susu, khusus hari Senin.</p>
+    </aside>
+
+    <section>
+      <h2>Jam Operasional</h2>
+      <table>
+        <caption>Jam Buka Kedai Kopi Nusantara</caption>
+        <thead>
+          <tr>
+            <th scope="col">Hari</th>
+            <th scope="col">Jam Buka</th>
+            <th scope="col">Jam Tutup</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Senin - Jumat</th>
+            <td>08.00</td>
+            <td>21.00</td>
+          </tr>
+          <tr>
+            <th scope="row">Sabtu - Minggu</th>
+            <td>09.00</td>
+            <td>22.00</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Hubungi Kami</h2>
+      <form action="#" method="POST">
+        <p>
+          <label for="nama">Nama</label><br>
+          <input type="text" id="nama" name="nama" required minlength="3" placeholder="contoh: Ahmad Fauzi">
+        </p>
+
+        <p>
+          <label for="email">Email</label><br>
+          <input type="email" id="email" name="email" required placeholder="contoh: nama@email.com">
+        </p>
+
+        <p>
+          <label for="hp">No. HP</label><br>
+          <input type="tel" id="hp" name="hp" required pattern="[0-9]{10,13}" title="Masukkan 10-13 digit angka tanpa spasi" placeholder="contoh: 081234567890">
+        </p>
+
+        <fieldset>
+          <legend>Topik Pesan</legend>
+          <input type="radio" id="tanya" name="topik" value="tanya">
+          <label for="tanya">Pertanyaan</label><br>
+
+          <input type="radio" id="saran" name="topik" value="saran">
+          <label for="saran">Saran</label><br>
+
+          <input type="radio" id="komplain" name="topik" value="komplain">
+          <label for="komplain">Komplain</label>
+        </fieldset>
+
+        <p>
+          <label for="pesan">Pesan</label><br>
+          <textarea id="pesan" name="pesan" rows="4" required minlength="10"></textarea>
+        </p>
+
+        <p>
+          <button type="submit">Kirim Pesan</button>
+          <button type="reset">Kosongkan</button>
+        </p>
+      </form>
+    </section>
+
+  </main>
+
+  <footer>
+    <address>
+      Jl. Merdeka No. 10, Ketapang<br>
+      Telepon: <a href="tel:081234567890">0812-3456-7890</a> |
+      Email: <a href="mailto:halo@kedaikopinusantara.id">halo@kedaikopinusantara.id</a>
+    </address>
+    <p>&copy; 2026 Kedai Kopi Nusantara</p>
+  </footer>
+
+</body>
+</html>

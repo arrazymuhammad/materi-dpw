@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WK07 — CSS Lanjutan | Politap IFK1317</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css">
+<style>
+:root { --pb: #1a5276; --pd: #0e2b3d; --pg: #f1c40f; --pl: #2980b9; }
+.reveal { font-family: 'Segoe UI', sans-serif; }
+section { text-align: left; padding: 40px 60px; }
+.center-slide { text-align: center; }
+h1, h2 { color: var(--pb); font-weight: 800; }
+h3 { color: var(--pd); }
+ul { font-size: 0.85em; }
+li { margin-bottom: 0.35em; }
+code { background: #f1f2f6; padding: 2px 6px; border-radius: 4px; color: #e74c3c; font-size: 0.9em; }
+pre code { background: #0e2b3d; color: #f8f9fa; padding: 15px; border-radius: 8px; font-size: 0.75em; display: block; overflow-x: auto; }
+.bx { background: #eaf2f8; border-left: 4px solid var(--pl); padding: 15px 20px; border-radius: 0 8px 8px 0; margin: 15px 0; font-size: 0.8em; }
+.gl { background: #fffde7; border-left: 4px solid #f39c12; padding: 15px 20px; border-radius: 0 8px 8px 0; margin: 15px 0; font-size: 0.8em; }
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+.badge { background: var(--pg); color: var(--pd); padding: 3px 8px; border-radius: 12px; font-weight: bold; font-size: 0.7em; }
+</style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- SLIDE 1 -->
+<section class="center-slide" data-background-color="#f8f9fa">
+  <h1 style="font-size:2.8em">CSS LANJUTAN</h1>
+  <p style="font-size:1.3em;color:var(--pd)">Animations, Variables, Responsive & Modern Features</p>
+  <p style="color:#666;font-size:0.8em">Pertemuan 7 — IFK1317 | POLITAP</p>
+</section>
+
+<!-- SLIDE 2 -->
+<section>
+  <h2>📋 Agenda Pembelajaran</h2>
+  <div class="g2" style="font-size:0.85em">
+    <div>
+      <ul>
+        <li><strong>1</strong> CSS Animations (<code>@keyframes</code>)</li>
+        <li><strong>2</strong> CSS Transitions</li>
+        <li><strong>3</strong> CSS Gradients (Linear & Radial)</li>
+        <li><strong>4</strong> CSS Custom Properties</li>
+      </ul>
+    </div>
+    <div>
+      <ul>
+        <li><strong>5</strong> Filters & Backdrop Filters</li>
+        <li><strong>6</strong> Media Queries & Breakpoints</li>
+        <li><strong>7</strong> Container Queries <span class="badge">2026!</span></li>
+        <li><strong>8</strong> Dark Mode & CSS Layer</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 3 -->
+<section>
+  <h2>🎬 1. CSS Animations (<code>@keyframes</code>)</h2>
+  <p style="font-size:0.85em">Membuat pergerakan multi-step tanpa JavaScript menggunakan <code>@keyframes</code>.</p>
+  <div class="g2">
+    <div>
+      <pre><code>@keyframes slideIn {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.hero-title {
+  animation: slideIn 0.8s ease-out;
+}</code></pre>
+    </div>
+    <div style="font-size:0.8em">
+      <h4>💡 Properti Utama:</h4>
+      <ul>
+        <li><code>animation-name</code>: Nama keyframe</li>
+        <li><code>animation-duration</code>: Durasi waktu</li>
+        <li><code>animation-timing-function</code>: Kecepatan (ease, linear)</li>
+        <li><code>animation-iteration-count</code>: Jumlah (1, infinite)</li>
+      </ul>
+      <div class="bx">Berguna untuk loading spinner, hero entrance, & animasi scroll!</div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 4 -->
+<section>
+  <h2>⚡ 2. CSS Transitions</h2>
+  <p style="font-size:0.85em">Perubahan halus antar state (misal: saat hover atau focus).</p>
+  <div class="g2">
+    <div>
+      <pre><code>.card {
+  background: white;
+  transform: translateY(0);
+  transition: transform 0.3s ease, 
+              box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+}</code></pre>
+    </div>
+    <div style="font-size:0.8em">
+      <h4>🔄 Transition vs Animation:</h4>
+      <ul>
+        <li><strong>Transition</strong>: Butuh pemicu / trigger (hover, active, class change).</li>
+        <li><strong>Animation</strong>: Bisa jalan sendiri & punya banyak tahapan (multi-step).</li>
+      </ul>
+      <div class="gl"><strong>Best Practice:</strong> Selalu batasi properti yang di-transition (misal: <code>transform</code> dan <code>opacity</code>) demi performa browser.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 5 -->
+<section>
+  <h2>🎨 3. CSS Gradients</h2>
+  <p style="font-size:0.85em">Gradasi warna modern tanpa menggunakan file gambar fisik.</p>
+  <div class="g2">
+    <div>
+      <h4>Linear Gradient</h4>
+      <pre><code>.hero {
+  background: linear-gradient(
+    135deg, 
+    #1a5276 0%, 
+    #0e2b3d 100%
+  );
+}</code></pre>
+    </div>
+    <div>
+      <h4>Radial Gradient</h4>
+      <pre><code>.circle-bg {
+  background: radial-gradient(
+    circle at center, 
+    #f1c40f, 
+    #2980b9
+  );
+}</code></pre>
+    </div>
+  </div>
+  <div class="bx" style="margin-top:20px">
+    <strong>💡 Pro-tip:</strong> Gabungkan gradient dengan `background-image` sebagai overlay agar teks selalu terbaca jelas di atas gambar!
+  </div>
+</section>
+
+<!-- SLIDE 6 -->
+<section>
+  <h2>📦 4. CSS Custom Properties (Variables)</h2>
+  <p style="font-size:0.85em">Simpan nilai desain di satu tempat untuk kemudahan maintenance.</p>
+  <pre><code>:root {
+  --primary: #1a5276;
+  --dark: #0e2b3d;
+  --gold: #f1c40f;
+  --radius-lg: 12px;
+}
+
+.button {
+  background-color: var(--primary);
+  border-radius: var(--radius-lg);
+}</code></pre>
+  <div class="g2" style="font-size:0.8em;margin-top:15px">
+    <div>✅ <strong>Single Source of Truth:</strong> Ganti 1 baris di <code>:root</code>, seluruh web berubah!</div>
+    <div>🌙 <strong>Dynamic Theming:</strong> Sangat memudahkan pembuatan Dark Mode!</div>
+  </div>
+</section>
+
+<!-- SLIDE 7 -->
+<section>
+  <h2>🔮 5. Filters & Backdrop Filters</h2>
+  <p style="font-size:0.85em">Efek visual kelas studio langsung di browser.</p>
+  <div class="g2">
+    <div>
+      <h4>CSS Filter (Pada Elemen)</h4>
+      <pre><code>img {
+  filter: grayscale(100%) blur(2px);
+  transition: filter 0.3s;
+}
+
+img:hover {
+  filter: grayscale(0%) blur(0);
+}</code></pre>
+    </div>
+    <div>
+      <h4>Backdrop Filter (Glassmorphism)</h4>
+      <pre><code>.glass-card {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 16px;
+}</code></pre>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 8 -->
+<section>
+  <h2>📱 6. Responsive Design (Media Queries)</h2>
+  <p style="font-size:0.85em">Desain yang beradaptasi dari smartphone hingga layar desktop lebar.</p>
+  <pre><code>/* Mobile-First Default (< 768px) */
+.grid-container { display: grid; grid-template-columns: 1fr; }
+
+/* Tablet Breakpoint (>= 768px) */
+@media (min-width: 768px) {
+  .grid-container { grid-template-columns: 1fr 1fr; }
+}
+
+/* Desktop Breakpoint (>= 1024px) */
+@media (min-width: 1024px) {
+  .grid-container { grid-template-columns: 1fr 1fr 1fr; }
+}</code></pre>
+  <div class="bx"><strong>Rule of Thumb:</strong> Gunakan pendekatan <em>Mobile-First</em> — rancang untuk HP dulu, baru tambahkan aturan untuk layar besar.</div>
+</section>
+
+<!-- SLIDE 9 -->
+<section>
+  <h2>📦 7. Container Queries <span class="badge">2026!</span></h2>
+  <p style="font-size:0.85em">Responsivitas berdasarkan ukuran <strong>parent container</strong>, bukan ukuran layar!</p>
+  <pre><code>/* 1. Definisikan container */
+.sidebar-widget {
+  container-type: inline-size;
+  container-name: widget;
+}
+
+/* 2. Styling berdasarkan lebar container */
+@container widget (min-width: 300px) {
+  .card { display: flex; flex-direction: row; }
+}
+
+@container widget (max-width: 299px) {
+  .card { display: flex; flex-direction: column; }
+}</code></pre>
+  <div class="gl"><strong>Mengapa Penting?</strong> Komponen menjadi benar-benar independen dan bisa dipasang di mana saja tanpa rusak tampilannya!</div>
+</section>
+
+<!-- SLIDE 10 -->
+<section>
+  <h2>🌙 8. Dark Mode & <code>@layer</code></h2>
+  <div class="g2" style="font-size:0.8em">
+    <div>
+      <h4>Dark Mode dengan Variabel</h4>
+      <pre><code>:root {
+  --bg: #ffffff;
+  --text: #1a1a1a;
+}
+
+.dark {
+  --bg: #0e2b3d;
+  --text: #f8f9fa;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}</code></pre>
+    </div>
+    <div>
+      <h4>Organisasi Kode dengan <code>@layer</code></h4>
+      <pre><code>@layer base, components, utilities;
+
+@layer base {
+  body { font-family: sans-serif; }
+}
+
+@layer components {
+  .btn { padding: 8px 16px; }
+}
+
+@layer utilities {
+  .mt-4 { margin-top: 1rem; }
+}</code></pre>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 11: PENGAYAAN -->
+<section>
+  <h2>🔥 View Transitions API: Native Browser Page Transitions</h2>
+  <div class="gl">
+    <p><strong>View Transitions API</strong> = efek transisi antar halaman tanpa library, murni CSS + sedikit JS. Di Chrome 111+, browser handle animasi fade/slide antar halaman SPA-style.</p>
+    <p style="margin-top:10px">Kode minimal: tambah <code>@view-transition { navigation: auto; }</code> di CSS → transisi otomatis setiap navigasi.</p>
+    <p style="margin-top:10px">🎬 <strong>Cari di YouTube:</strong> "View Transitions API Tutorial" | "CSS scroll-driven animations 2026"</p>
+  </div>
+</section>
+
+<!-- SLIDE 12 -->
+<section class="center-slide" data-background-color="#1a5276">
+  <h1 style="color:white">SIAP PRAKTIKUM? 🚀</h1>
+  <p style="color:#f1c40f;font-size:1.2em">Buka panduan praktikum dan mulai moding Advanced CSS!</p>
+  <p style="color:#eaf2f8;font-size:0.8em;margin-top:30px">Jangan lupa komit & push ke GitHub setiap selesai 1 modul!</p>
+</section>
+
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script>Reveal.initialize({ hash: true, slideNumber: true });</script>
+</body>
+</html>

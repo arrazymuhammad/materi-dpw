@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "nama": "Fotografi",
+    "kategori": "Seni",
+    "level": "Menengah",
+    "deskripsi": "Suka motret pemandangan sekitar Ketapang, terutama saat matahari terbenam di tepi sungai."
+  },
+  {
+    "id": 2,
+    "nama": "Coding",
+    "kategori": "Teknologi",
+    "level": "Pemula",
+    "deskripsi": "Baru mulai belajar HTML minggu ini — targetnya semester ini bisa bikin website UMKM sendiri dari nol."
+  },
+  {
+    "id": 3,
+    "nama": "Badminton",
+    "kategori": "Olahraga",
+    "level": "Menengah",
+    "deskripsi": "Main tiap Minggu pagi bareng teman sekelas."
+  }
+]

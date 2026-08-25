@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "nama": "Kopi Susu Gula Aren",
+    "kategori": "Kopi Susu",
+    "harga": 18000,
+    "deskripsi": "Espresso, susu segar, gula aren asli.",
+    "gambar": "assets/img/kopi-susu-gula-aren.svg"
+  },
+  {
+    "id": 2,
+    "nama": "Es Kopi Kenangan",
+    "kategori": "Kopi Susu",
+    "harga": 20000,
+    "deskripsi": "Signature blend dengan es batu.",
+    "gambar": "assets/img/es-kopi-kenangan.svg"
+  },
+  {
+    "id": 3,
+    "nama": "Americano",
+    "kategori": "Kopi Hitam",
+    "harga": 15000,
+    "deskripsi": "Espresso murni dengan air panas.",
+    "gambar": "assets/img/americano.svg"
+  },
+  {
+    "id": 4,
+    "nama": "Matcha Latte",
+    "kategori": "Non-Kopi",
+    "harga": 22000,
+    "deskripsi": "Bubuk matcha premium dengan susu.",
+    "gambar": "assets/img/matcha-latte.svg"
+  },
+  {
+    "id": 5,
+    "nama": "Roti Bakar Coklat",
+    "kategori": "Snack",
+    "harga": 12000,
+    "deskripsi": "Roti bakar isi coklat leleh.",
+    "gambar": "assets/img/roti-bakar-coklat.svg"
+  }
+]

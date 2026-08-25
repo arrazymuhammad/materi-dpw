@@ -1,0 +1,152 @@
+/* Blog Pribadi — Ahmad Fauzi — assets/css/blog.css — Minggu 3 (CSS Fundamentals) */
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --warna-header: #2c3e50;
+  --warna-text: #333333;
+  --warna-aksen: #6f4e37;
+  --warna-background: #fefefe;
+  --font-utama: 'Poppins', Arial, sans-serif;
+  --spasi-sm: 8px;
+  --spasi-md: 16px;
+  --spasi-lg: 32px;
+}
+
+body {
+  font-family: var(--font-utama);
+  color: var(--warna-text);
+  background-color: var(--warna-background);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--warna-header);
+  color: white;
+  padding: var(--spasi-sm) var(--spasi-md);
+  z-index: 100;
+}
+
+.skip-link:focus {
+  left: var(--spasi-sm);
+  top: var(--spasi-sm);
+}
+
+header {
+  background-color: var(--warna-header);
+  color: white;
+  padding: var(--spasi-md) var(--spasi-lg);
+}
+
+header h1 {
+  margin: 0 0 var(--spasi-sm) 0;
+  font-size: 1.75rem;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: var(--spasi-md);
+  flex-wrap: wrap;
+}
+
+nav a {
+  text-decoration: none;
+  color: white;
+}
+
+nav a:hover {
+  color: var(--warna-aksen);
+  text-decoration: underline;
+}
+
+main {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: var(--spasi-lg) var(--spasi-md);
+}
+
+h2 { font-size: 1.5rem; margin-top: var(--spasi-lg); }
+h3 { font-size: 1.1rem; }
+
+article {
+  padding: var(--spasi-md);
+  border: 1px solid #eee;
+  border-radius: 6px;
+  margin-bottom: var(--spasi-md);
+}
+
+blockquote {
+  margin: var(--spasi-md) 0;
+  padding-left: var(--spasi-md);
+  border-left: 3px solid var(--warna-aksen);
+  color: #555;
+  font-style: italic;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: var(--spasi-md) 0;
+}
+
+th, td {
+  padding: var(--spasi-sm);
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+th {
+  background-color: var(--warna-header);
+  color: white;
+}
+
+aside {
+  background-color: #fff3cd;
+  border: 1px solid #ffe69c;
+  border-radius: 6px;
+  padding: var(--spasi-md);
+}
+
+label {
+  font-weight: 600;
+  display: inline-block;
+  margin-bottom: 4px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: var(--spasi-sm);
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+button {
+  background-color: var(--warna-header);
+  color: white;
+  padding: var(--spasi-sm) var(--spasi-md);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+button:hover {
+  background-color: var(--warna-aksen);
+}
+
+footer {
+  text-align: center;
+  padding: var(--spasi-md);
+  color: #777;
+}

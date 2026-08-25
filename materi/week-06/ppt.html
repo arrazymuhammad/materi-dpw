@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WK06 — UI Components | Politap IFK1317</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css">
+<style>:root{--pb:#1a5276;--pd:#0e2b3d;--pg:#f1c40f;--pl:#2980b9;}
+.reveal{font-family:'Segoe UI',sans-serif}section{text-align:left;padding:40px 60px}.center-slide{text-align:center}
+h1,h2{color:var(--pb);font-weight:800}h3{color:var(--pd)}ul{font-size:.85em}li{margin-bottom:.35em}
+code{background:#f4f4f4;padding:2px 6px;border-radius:4px;color:#c0392b;font-size:.85em}
+.cd{display:block;background:#1e1e1e;color:#d4d4d4;padding:15px;border-radius:8px;margin:10px 0;font-size:.6em}
+.bx{background:#eaf2f8;border-left:4px solid var(--pl);padding:15px 20px;border-radius:0 8px 8px 0;margin:15px 0;font-size:.8em}
+.gl{background:#fffde7;border-left:4px solid #f39c12;padding:15px 20px;border-radius:0 8px 8px 0;margin:15px 0;font-size:.8em}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+</style></head><body><div class="reveal"><div class="slides">
+
+<section class="center-slide" data-background-color="#f8f9fa">
+<h1 style="font-size:2.8em">UI COMPONENTS</h1>
+<p style="font-size:1.3em;color:var(--pd)">Dashboard, Card, Table, Form, Modal, Navigation</p>
+<p style="color:#666;font-size:.8em">Pertemuan 6 — IFK1317 | POLITAP</p>
+</section>
+
+<section>
+<h2>Component-Based Design</h2>
+<ul>
+<li>Pisahkan UI menjadi potongan <strong>komponen</strong> kecil</li>
+<li>Komponen = reusable (dipakai berkali-kali)</li>
+<li>Konsisten secara visual di seluruh halaman</li>
+<li>Mudah di-maintain (update 1 file, efek ke semua)</li>
+</ul>
+<div class="bx">💡 Analgi: LEGO — balok kecil (button, card) dirangkai jadi struktur besar (halaman, dashboard)</div>
+</section>
+
+<section>
+<h2>🧩 Komponen Inti</h2>
+<div class="g2" style="font-size:.8em">
+<div>
+<h4>Card</h4>
+<code class="cd" style="font-size:.5em"><div class="bg-white rounded-xl shadow-md p-6"><br>&nbsp;&nbsp;<h3>Judul</h3><br>&nbsp;&nbsp;<p>Isi card...</p><br></div></code>
+<h4 style="margin-top:15px">Buttons</h4>
+<code class="cd" style="font-size:.5em"><button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700"><br>&nbsp;&nbsp;Simpan<br></button></code>
+</div>
+<div>
+<h4>Badge</h4>
+<code class="cd" style="font-size:.5em"><span class="bg-green-100 text-green-700 px-2 py-1 rounded-full text-xs font-semibold"><br>&nbsp;&nbsp;Aktif<br></span></code>
+<h4 style="margin-top:15px">Alert</h4>
+<code class="cd" style="font-size:.5em"><div class="bg-red-50 border-l-4 border-red-500 text-red-700 p-4 rounded-lg"><br>&nbsp;&nbsp;❌ Gagal simpan!<br></div></code>
+</div>
+</div>
+</section>
+
+<section>
+<h2>📊 Dashboard Layout</h2>
+<pre style="font-size:.45em;background:#f8f9fa;padding:15px;border-radius:8px">
+┌─────────────────────────────────────┐
+│        <header> Navbar             │
+├──────────┬──────────────────────────┤
+│ <aside>  │  <main>                  │
+│ Sidebar  │  ┌─────┬─────┬─────┐    │
+│ Beranda  │  │Card1│Card2│Card3│    │
+│ Mahasiswa│  └─────┴─────┴─────┘    │
+│ Laporan  │  ┌──────────────────┐    │
+│          │  │   Table Data     │    │
+│          │  └──────────────────┘    │
+├──────────┴──────────────────────────┤
+│        <footer>                     │
+└─────────────────────────────────────┘</pre>
+</section>
+
+<section>
+<h2>⚡ Pengayaan: Design Tokens & Figma</h2>
+<div class="gl">🔥 <strong>Design Tokens</strong> adalah variabel desain (warna, font, spacing) dalam format JSON — CSS, Tailwind, dan Figma bisa sinkron dari 1 sumber!</div>
+<p style="font-size:.8em;margin-top:10px">Startup 2026 pakai <strong>Design Token</strong> via <code>style-dictionary</code> → export ke Tailwind + CSS + Figma dalam 1 command.</p>
+<ul style="font-size:.8em">
+<li>🔸 Warna primer: <code>--color-primary: #1a5276</code></li>
+<li>🔸 Font scale: <code>--font-size-body: 0.875rem</code></li>
+<li>🔸 Spacing: <code>--spacing-card: 1.5rem</code></li>
+<li>🔸 <strong>Tool:</strong> <a href="https://www.figma.com/plugin-docs/">Figma Tokens Plugin</a></li>
+</ul>
+<div class="bx">🎬 YouTube: "Design Tokens with Style Dictionary" — skill wajib UI Designer/Dev 2026!</div>
+</section>
+
+<section class="center-slide" data-background-color="#0e2b3d">
+<p style="font-size:3em">✅</p>
+<h1 style="color:#fff">Praktikum</h1>
+<p style="color:var(--pg)">Buat halaman dashboard + form login + komponen UI!</p>
+<p style="color:#aaa;font-size:.7em;margin-top:2em">POLITAP IFK1317</p>
+</section>
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script>Reveal.initialize({hash:true,slideNumber:true,transition:'slide',center:false});</script>
+</body></html>

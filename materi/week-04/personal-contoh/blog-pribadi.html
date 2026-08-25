@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<!-- Contoh Project Personal (warm-up, tidak dinilai) — hasil akhir Minggu 4 -->
+<!-- Ini CONTOH tujuan akhir, bukan template untuk disalin persis - isi punya kalian sendiri -->
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog Pribadi — Ahmad Fauzi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: { colors: { aksen: '#2c3e50' } } }
+    }
+  </script>
+</head>
+<body class="bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100">
+
+  <a href="#konten-utama" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 bg-aksen text-white px-4 py-2 rounded-lg z-50">Lompat ke konten utama</a>
+
+  <header class="bg-aksen dark:bg-gray-800 text-white p-4 md:p-6">
+    <div class="max-w-2xl mx-auto flex flex-col md:flex-row justify-between items-center gap-2">
+      <h1 class="text-xl font-bold m-0">Blog Ahmad Fauzi</h1>
+      <nav aria-label="Navigasi utama">
+        <ul class="list-none m-0 p-0 flex gap-4 flex-wrap justify-center">
+          <li><a href="#tentang-saya" class="text-white no-underline hover:underline">Tentang</a></li>
+          <li><a href="#hobi" class="text-white no-underline hover:underline">Hobi</a></li>
+          <li><a href="#skill" class="text-white no-underline hover:underline">Skill</a></li>
+          <li><a href="https://github.com" target="_blank" rel="noopener noreferrer" class="text-white no-underline hover:underline">GitHub Saya</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="konten-utama" class="max-w-2xl mx-auto px-4 py-8 md:py-12">
+
+    <section id="tentang-saya" class="mb-12">
+      <h2 class="text-2xl font-semibold mb-4">Tentang Saya</h2>
+      <p class="text-gray-700 dark:text-gray-300 mb-4">Saya mahasiswa Teknologi Informasi POLITAP semester 1, sedang belajar web development lewat mata kuliah Desain dan Pemrograman Web 1.</p>
+      <figure class="mb-4">
+        <img src="../referensi/assets/img/kopi-susu-gula-aren.svg" alt="Ilustrasi placeholder — nanti diganti foto profil asli" class="w-40 rounded-lg shadow-md">
+        <figcaption class="text-sm text-gray-500 dark:text-gray-400 mt-1">Ahmad Fauzi — Mahasiswa TI POLITAP (foto placeholder, ganti dengan foto asli)</figcaption>
+      </figure>
+      <blockquote class="pl-4 border-l-4 border-aksen italic text-gray-600 dark:text-gray-400">Coding itu seperti menyusun puzzle — <em>menyenangkan</em> begitu potongannya ketemu.</blockquote>
+    </section>
+
+    <section id="hobi" class="mb-12">
+      <h2 class="text-2xl font-semibold mb-4">Hobi</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+        <article class="bg-white dark:bg-gray-800 rounded-lg shadow-md p-4 transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
+          <h3 class="font-semibold mb-1">Fotografi</h3>
+          <p class="text-gray-700 dark:text-gray-300 m-0">Suka motret pemandangan sekitar Ketapang, terutama <strong>saat matahari terbenam</strong> di tepi sungai.</p>
+        </article>
+        <article class="bg-white dark:bg-gray-800 rounded-lg shadow-md p-4 transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
+          <h3 class="font-semibold mb-1">Coding</h3>
+          <p class="text-gray-700 dark:text-gray-300 m-0">Baru mulai belajar HTML minggu ini — targetnya semester ini bisa bikin website UMKM sendiri dari nol.</p>
+        </article>
+      </div>
+      <ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-1">
+        <li>Fotografi landscape</li>
+        <li>Ngoding HTML/CSS</li>
+        <li>Main badminton tiap Minggu pagi</li>
+      </ul>
+    </section>
+
+    <section id="skill" class="mb-12">
+      <h2 class="text-2xl font-semibold mb-4">Skill yang Sedang Dipelajari</h2>
+      <table class="w-full border-collapse">
+        <caption class="text-left font-semibold mb-2">Progress Belajar Ahmad Fauzi — DPW1</caption>
+        <thead>
+          <tr>
+            <th scope="col" class="bg-aksen text-white text-left p-2">Skill</th>
+            <th scope="col" class="bg-aksen text-white text-left p-2">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row" class="text-left p-2 border-b border-gray-200 dark:border-gray-700">HTML5 Semantic</th>
+            <td class="p-2 border-b border-gray-200 dark:border-gray-700">Selesai (Minggu 2)</td>
+          </tr>
+          <tr>
+            <th scope="row" class="text-left p-2 border-b border-gray-200 dark:border-gray-700">CSS Fundamentals</th>
+            <td class="p-2 border-b border-gray-200 dark:border-gray-700">Selesai (Minggu 3)</td>
+          </tr>
+          <tr>
+            <th scope="row" class="text-left p-2 border-b border-gray-200 dark:border-gray-700">Tailwind & Responsive</th>
+            <td class="p-2 border-b border-gray-200 dark:border-gray-700">Sedang belajar (Minggu 4)</td>
+          </tr>
+          <tr>
+            <th scope="row" class="text-left p-2 border-b border-gray-200 dark:border-gray-700">JavaScript</th>
+            <td class="p-2 border-b border-gray-200 dark:border-gray-700">Belum mulai (mulai Minggu 7)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <aside class="mb-12 bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-4">
+      <p class="m-0">Sedang belajar: Responsive Layout & Tailwind CSS (Minggu 4, DPW1)</p>
+    </aside>
+
+    <section>
+      <h2 class="text-2xl font-semibold mb-4">Tinggalkan Komentar</h2>
+      <form action="#" method="POST" class="flex flex-col gap-4 max-w-md">
+        <p>
+          <label for="nama-komentar" class="block font-semibold mb-1">Nama</label><br>
+          <input type="text" id="nama-komentar" name="nama" required minlength="3" placeholder="contoh: Budi Santoso"
+            class="w-full border border-gray-300 dark:border-gray-600 dark:bg-gray-800 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-aksen">
+        </p>
+
+        <p>
+          <label for="komentar" class="block font-semibold mb-1">Komentar</label><br>
+          <textarea id="komentar" name="komentar" rows="3" required minlength="5"
+            class="w-full border border-gray-300 dark:border-gray-600 dark:bg-gray-800 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-aksen"></textarea>
+        </p>
+
+        <button type="submit" class="bg-aksen text-white px-4 py-2 rounded-lg transition-colors duration-200 hover:bg-gray-700 self-start">Kirim Komentar</button>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="text-center p-8 text-gray-500 dark:text-gray-400">
+    <p class="m-0">&copy; 2026 Ahmad Fauzi — dibuat untuk latihan mata kuliah IFK1317 DPW1, tidak dinilai.</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WK09 — PHP Dasar | Politap IFK1317</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css">
+<style>:root{--pb:#1a5276;--pd:#0e2b3d;--pg:#f1c40f;--pl:#2980b9;}</style>
+<link rel="stylesheet" href="../shared/styles.css">
+<style>.reveal{font-family:'Segoe UI',sans-serif}section{text-align:left;padding:40px 60px}.center-slide{text-align:center}
+h1,h2{color:var(--pb);font-weight:800}h3{color:var(--pd)}ul{font-size:.85em}li{margin-bottom:.35em}
+code{background:#f4f4f4;padding:2px 6px;border-radius:4px;color:#c0392b;font-size:.85em}
+.cd{display:block;background:#1e1e1e;color:#d4d4d4;padding:15px;border-radius:8px;margin:10px 0;font-size:.6em}
+.bx{background:#eaf2f8;border-left:4px solid var(--pl);padding:15px 20px;border-radius:0 8px 8px 0;margin:15px 0;font-size:.8em}
+.gl{background:#fffde7;border-left:4px solid #f39c12;padding:15px 20px;border-radius:0 8px 8px 0;margin:15px 0;font-size:.8em}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+</style></head><body><div class="reveal"><div class="slides">
+
+<section class="center-slide" data-background-color="#f8f9fa">
+<h1 style="font-size:2.8em">PHP DASAR</h1>
+<p style="font-size:1.3em;color:var(--pd)">Variabel, Tipe Data, Operator, Kontrol Alur</p>
+<p style="color:#666;font-size:.8em">Pertemuan 9 — IFK1317 | POLITAP</p>
+</section>
+
+<section>
+<h2>📋 Agenda</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:15px;font-size:.85em">
+<div><div class="agenda-item"><span class="agenda-num">1</span> PHP Intro & Syntax</div>
+<div class="agenda-item"><span class="agenda-num">2</span> Variabel & Tipe Data</div>
+<div class="agenda-item"><span class="agenda-num">3</span> Operator</div>
+<div class="agenda-item"><span class="agenda-num">4</span> Kondisi: if/else, switch</div></div>
+<div><div class="agenda-item"><span class="agenda-num">5</span> Loop: for, while, foreach</div>
+<div class="agenda-item"><span class="agenda-num">6</span> PHP dalam HTML</div>
+<div class="agenda-item"><span class="agenda-num">7</span> Praktikum Web Profil</div></div>
+</div>
+</section>
+
+<section>
+<h2>🐘 PHP: Intro</h2>
+<ul>
+<li><strong>P</strong>HP <strong>H</strong>ypertext <strong>P</strong>reprocessor</li>
+<li>Bahasa server-side — kode dijalankan di server</li>
+<li>Hasil (HTML) dikirim ke browser</li>
+<li>Source code tidak terlihat oleh user</li>
+<li>File.py → <code>.php</code></li>
+</ul>
+<code class="cd"><?php<br>// Ini kode PHP<br>echo "Hello, POLITAP!";<br>?></code>
+<div class="bx">💡 Semua file PHP harus dijalankan via <strong>localhost</strong> (Apache), bukan double-click file!</div>
+</section>
+
+<section>
+<h2>📦 Variabel & Tipe Data</h2>
+<code class="cd" style="font-size:.55em"><?php<br>$nama = "Budi Santoso";   // string<br>$nim = "32026001";          // string<br>$ipk = 3.78;                // float/double<br>$isAktif = true;            // boolean<br>$semester = 1;              // integer<br><br>echo "Nama: $nama";         // variabel di string<br>echo 'Nama: ' . $nama;      // concatenation dengan .<br>?></code>
+</section>
+
+<section>
+<h2>🧮 Operator</h2>
+<div class="g2">
+<div>
+<h4>Aritmatika</h4>
+<code class="cd" style="font-size:.5em">$a + $b  // penjumlahan<br>$a - $b  // pengurangan<br>$a * $b  // perkalian<br>$a / $b  // pembagian<br>$a % $b  // modulus</code>
+<h4 style="margin-top:15px">Perbandingan</h4>
+<code class="cd" style="font-size:.5em">$a == $b   // sama nilai<br>$a === $b  // sama tipe & nilai<br>$a != $b   // tidak sama</code>
+</div>
+<div>
+<h4>Logika</h4>
+<code class="cd" style="font-size:.5em">$a && $b   // AND<br>$a || $b   // OR<br>!$a        // NOT</code>
+<h4 style="margin-top:15px">String</h4>
+<code class="cd" style="font-size:.5em">$greeting = "Halo " . $nama;<br>$greeting .= "! Apa kabar?";</code>
+</div>
+</div>
+</section>
+
+<section>
+<h2>🔀 Kondisi</h2>
+<div class="g2">
+<div>
+<h4>if/else</h4>
+<code class="cd" style="font-size:.5em"><?php if ($nilai >= 80): ?><br>&nbsp;&nbsp;<p>A</p><br><?php elseif ($nilai >= 60): ?><br>&nbsp;&nbsp;<p>B</p><br><?php else: ?><br>&nbsp;&nbsp;<p>C</p><br><?php endif; ?></code>
+</div>
+<div>
+<h4>switch</h4>
+<code class="cd" style="font-size:.5em"><?php<br>switch ($role) {<br>&nbsp;&nbsp;case 'admin':<br>&nbsp;&nbsp;&nbsp;&nbsp;echo "Admin"; break;<br>&nbsp;&nbsp;case 'user':<br>&nbsp;&nbsp;&nbsp;&nbsp;echo "User"; break;<br>&nbsp;&nbsp;default:<br>&nbsp;&nbsp;&nbsp;&nbsp;echo "Guest";<br>}<br>?></code>
+</div>
+</div>
+</section>
+
+<section>
+<h2>🔄 Loop</h2>
+<div class="g2">
+<div>
+<h4>for</h4>
+<code class="cd" style="font-size:.5em"><?php for ($i=1; $i<=5; $i++): ?><br>&nbsp;&nbsp;<p>Baris ke-<?= $i ?></p><br><?php endfor; ?></code>
+<h4 style="margin-top:15px">foreach</h4>
+<code class="cd" style="font-size:.5em"><?php foreach ($items as $item): ?><br>&nbsp;&nbsp;<li><?= $item ?></li><br><?php endforeach; ?></code>
+</div>
+<div>
+<h4>while</h4>
+<code class="cd" style="font-size:.5em"><?php<br>$i = 1;<br>while ($i <= 5) {<br>&nbsp;&nbsp;echo $i;<br>&nbsp;&nbsp;$i++;<br>}<br>?></code>
+</div>
+</div>
+</section>
+
+<section>
+<h2>⚡ Pengayaan: PHP 8.4+ Features</h2>
+<div class="gl">🔥 <strong>PHP 8.4</strong> (rilis 2025/2026) — performa makin ngebut dengan JIT! Framework Laravel makin cepat, PHP juga mulai dipakai di startup AI!</div>
+<p style="font-size:.8em;margin-top:10px">Fitur baru di PHP 8+:</p>
+<ul style="font-size:.8em">
+<li>🔹 <strong>Constructor Property Promotion</strong> → class lebih ringkas</li>
+<li>🔹 <strong>Match Expression</strong> → switch yang lebih powerful</li>
+<li>🔹 <strong>Named Arguments</strong> → panggil fungsi dengan nama parameter</li>
+<li>🔹 <strong>Readonly Properties</strong> → properti sekali set, tidak bisa diubah</li>
+</ul>
+<div class="bx">📚 PHP masih dipakai 78% website dunia (W3Techs 2026) — bukan bahasa mati!</div>
+</section>
+
+<section class="center-slide" data-background-color="#0e2b3d">
+<p style="font-size:3em">✅</p>
+<h1 style="color:#fff">Praktikum</h1>
+<p style="color:var(--pg)">Buat halaman profil dinamis dengan PHP + Tailwind!</p>
+<p style="color:#aaa;font-size:.7em;margin-top:2em">POLITAP IFK1317</p>
+</section>
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script>Reveal.initialize({hash:true,slideNumber:true,transition:'slide',center:false});</script>
+</body></html>

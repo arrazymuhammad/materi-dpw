@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WK04 — CSS Layout | Politap IFK1317</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css">
+<link rel="stylesheet" href="../shared/styles.css">
+</head><body><div class="reveal"><div class="slides">
+
+<section class="center-slide" data-background-color="#f8f9fa">
+<h1 style="font-size:2.8em">CSS LAYOUT</h1>
+<p style="font-size:1.3em;color:var(--pd)">Box Model, Flexbox, Grid, Positioning</p>
+<p style="color:#666;font-size:.8em">Pertemuan 4 — IFK1317 | POLITAP</p>
+</section>
+
+<section>
+<h2>📦 CSS Box Model</h2>
+<pre style="font-size:.5em;background:#f8f9fa;padding:15px;border-radius:8px">
+┌──────────────────────────────────┐
+│          margin                  │
+│  ┌──────────────────────────┐    │
+│  │        border            │    │
+│  │  ┌──────────────────┐    │    │
+│  │  │     padding      │    │    │
+│  │  │  ┌──────────┐    │    │    │
+│  │  │  │  CONTENT │    │    │    │
+│  │  │  └──────────┘    │    │    │
+│  │  └──────────────────┘    │    │
+│  └──────────────────────────┘    │
+└──────────────────────────────────┘</pre>
+<div class="box">💡 <strong>box-sizing: border-box</strong> → width sudah termasuk padding + border. Selalu gunakan!</div>
+</section>
+
+<section>
+<h2>↔️ Flexbox</h2>
+<code class="code">.container {<br>&nbsp;&nbsp;display: flex;<br>&nbsp;&nbsp;justify-content: space-between; /* horizontal */<br>&nbsp;&nbsp;align-items: center;             /* vertical */<br>&nbsp;&nbsp;gap: 1rem;                       /* jarak antar item */<br>}</code>
+<div class="g2" style="font-size:.8em;margin-top:15px;">
+<div>
+<h4>Main Axis (Horizontal)</h4>
+<ul><li><code>flex-start</code></li><li><code>center</code></li><li><code>flex-end</code></li><li><code>space-between</code></li><li><code>space-around</code></li></ul>
+</div>
+<div>
+<h4>Cross Axis (Vertical)</h4>
+<ul><li><code>flex-start</code></li><li><code>center</code></li><li><code>flex-end</code></li><li><code>stretch</code></li></ul>
+</div>
+</div>
+</section>
+
+<section>
+<h2>📐 CSS Grid</h2>
+<code class="code">.grid {<br>&nbsp;&nbsp;display: grid;<br>&nbsp;&nbsp;grid-template-columns: repeat(3, 1fr);<br>&nbsp;&nbsp;gap: 1rem;<br>}</code>
+<ul style="font-size:.8em">
+<li><code>1fr 2fr</code> — kolom proporsional</li>
+<li><code>repeat(3, 1fr)</code> — 3 kolom sama lebar</li>
+<li><code>grid-column: span 2</code> — item lebar 2 kolom</li>
+</ul>
+</section>
+
+<section>
+<h2>📍 Position</h2>
+<table style="font-size:.75em;width:100%">
+<thead><tr style="background:var(--pb);color:#fff"><th style="padding:8px">Value</th><th style="padding:8px">Behavior</th></tr></thead>
+<tbody>
+<tr><td style="padding:6px"><code>static</code></td><td style="padding:6px">Default — flow normal</td></tr>
+<tr><td style="padding:6px;background:#f9f9f9"><code>relative</code></td><td style="padding:6px;background:#f9f9f9">Offset dari posisi normal</td></tr>
+<tr><td style="padding:6px"><code>absolute</code></td><td style="padding:6px">Offset dari parent terdekat (non-static)</td></tr>
+<tr><td style="padding:6px;background:#f9f9f9"><code>fixed</code></td><td style="padding:6px;background:#f9f9f9">Tetap di layar saat scroll (navbar)</td></tr>
+<tr><td style="padding:6px"><code>sticky</code></td><td style="padding:6px">Relative sampai scroll, lalu fixed</td></tr>
+</tbody>
+</table>
+</section>
+
+<section>
+<h2>⚡ Pengayaan: CSS Houdini</h2>
+<div class="glow">🔥 <strong>Trend 2026:</strong> CSS Houdini memungkinkan developer memakai <code>CSS Paint API</code> untuk membuat custom visual effects langsung di CSS!</div>
+<p style="font-size:.8em;margin-top:10px">Contoh: <code>Paint Worklet</code> bisa menggambar pola/animasi kompleks tanpa JavaScript.</p>
+<code class="code">CSS.registerProperty('--hue', {<br>&nbsp;&nbsp;syntax: '<number>',<br>&nbsp;&nbsp;initialValue: '0',<br>&nbsp;&nbsp;inherits: false<br>});</code>
+<div class="box">📚 Cari di YouTube: <strong>"CSS Houdini Paint API tutorial"</strong> — ini skill langka di dunia kerja 2026!</div>
+</section>
+
+<section class="center-slide" data-background-color="#0e2b3d">
+<p style="font-size:3em">✅</p>
+<h1 style="color:#fff">Praktikum</h1>
+<p style="color:var(--pg)">Buat halaman dengan layout Flexbox + Grid!</p>
+<p style="color:#aaa;font-size:.7em;margin-top:2em">POLITAP IFK1317</p>
+</section>
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script>Reveal.initialize({hash:true,slideNumber:true,transition:'slide',center:false});</script>
+</body></html>

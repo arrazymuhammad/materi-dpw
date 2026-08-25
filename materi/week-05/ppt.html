@@ -1,0 +1,95 @@
+,<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WK05 — Tailwind CSS | Politap IFK1317</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css">
+<style>:root{--pb:#1a5276;--pd:#0e2b3d;--pg:#f1c40f;--pl:#2980b9;}
+.reveal{font-family:'Segoe UI',sans-serif}section{text-align:left;padding:40px 60px}.center-slide{text-align:center}
+h1,h2{color:var(--pb);font-weight:800}h3{color:var(--pd)}ul{font-size:.85em}li{margin-bottom:.35em}
+code{background:#f4f4f4;padding:2px 6px;border-radius:4px;color:#c0392b;font-size:.85em}
+.cd{display:block;background:#1e1e1e;color:#d4d4d4;padding:15px;border-radius:8px;margin:10px 0;font-size:.6em}
+.bx{background:#eaf2f8;border-left:4px solid var(--pl);padding:15px 20px;border-radius:0 8px 8px 0;margin:15px 0;font-size:.8em}
+.gl{background:#fffde7;border-left:4px solid #f39c12;padding:15px 20px;border-radius:0 8px 8px 0;margin:15px 0;font-size:.8em}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+</style></head><body><div class="reveal"><div class="slides">
+
+<section class="center-slide" data-background-color="#f8f9fa">
+<h1 style="font-size:2.8em">TAILWIND CSS</h1>
+<p style="font-size:1.3em;color:var(--pd)">Utility-First Framework</p>
+<p style="color:#666;font-size:.8em">Pertemuan 5 — IFK1317 | POLITAP</p>
+</section>
+
+<section>
+<h2>Apa itu Tailwind?</h2>
+<ul>
+<li>Framework CSS <strong>utility-first</strong></li>
+<li>Bukan komponen (seperti Bootstrap)</li>
+<li>Pakai class langsung di HTML</li>
+<li>Lebih custom, tidak ada gaya bawaan</li>
+<li>Pakai CDN: <code>cdn.tailwindcss.com</code></li>
+</ul>
+<div class="bx">Tailwind Play CDN → buka di browser, langsung pakai. Tidak perlu npm!</div>
+</section>
+
+<section>
+<h2>Utility Classes</h2>
+<div class="g2">
+<div>
+<h4>Spacing</h4>
+<code class="cd" style="font-size:.5em"><div class="m-4 p-6 mx-auto gap-4"><br><!-- margin, padding, gap --><br></div></code>
+<h4>Typography</h4>
+<code class="cd" style="font-size:.5em"><h1 class="text-2xl font-bold"><br><p class="text-sm text-gray-500"></code>
+</div>
+<div>
+<h4>Layout</h4>
+<code class="cd" style="font-size:.5em"><div class="flex items-center"><br><div class="grid grid-cols-3"></code>
+<h4>Color</h4>
+<code class="cd" style="font-size:.5em"><div class="bg-blue-700 text-white"><br><button class="hover:bg-blue-800"></code>
+</div>
+</div>
+</section>
+
+<section>
+<h2>Responsive Design</h2>
+<table style="font-size:.75em;width:100%">
+<thead><tr style="background:var(--pb);color:#fff"><th style="padding:8px">Prefix</th><th style="padding:8px">Breakpoint</th></tr></thead>
+<tbody>
+<tr><td style="padding:6px">(none)</td><td style="padding:6px">Default (mobile)</td></tr>
+<tr style="background:#f9f9f9"><td style="padding:6px"><code>sm:</code></td><td style="padding:6px">≥640px</td></tr>
+<tr><td style="padding:6px"><code>md:</code></td><td style="padding:6px">≥768px</td></tr>
+<tr style="background:#f9f9f9"><td style="padding:6px"><code>lg:</code></td><td style="padding:6px">≥1024px</td></tr>
+</tbody>
+</table>
+<code class="cd"><div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4"></code>
+<div class="bx">Mobile-first: tulis class tanpa prefix untuk mobile, tambah prefix untuk layar lebih besar!</div>
+</section>
+
+<section>
+<h2>Custom Theme POLITAP</h2>
+<code class="cd" style="font-size:.55em"><script><br>tailwind.config = {<br>&nbsp;&nbsp;theme: {<br>&nbsp;&nbsp;&nbsp;&nbsp;extend: {<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;colors: {<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'politap-blue': '#1a5276',<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'politap-gold': '#f1c40f'<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br>&nbsp;&nbsp;&nbsp;&nbsp;}<br>&nbsp;&nbsp;}<br>}<br></script></code>
+<p style="font-size:.8em"><strong>Pakai:</strong> <code>bg-politap-blue text-white</code></p>
+</section>
+
+<section>
+<h2>⚡ Pengayaan: The State of CSS 2026</h2>
+<div class="gl">🔥 <strong>Tailwind v5</strong> sudah rilis dengan performa 4x lebih cepat! <code>@tailwindcss/vite</code> menggantikan PostCSS.</div>
+<p style="font-size:.8em;margin-top:10px">Fitur baru: <strong>CSS-first configuration</strong> — konfigurasi langsung di CSS dengan <code>@theme</code></p>
+<ul style="font-size:.8em">
+<li>🔹 Loading lebih cepat (zero-runtime)</li>
+<li>🔹 <code>@theme</code> directive untuk custom colors</li>
+<li>🔹 API <code>v4</code> lebih ringan dari sebelumnya</li>
+</ul>
+<div class="bx">🎬 Cek: "Tailwind CSS v4/v5 What's New" di YouTube — ini wajib upgrade untuk proyek 2026!</div>
+</section>
+
+<section class="center-slide" data-background-color="#0e2b3d">
+<p style="font-size:3em">✅</p>
+<h1 style="color:#fff">Praktikum</h1>
+<p style="color:var(--pg)">Buat navbar responsif + hero section POLITAP</p>
+<p style="color:#aaa;font-size:.7em;margin-top:2em">POLITAP IFK1317</p>
+</section>
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script>Reveal.initialize({hash:true,slideNumber:true,transition:'slide',center:false});</script>
+</body></html>
