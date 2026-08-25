@@ -1,0 +1,1075 @@
+{
+  "week_number": 1,
+  "week_title": "Introduction to Web Technology",
+  "week_description": "Fondasi teknologi web, arsitektur client-server, HTTP, environment lokal (Laragon, VS Code), dan kickoff proyek semester. Kamu akan memahami perbedaan Internet, Web, dan Browser, membongkar cara kerja client-server lewat analogi restoran, serta menyiapkan semua tools yang dibutuhkan untuk 16 minggu ke depan.",
+  "lessons": [
+    {
+      "position": 1,
+      "title": "Orientasi Kelas & Cara Belajar",
+      "description": "Memahami kontrak perkuliahan, sistem penilaian, metode Project Based Learning (PBL), dan gambaran proyek semester yang akan dibangun bertahap selama 16 minggu.",
+      "blocks": [
+        {
+          "position": 1,
+          "type": "markdown",
+          "data": {
+            "markdown": "## Cara Membaca Modul Ini\n\nModul ini **bukan** \"baca teori dulu 2 jam, baru praktik 4 jam\". Modul ini mengalir seperti kalian sedang duduk di kelas dan dosen sedang live-coding di depan: dosen jelaskan sedikit → dosen contohkan → kalian coba sendiri di laptop masing-masing → lanjut ke bagian berikutnya.\n\nBuka file ini di satu layar (atau HP), laptop/PC dengan browser + VS Code di layar lain, dan ikuti dari atas ke bawah **tanpa meloncat**. Setiap kali ada instruksi **\"Coba sekarang:\"**, berhenti membaca, benar-benar lakukan itu di komputer kalian, baru lanjut baca.\n\nKarena mata kuliah ini 80%-nya praktikum, materi teori di sini sengaja ditulis **secukupnya untuk mengerti KENAPA**, bukan uraian akademik panjang lebar. Begitu kalian paham \"kenapa\", kita langsung buktikan dengan tangan sendiri.\n\nKenapa dipecah jadi 11 bagian, bukan satu file raksasa? Supaya kalian bisa:\n1. Fokus satu topik dulu sampai tuntas sebelum lanjut\n2. Gampang menandai sudah sampai mana kalau harus jeda (istirahat, ganti sesi praktikum)\n3. Gampang dibuka ulang minggu depan kalau ada bagian yang perlu direview lagi — cukup klik langsung ke bagian yang dimaksud, tidak perlu scroll panjang."
+          }
+        },
+        {
+          "position": 2,
+          "type": "markdown",
+          "data": {
+            "markdown": "## Kenapa Kamu Perlu Serius di Minggu Pertama Ini?\n\n> \"Cuma buka website doang kok perlu ribet belajar arsitektur?\"\n\n**Banyak mahasiswa tahun pertama gagal di pertengahan semester** karena mereka langsung loncat ke HTML/PHP tanpa paham konsep dasarnya. Mereka bisa menulis kode, tapi begitu muncul error \"_404 Not Found_\" atau \"_500 Internal Server Error_\", mereka bingung harus mulai debug dari mana — karena tidak pernah paham apa yang sebenarnya terjadi di baliknya.\n\nBayangkan kamu ingin jadi **mekanik mobil**. Kamu bisa langsung belajar ganti ban atau isi oli. Tapi begitu mobil mogok total, kamu tidak akan tahu mana yang harus diperbaiki karena tidak paham bagaimana mesin bekerja secara keseluruhan. Web development sama persis: kamu bisa saja meniru-niru kode dari tutorial YouTube tanpa paham apapun, dan itu akan berjalan baik-baik saja... sampai suatu hari errornya beda dari yang ada di tutorial, dan kamu buntu total karena tidak pernah membangun fondasi cara berpikirnya.\n\n**Web developer yang baik bukan yang cuma bisa menulis kode, tapi yang paham alur kerja dari ujung ke ujung.** Developer di industri (Google, Tokopedia, Gojek) dibayar mahal bukan karena hafal tag HTML, tapi karena paham arsitektur: bagaimana request dikirim, data diproses, respons dikembalikan, dan bagaimana mengoptimalkan seluruh rantai itu."
+          }
+        },
+        {
+          "position": 3,
+          "type": "image",
+          "data": {
+            "src": "/images/placeholder-preview-beranda-kedai-kopi.png",
+            "alt": "Screenshot beranda proyek referensi Kedai Kopi Nusantara — tampilan akhir yang akan dicapai di UAS",
+            "caption": "Contoh referensi yang akan dosen live-coding sepanjang semester bertema 'Kedai Kopi Nusantara'"
+          }
+        },
+        {
+          "position": 4,
+          "type": "image",
+          "data": {
+            "src": "/images/placeholder-preview-admin-kedai-kopi.png",
+            "alt": "Screenshot halaman admin/manage proyek referensi — dashboard kelola produk dengan login",
+            "caption": "Sisi admin dengan login yang akan dibangun di fase kedua semester"
+          }
+        },
+        {
+          "position": 5,
+          "type": "markdown",
+          "data": {
+            "markdown": "## Learning Outcomes\n\nSetelah mengikuti perkuliahan minggu ini, kalian mampu:\n\n1. Menjelaskan konsep dasar teknologi web\n2. Menjelaskan arsitektur client-server\n3. Menjelaskan proses komunikasi HTTP\n4. Membedakan website statis, dinamis, dan interaktif\n5. Mengenali teknologi client-side dan server-side\n6. Menyiapkan environment pengembangan lokal (Laragon, VS Code, Git) dan memulai proyek semester"
+          }
+        },
+        {
+          "position": 6,
+          "type": "markdown",
+          "data": {
+            "markdown": "## Kontrak Perkuliahan\n\n### A. Kehadiran\n- Minimal **80% kehadiran** (12 dari 16 pertemuan) sebagai syarat mengikuti UAS\n- Keterlambatan maksimal **15 menit** — lewat itu dianggap tidak hadir\n- Sakit → wajib surat keterangan dokter\n\n### B. Tugas & Penilaian\n- Semua tugas dikumpulkan tepat waktu (deadline: Jumat 23:59 WIB)\n- Terlambat: potong nilai 10% per hari\n- Plagiasi = nilai 0 langsung, tanpa toleransi\n\n### C. Budaya Kelas\n- Tidak ada pertanyaan bodoh — bertanyalah kalau tidak paham\n- Saat dosen demo/live coding, laptop ditutup dulu, fokus dengar\n- Aktif berdiskusi dan bantu teman yang kesulitan"
+          }
+        },
+        {
+          "position": 7,
+          "type": "markdown",
+          "data": {
+            "markdown": "## Sistem Penilaian\n\n| Komponen | Bobot | Keterangan |\n|----------|-------|------------|\n| Proyek Semester (PBL) | 40% | Evaluasi bertahap minggu 1-16 |\n| Ujian Tengah Semester (UTS) | 20% | Presentasi frontend minggu ke-8 |\n| Ujian Akhir Semester (UAS) | 20% | Presentasi fullstack minggu ke-16 |\n| Tugas Mandiri & Quiz | 10% | Latihan mingguan & pre-test/post-test |\n| Keaktifan & Partisipasi | 10% | Diskusi kelas & problem solving |\n\nPerhatikan: **40% nilai kalian datang dari satu proyek yang sama**, dievaluasi bertahap tiap minggu — bukan dari ujian tulis dadakan. Ini artinya kalau kalian konsisten mengerjakan progres tiap minggu (bukan mengejar di minggu-minggu terakhir), nilai proyek kalian otomatis terjaga. Sebaliknya, melewatkan progres 2-3 minggu berturut-turut akan sangat sulit dikejar karena setiap minggu **membangun di atas** minggu sebelumnya."
+          }
+        },
+        {
+          "position": 8,
+          "type": "callout",
+          "data": {
+            "variant": "info",
+            "title": "Kenapa Metode Belajarnya Beda: Project Based Learning (PBL)",
+            "body": "Di DPW1 kalian tidak belajar teori lalu ujian tulis di akhir. Kalian akan **membangun satu proyek nyata** secara bertahap dari minggu 1 sampai minggu 16 — setiap minggu ada progres baru yang harus terlihat, dan progres itu **menumpuk** (tidak pernah mulai dari nol lagi).\n\nDengan PBL, konsep A (misalnya HTML minggu 2) langsung dipakai lagi saat belajar konsep B (CSS minggu 3), lagi saat belajar konsep C (Tailwind minggu 4), dst — sampai minggu 16 kalian sudah memakai HTML **berkali-kali** dalam konteks nyata, bukan cuma sekali lalu lupa."
+          }
+        },
+        {
+          "position": 9,
+          "type": "code",
+          "data": {
+            "language": "text",
+            "code": "FASE 1 (W01-W07): FRONTEND DEVELOPMENT\n  W01 Web Fundamentals, Dev Environment (Laragon) & Project Kickoff  ← KITA DI SINI\n  W02 HTML5 Semantic Markup, Forms & Accessibility Basics\n  W03 CSS Fundamentals & Visual Hierarchy\n  W04 Responsive Layout & Styling Lengkap dengan Tailwind CSS\n  W05 HTML & CSS Lanjutan — Website Multi-Halaman\n  W06 HTML & CSS Lanjutan — Antarmuka Halaman Admin/Manage\n  W07 JavaScript Fundamentals, DOM & Komponen Interaktif Dasar\n\nFASE 2 (W08): UTS — Interactive Responsive Frontend\n\nFASE 3 (W09-W15): JAVASCRIPT LANJUTAN & PHP BRIDGE\n  W09 JavaScript Lanjutan — Komponen Interaktif & Integrasi Proyek\n  W10 JavaScript Lanjutan — Array, Object, Render List, Search/Filter & Fetch API\n  W11 PHP Dasar & Templating (include/require)\n  W12 Mengenal Database & phpMyAdmin\n  W13 Menghubungkan PHP ke MySQL dengan PDO\n  W14 CRUD Lengkap — Menghidupkan Halaman Manage\n  W15 Autentikasi Dasar & Final Testing\n\nFASE 4 (W16): UAS — Final Project Presentation & Code Defense",
+            "runnable": false
+          }
+        },
+        {
+          "position": 10,
+          "type": "markdown",
+          "data": {
+            "markdown": "## Proyek yang Akan Dibangun\n\nWebsite katalog/profil UMKM dua bagian:\n- **Sisi publik**: beranda, katalog produk/menu, detail produk, tentang, kontak\n- **Sisi admin**: login + kelola produk\n\nDosen live-coding proyek referensi bertema **\"Kedai Kopi Nusantara\"** yang bisa kalian ikuti langkah demi langkah. Kalian membangun proyek dengan pola **persis sama**, tapi dengan **tema UMKM sendiri** (kedai kopi, toko kue, laundry, barbershop, toko pakaian, warung makan, toko oleh-oleh, atau toko elektronik/aksesoris HP).\n\nKenapa dosen memilih tema \"Kedai Kopi Nusantara\" sebagai contoh, bukan langsung tema kalian masing-masing? Supaya kalian bisa **fokus meniru pola/struktur/logika** dari contoh dosen tanpa bingung \"ini punya saya atau punya dosen\" — begitu polanya dipahami, tinggal diterapkan ke data usaha kalian sendiri. Ini seperti belajar resep masakan dari satu contoh (nasi goreng), lalu menerapkan tekniknya ke masakan lain (mi goreng) — teknik memasaknya sama, bahannya beda."
+          }
+        },
+        {
+          "position": 11,
+          "type": "quiz",
+          "data": {
+            "title": "Cek Pemahaman: Orientasi Kelas",
+            "instructions": "Pilih jawaban yang paling tepat.",
+            "activity_mode": "learning",
+            "pass_score": 70,
+            "questions": [
+              {
+                "position": 1,
+                "question_type": "choice",
+                "prompt": "Berapa persen bobot nilai yang datang dari Proyek Semester?",
+                "points": 1,
+                "explanation": "Proyek semester memiliki bobot 40% karena dievaluasi bertahap tiap minggu dan progres menumpuk di atas minggu sebelumnya.",
+                "options": [
+                  {"key": "a", "label": "20%", "is_correct": false},
+                  {"key": "b", "label": "30%", "is_correct": false},
+                  {"key": "c", "label": "40%", "is_correct": true},
+                  {"key": "d", "label": "50%", "is_correct": false}
+                ]
+              },
+              {
+                "position": 2,
+                "question_type": "choice",
+                "prompt": "Apa yang PALING membedakan PBL (Project Based Learning) dari cara belajar tradisional?",
+                "points": 1,
+                "explanation": "Konsep yang dipelajari langsung dipakai lagi berulang-ulang di minggu-minggu berikutnya, bukan dipelajari lalu dilupakan.",
+                "options": [
+                  {"key": "a", "label": "PBL tidak ada ujian sama sekali", "is_correct": false},
+                  {"key": "b", "label": "Konsep yang dipelajari langsung dipakai lagi berulang-ulang di minggu-minggu berikutnya, bukan dipelajari lalu dilupakan", "is_correct": true},
+                  {"key": "c", "label": "PBL tidak butuh kehadiran di kelas", "is_correct": false},
+                  {"key": "d", "label": "PBL cuma cocok untuk mahasiswa yang sudah jago koding", "is_correct": false}
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "position": 12,
+          "type": "callout",
+          "data": {
+            "variant": "tip",
+            "title": "Milestone 0",
+            "body": "Kamu tahu persis apa yang dinilai (5 komponen di atas), tahu proyek semester itu apa bentuknya, dan tahu bahwa progres menumpuk tiap minggu — tidak pernah mulai ulang."
+          }
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "title": "Buktikan Web Itu Nyata Lewat DevTools",
+      "description": "Membedakan Internet, Web, dan Browser sambil mengamati request, response, status code, dan struktur halaman melalui Chrome DevTools.",
+      "blocks": [
+        {
+          "position": 1,
+          "type": "markdown",
+          "data": {
+            "markdown": "## Tiga Istilah yang Sering Dianggap Sama, Padahal Beda\n\nCoba jawab jujur: menurutmu, Internet, Web, dan Browser itu tiga hal yang sama atau berbeda?\n\nKebanyakan orang awam bilang \"sama\" — padahal beda total.\n\n| Istilah | Definisi | Analogi |\n|---------|----------|---------||\n| **Internet** | Jaringan fisik global yang menghubungkan miliaran komputer di seluruh dunia | Jalan tol, rel kereta, kabel fiber optik — **infrastruktur fisik** |\n| **World Wide Web (WWW)** | Layanan informasi yang berjalan **di atas** internet, berupa dokumen-dokumen saling terhubung | Mobil, bus, truk yang lewat jalan tol — **konten yang kita akses** |\n| **Browser** | Aplikasi untuk mengakses dan menampilkan halaman web | **Sopir** yang mengemudikan mobil — perangkat lunak yang memungkinkan kita \"mengendarai\" web |\n\n**Internet ≠ Web ≠ Browser.** Internet sudah ada sejak 1960-an (nama awalnya ARPANET, proyek militer Amerika Serikat), jauh sebelum Web ditemukan (1989-1991, oleh Tim Berners-Lee saat bekerja di CERN, Swiss). Layanan lain yang jalan di atas internet selain Web: Email (SMTP), File Transfer (FTP), Voice Call (VoIP), game online, WhatsApp — semuanya \"numpang\" di jalan tol yang sama (internet), tapi bukan Web."
+          }
+        },
+        {
+          "position": 2,
+          "type": "practice",
+          "data": {
+            "instruction": "Buka aplikasi apa saja di HP kamu selain browser yang butuh internet (WhatsApp, Instagram, game online). Sadari: semua itu memakai internet, tapi bukan \"Web\" — hanya browser yang mengakses Web. Tuliskan 3 aplikasi non-browser di HP-mu yang tetap butuh internet."
+          }
+        },
+        {
+          "position": 3,
+          "type": "markdown",
+          "data": {
+            "markdown": "## Bukti Nyata: Chrome DevTools\n\nSekarang mari buktikan semua ini bukan teori kosong — kita lihat sendiri komunikasi client-server terjadi secara langsung.\n\n**Coba sekarang, ikuti persis:**\n\n1. Buka Google Chrome.\n2. Tekan `F12` (atau klik kanan di halaman manapun → **Inspect**). Ini membuka **DevTools**.\n3. Perhatikan ada beberapa tab di bagian atas panel DevTools. Delapan yang paling sering dipakai sepanjang semester ini:"
+          }
+        },
+        {
+          "position": 4,
+          "type": "markdown",
+          "data": {
+            "markdown": "| Tab | Fungsi |\n|-----|--------|\n| **Elements** | Lihat & edit HTML-CSS halaman secara langsung (sementara) |\n| **Console** | Lihat pesan error & jalankan kode JavaScript |\n| **Sources** | Lihat source code asli file-file halaman |\n| **Network** | Rekam semua lalu lintas HTTP (request & response) |\n| **Performance** | Analisis kecepatan render halaman |\n| **Memory** | Analisis pemakaian memori |\n| **Application** | Lihat cookie, localStorage, cache |\n| **Security** | Info keamanan/sertifikat halaman |"
+          }
+        },
+        {
+          "position": 5,
+          "type": "markdown",
+          "data": {
+            "markdown": "4. Klik tab **Network**.\n5. Ketik `https://www.politap.ac.id` di address bar, tekan Enter.\n6. **Amati:** puluhan baris muncul di panel Network — setiap baris adalah **satu file** yang diminta browser ke server (dokumen HTML, file CSS, gambar, font, JavaScript). Ini bukti nyata: satu halaman web bukan satu file, tapi kumpulan banyak file yang diminta terpisah.\n7. Klik salah satu baris (biasanya baris paling atas, dokumen HTML utama). Perhatikan panel **Headers** di sebelah kanan:\n   - **Request URL** — alamat lengkap file yang diminta\n   - **Request Method** — `GET` (karena kita cuma minta data, bukan kirim data)\n   - **Status Code** — `200 OK` kalau berhasil\n   - **Response Headers** — info tambahan: `content-type`, `server`, `date`\n8. Sekarang coba akses halaman yang **tidak ada**: ketik `https://www.politap.ac.id/halaman-tidak-ada-sungguhan`, tekan Enter. Lihat hasilnya di tab Network: status **404**. Server dengan jujur bilang \"saya tidak punya halaman itu\".\n9. Sambil di tab Network, perhatikan kolom **Type** — kamu akan melihat beragam jenis: `document` (HTML), `stylesheet` (CSS), `script` (JavaScript), `image` (gambar), `font` (font web)."
+          }
+        },
+        {
+          "position": 6,
+          "type": "image",
+          "data": {
+            "src": "/images/placeholder-devtools-network-tab.png",
+            "alt": "Screenshot tab Network di Chrome DevTools menampilkan daftar request (HTML, CSS, gambar) beserta status code masing-masing",
+            "caption": "Tab Network menampilkan semua file yang diminta browser dari server"
+          }
+        },
+        {
+          "position": 7,
+          "type": "quiz",
+          "data": {
+            "title": "Cek Pemahaman: DevTools",
+            "instructions": "Pilih jawaban yang paling tepat.",
+            "activity_mode": "learning",
+            "pass_score": 70,
+            "questions": [
+              {
+                "position": 1,
+                "question_type": "choice",
+                "prompt": "Kalau tab Network menampilkan status `404` untuk salah satu request, apa artinya?",
+                "points": 1,
+                "explanation": "Server tidak menemukan file/halaman yang diminta (\"Not Found\"), file itu memang tidak ada di server atau URL-nya salah ketik.",
+                "options": [
+                  {"key": "a", "label": "Server sedang sibuk, coba lagi nanti", "is_correct": false},
+                  {"key": "b", "label": "File/halaman yang diminta tidak ditemukan di server", "is_correct": true},
+                  {"key": "c", "label": "Koneksi internet kamu terputus", "is_correct": false},
+                  {"key": "d", "label": "Halaman berhasil dimuat dengan sempurna", "is_correct": false}
+                ]
+              },
+              {
+                "position": 2,
+                "question_type": "choice",
+                "prompt": "Tab DevTools mana yang dipakai untuk MENJALANKAN kode JavaScript secara langsung?",
+                "points": 1,
+                "explanation": "Console bisa dipakai untuk menjalankan kode JavaScript sendiri secara langsung (tab Sources untuk melihat kode JavaScript ASLI file halaman, beda fungsi).",
+                "options": [
+                  {"key": "a", "label": "Elements", "is_correct": false},
+                  {"key": "b", "label": "Network", "is_correct": false},
+                  {"key": "c", "label": "Console", "is_correct": true},
+                  {"key": "d", "label": "Application", "is_correct": false}
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "position": 8,
+          "type": "markdown",
+          "data": {
+            "markdown": "## Melihat & Mengubah Elemen (Sementara)\n\n**Coba sekarang:**\n\n1. Masih di `politap.ac.id`, klik kanan pada logo atau judul apa pun → pilih **Inspect**.\n2. Panel **Elements** terbuka, menyorot kode HTML dari elemen yang kamu klik.\n3. Klik dua kali pada teks di panel Elements, ganti dengan tulisan bebas (misal namamu) — lihat perubahan langsung muncul di halaman!\n4. Di panel **Styles** (biasanya di sisi kanan Elements), cari properti `color` atau `background-color`, klik kotak warnanya, ganti warnanya lewat color picker.\n5. Coba juga: klik kanan elemen apa saja di panel Elements → **Delete element** — elemen itu hilang dari tampilan (masih sementara, jangan khawatir).\n\n> ⚠️ **Penting:** perubahan lewat DevTools **hanya sementara di browser kamu** — begitu halaman di-refresh (`F5`), semua kembali seperti semula. Ini bukan cara mengubah website orang lain secara permanen — ini alat untuk **eksperimen & debugging** sebelum kalian commit perubahan sungguhan di kode aslimu."
+          }
+        },
+        {
+          "position": 9,
+          "type": "markdown",
+          "data": {
+            "markdown": "## Kenalan dengan Tab Console\n\nSatu tab lagi yang wajib kamu kenal sejak sekarang: **Console**. Ini semacam \"terminal\" di dalam browser — tempat pesan error muncul, dan tempat kamu bisa langsung menjalankan kode JavaScript untuk eksperimen cepat.\n\n**Coba sekarang:**\n\n1. Klik tab **Console** di DevTools.\n2. Ketik `1 + 1` lalu tekan Enter — muncul hasil `2`. Ya, Console bisa dipakai seperti kalkulator sederhana.\n3. Ketik `document.title` lalu Enter — muncul judul halaman yang sedang kamu buka dalam tanda kutip.\n4. Ketik `alert(\"Halo dari Console!\")` lalu Enter — muncul kotak pop-up di halaman.\n5. Buka halaman apa saja yang menurutmu \"berat\"/banyak animasi, lihat apakah ada tulisan berwarna merah di Console — itu adalah **error JavaScript** yang developer situsnya belum perbaiki!"
+          }
+        },
+        {
+          "position": 10,
+          "type": "callout",
+          "data": {
+            "variant": "info",
+            "title": "Milestone 1",
+            "body": "Kamu sudah membuktikan sendiri, bukan cuma percaya kata dosen, bahwa satu halaman web terdiri dari banyak file terpisah yang diminta lewat protokol tertentu. DevTools ini akan jadi alat bantu debug utamamu sepanjang 16 minggu ke depan — jangan pernah takut membukanya."
+          }
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "title": "Kenali Jenis-Jenis Website",
+      "description": "Mengidentifikasi website statis, dinamis, dan interaktif melalui ciri, contoh, dan latihan klasifikasi.",
+      "blocks": [
+        {
+          "position": 1,
+          "type": "markdown",
+          "data": {
+            "markdown": "## Tiga Kategori Website\n\nWebsite bisa dibagi 3 jenis berdasarkan bagaimana kontennya dihasilkan dan seberapa interaktif ia merespons penggunanya.\n\n### A. Website Statis\n\n**Apa itu?** Kontennya **tetap** — setiap pengunjung melihat halaman yang sama persis. Untuk mengubah konten, developer harus mengedit langsung file HTML-nya.\n\n**Ciri-ciri:**\n- File HTML sudah jadi di server (tidak dibuat ulang tiap ada yang minta)\n- Tidak ada database — konten ditulis manual di HTML\n- Setiap pengunjung melihat halaman yang sama\n- Cocok untuk: landing page, company profile sederhana, portofolio"
+          }
+        },
+        {
+          "position": 2,
+          "type": "code",
+          "data": {
+            "language": "html",
+            "code": "<!-- WEBSITE STATIS: konten tetap, tidak berubah siapapun yang buka -->\n<!DOCTYPE html>\n<html>\n<head>\n  <title>Profil POLITAP</title>\n</head>\n<body>\n  <h1>Selamat Datang di POLITAP</h1>\n  <p>Politeknik Negeri Ketapang (POLITAP) didirikan pada tahun 2005.</p>\n  <!-- Konten di atas TIDAK berubah sampai file HTML ini diedit langsung -->\n</body>\n</html>",
+            "runnable": false
+          }
+        },
+        {
+          "position": 3,
+          "type": "callout",
+          "data": {
+            "variant": "tip",
+            "title": "Kelebihan dan Kekurangan Website Statis",
+            "body": "**Kelebihan:** sangat cepat dimuat (server tidak perlu \"berpikir\", cukup kirim file apa adanya), sangat murah dihosting (bahkan bisa gratis di layanan seperti GitHub Pages), dan sangat aman (tidak ada database yang bisa \"dibobol\").\n\n**Kekurangan:** untuk mengubah 1 kata saja, developer harus edit file, lalu upload ulang ke server. Bayangkan kalau ada 100 halaman produk dan harga semuanya naik 10% — harus edit 100 file satu-satu secara manual."
+          }
+        },
+        {
+          "position": 4,
+          "type": "markdown",
+          "data": {
+            "markdown": "### B. Website Dinamis\n\n**Apa itu?** Kontennya **berubah** berdasarkan data dari database. Pengunjung berbeda bisa melihat halaman berbeda.\n\n**Ciri-ciri:**\n- Konten diambil dari database (MySQL, PostgreSQL, dst)\n- Pakai bahasa server-side (PHP, Node.js, Python)\n- Halaman dibuat ulang tiap kali diminta (request time)\n- Mudah diupdate lewat panel admin, tanpa edit kode\n\n**Contoh:** portal berita (isi berita dari database), e-commerce (stok & harga dari database), sistem informasi akademik (data tiap mahasiswa beda-beda).\n\n**Analoginya:** seperti **papan informasi digital di bandara** — kontennya berubah otomatis mengikuti data jadwal penerbangan yang masuk ke sistem, bukan ditulis manual satu-satu."
+          }
+        },
+        {
+          "position": 5,
+          "type": "markdown",
+          "data": {
+            "markdown": "### C. Website Interaktif\n\n**Apa itu?** Merespons tindakan pengguna **real-time tanpa reload halaman**. Evolusi lanjutan dari website dinamis, memakai JavaScript di sisi browser.\n\n**Contoh:** Google Docs (mengetik langsung tersimpan otomatis), Trello (drag-and-drop kartu), Google Maps (geser-zoom peta tanpa reload).\n\nRahasianya ada di teknologi bernama **AJAX/Fetch API** — browser bisa mengirim request ke server **di latar belakang**, tanpa memuat ulang seluruh halaman."
+          }
+        },
+        {
+          "position": 6,
+          "type": "code",
+          "data": {
+            "language": "html",
+            "code": "<!-- WEBSITE DINAMIS BIASA: klik tombol -> HALAMAN RELOAD TOTAL -->\n<form action=\"tambah-favorit.php\" method=\"POST\">\n  <button type=\"submit\">Tambah ke Favorit</button>\n</form>\n\n<!-- WEBSITE INTERAKTIF: klik tombol -> AJAX kirim data di background, TANPA reload -->\n<button onclick=\"fetch('/api/favorit', {method: 'POST'}).then(r => r.json()).then(data => alert('Berhasil!'))\">\n  Tambah ke Favorit\n</button>",
+            "runnable": false
+          }
+        },
+        {
+          "position": 7,
+          "type": "callout",
+          "data": {
+            "variant": "info",
+            "title": "Checkpoint",
+            "body": "Sebagian besar website modern adalah kombinasi: statis untuk halaman \"Tentang Kami\", dinamis untuk katalog produk, dan interaktif untuk fitur keranjang belanja atau pencarian real-time. Proyek semester kalian akan mencakup ketiganya!"
+          }
+        }
+      ]
+    },
+    {
+      "position": 4,
+      "title": "Bongkar Client-Server Lewat Analogi Restoran",
+      "description": "Memahami peran client, server, DNS, request, response, dan rendering browser melalui analogi restoran serta praktik observasi teknis.",
+      "blocks": [
+        {
+          "position": 1,
+          "type": "markdown",
+          "data": {
+            "markdown": "## Apa itu Arsitektur Client-Server?\n\n**Client-Server** adalah model komunikasi: **Client** (browser) meminta data/layanan, **Server** menyediakannya. Inilah yang sebenarnya terjadi setiap kali kamu mengetik URL:\n\n```\nLANGKAH 1: Kamu mengetik alamat (URL) di browser\n    ↓\nLANGKAH 2: Browser mengirim HTTP REQUEST ke server\n    ↓\nLANGKAH 3: Server menerima request\n    ↓\nLANGKAH 4: Server memproses (baca file, ambil data dari database kalau perlu)\n    ↓\nLANGKAH 5: Server mengirim HTTP RESPONSE (kode HTML + CSS + JS)\n    ↓\nLANGKAH 6: Browser menerima response\n    ↓\nLANGKAH 7: Browser menampilkan halaman di layarmu\n```"
+          }
+        },
+        {
+          "position": 2,
+          "type": "markdown",
+          "data": {
+            "markdown": "## Analogi Restoran (Paling Gampang Diingat)\n\nBayangkan kamu pergi ke sebuah restoran:\n\n| Komponen Web | Analogi Restoran | Peran |\n|-------------|------------------|-------|\n| **Client (Browser)** | **Kamu (pelanggan)** | Memesan makanan |\n| **URL** | **Menu makanan** | Daftar apa yang tersedia |\n| **HTTP Request** | **Pelayan mencatat pesanan** | Membawa permintaan ke dapur |\n| **Web Server (Apache)** | **Dapur restoran** | Tempat memasak |\n| **PHP** | **Koki** | Memasak (memproses logika) |\n| **Database (MySQL)** | **Kulkas / gudang bahan** | Tempat menyimpan bahan baku |\n| **HTTP Response** | **Pelayan mengantar makanan** | Mengirim hasil ke pelanggan |\n| **Halaman Web** | **Hidangan di meja** | Hasil akhir yang kamu nikmati |\n| **Error 404** | \"Maaf, menu itu sudah habis\" | Server tidak punya halaman yang diminta |\n| **Error 500** | \"Dapur kebakaran\" | Ada yang error di logika server |\n\nIngat-ingat analogi ini — akan dipakai berulang-ulang sepanjang semester, terutama begitu kita mulai belajar PHP di minggu 11 (kalian akan jadi \"koki\"-nya)."
+          }
+        },
+        {
+          "position": 3,
+          "type": "practice",
+          "data": {
+            "instruction": "1. Buka `https://www.google.com`, DevTools masih terbuka di tab **Network**.\n2. Refresh halaman (`F5`).\n3. Klik request pertama (dokumen HTML utama).\n4. Perhatikan tiga hal ini satu-satu:\n   - Tab **Headers** → **Request Headers**: ada `User-Agent` (info browser & OS kamu dikirim ke server), `Accept-Language` (bahasa yang kamu preferensikan)\n   - Tab **Headers** → **Response Headers**: ada `Content-Type: text/html`, `Date`, `Server`\n   - Tab **Preview**: tampilan visual hasil render\n   - Tab **Timing**: berapa lama tiap tahap (DNS lookup, koneksi, waktu tunggu server, download) makan waktu\n5. Sekarang tuliskan dengan bahasamu sendiri, satu-dua kalimat: \"Ketika saya membuka google.com, urutan yang terjadi adalah...\" — kaitkan dengan diagram 7 langkah di atas."
+          }
+        },
+        {
+          "position": 4,
+          "type": "markdown",
+          "data": {
+            "markdown": "## Sebelum Request Terkirim: Perjalanan DNS\n\nAda satu tahap yang \"tersembunyi\" sebelum Langkah 2 (browser mengirim request) bisa terjadi: browser harus tahu dulu **alamat IP** dari domain yang kamu ketik (misalnya `politap.ac.id`) — karena sebenarnya di internet, komputer saling menemukan lewat **alamat IP** (contoh: `103.xx.xx.xx`), bukan nama domain yang mudah diingat manusia. Proses menerjemahkan nama domain menjadi alamat IP ini disebut **DNS Lookup** (Domain Name System) — sama seperti kamu mencari nomor telepon seseorang di buku telepon berdasarkan namanya."
+          }
+        },
+        {
+          "position": 5,
+          "type": "markdown",
+          "data": {
+            "markdown": "| Langkah | Proses | Perkiraan Waktu |\n|---------|--------|-------------------|\n| **1. URL Parsing** | Browser tentukan protokol (`https`), domain (`politap.ac.id`), path (`/`) | < 1ms |\n| **2. DNS Lookup** | Browser tanya server DNS: \"IP-nya `politap.ac.id` apa?\" DNS balas: `103.xx.xx.xx` | 20-80ms |\n| **3. TCP Handshake** | Browser buka koneksi ke IP itu lewat \"jabat tangan\" 3 langkah (SYN → SYN-ACK → ACK) | 10-30ms |\n| **4. TLS Handshake** (khusus HTTPS) | Negosiasi enkripsi SSL/TLS, tukar sertifikat, buat kunci sesi | 50-200ms |\n| **5. HTTP Request** | Browser kirim `GET / HTTP/2` ke server | < 1ms |\n| **6. Server Processing** | Apache → PHP → MySQL (khusus halaman dinamis) | 100-500ms |\n| **7. HTTP Response** | Server kirim balik HTML + CSS + JS + gambar | 50-200ms |\n| **8. Browser Rendering** | Parse HTML → CSSOM → Render Tree → Layout → Paint | 50-300ms |\n\n**Total keseluruhan:** kira-kira 300ms sampai 1.5 detik, tergantung kecepatan koneksi dan beban server."
+          }
+        },
+        {
+          "position": 6,
+          "type": "quiz",
+          "data": {
+            "title": "Cek Pemahaman: Client-Server",
+            "instructions": "Pilih jawaban yang paling tepat.",
+            "activity_mode": "learning",
+            "pass_score": 70,
+            "questions": [
+              {
+                "position": 1,
+                "question_type": "choice",
+                "prompt": "Dalam analogi restoran, PHP berperan sebagai...",
+                "points": 1,
+                "explanation": "PHP adalah bahasa server-side yang memproses logika, seperti koki yang memasak bahan mentah menjadi hidangan.",
+                "options": [
+                  {"key": "a", "label": "Pelanggan", "is_correct": false},
+                  {"key": "b", "label": "Pelayan", "is_correct": false},
+                  {"key": "c", "label": "Koki", "is_correct": true},
+                  {"key": "d", "label": "Menu makanan", "is_correct": false}
+                ]
+              },
+              {
+                "position": 2,
+                "question_type": "choice",
+                "prompt": "Proses DNS Lookup berfungsi untuk...",
+                "points": 1,
+                "explanation": "DNS Lookup menerjemahkan nama domain yang mudah diingat (seperti politap.ac.id) menjadi alamat IP yang dipakai komputer untuk berkomunikasi.",
+                "options": [
+                  {"key": "a", "label": "Mengunduh halaman web lebih cepat", "is_correct": false},
+                  {"key": "b", "label": "Menerjemahkan nama domain menjadi alamat IP", "is_correct": true},
+                  {"key": "c", "label": "Mengenkripsi data yang dikirim", "is_correct": false},
+                  {"key": "d", "label": "Menyimpan cache halaman web", "is_correct": false}
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "position": 5,
+      "title": "Ngobrol dengan Server Pakai HTTP",
+      "description": "Mengenal anatomi HTTP request dan response, method CRUD, header, body, serta arti status code melalui pengujian langsung.",
+      "blocks": [
+        {
+          "position": 1,
+          "type": "markdown",
+          "data": {
+            "markdown": "## HTTP: Bahasa Komunikasi Client dan Server\n\n**HTTP = HyperText Transfer Protocol.** Ini adalah \"tata bahasa\" standar yang dipakai browser dan server untuk saling mengerti — sama seperti manusia butuh bahasa yang sama untuk berkomunikasi. HTTP pertama kali dibuat oleh Tim Berners-Lee bersamaan dengan Web itu sendiri (1989-1991), dan sejak itu terus berkembang: HTTP/1.1 (1997, standar lama yang masih banyak dipakai), HTTP/2 (2015, jauh lebih cepat karena bisa mengirim banyak request sekaligus dalam satu koneksi), dan HTTP/3 (semakin banyak dipakai sekarang).\n\n## Anatomi HTTP Request\n\nRequest terdiri dari:\n- **Method** — apa yang mau dilakukan (`GET`, `POST`, `PUT`, `DELETE`)\n- **Path** — file/halaman apa yang diminta (`/index.html`, `/images/logo.png`)\n- **Headers** — info tambahan (browser apa, bahasa apa, cookie)\n- **Body** — data yang dikirim (hanya ada di `POST`, misalnya isi form login)"
+          }
+        },
+        {
+          "position": 2,
+          "type": "markdown",
+          "data": {
+            "markdown": "| Method | Fungsi | Contoh | Kapan Dipakai di Proyek Kita |\n|--------|--------|--------|-------------------------------|\n| **GET** | Minta data | Buka halaman beranda, cari produk | Sepanjang semester — tiap buka halaman |\n| **POST** | Kirim data baru | Login, daftar akun, isi form kontak | Minggu 10 (form), minggu 14 (tambah produk) |\n| **PUT/PATCH** | Ubah data yang sudah ada | Update profil, edit harga produk | Minggu 14-15 (fitur edit produk) |\n| **DELETE** | Hapus data | Hapus produk dari katalog | Minggu 14-15 (fitur hapus produk) |\n\nEmpat method ini (GET, POST, PUT, DELETE) punya nama kolektif **CRUD** — **C**reate (POST), **R**ead (GET), **U**pdate (PUT), **D**elete (DELETE). Istilah ini akan sangat sering kalian dengar mulai minggu 12 dan seterusnya."
+          }
+        },
+        {
+          "position": 3,
+          "type": "callout",
+          "data": {
+            "variant": "warning",
+            "title": "Kenapa GET Tidak Cocok untuk Data Sensitif",
+            "body": "Karena data GET nempel di URL, ia akan tersimpan di:\n- **Riwayat browser** (History) — siapapun yang pakai komputer yang sama bisa melihatnya\n- **Log server** — server sering mencatat semua URL yang diminta, termasuk parameter di dalamnya\n- **Bookmark** — kalau kamu bookmark halaman dengan data GET, data itu tersimpan permanen di bookmark\n\nCoba bayangkan kalau form login memakai GET: `login.php?username=budi&password=rahasia123` — password itu akan tersimpan mentah-mentah di riwayat browser dan log server siapapun yang mengaksesnya! Inilah kenapa form login, register, dan apapun yang berisi data pribadi **selalu** memakai POST."
+          }
+        },
+        {
+          "position": 4,
+          "type": "quiz",
+          "data": {
+            "title": "Cek Pemahaman: HTTP Method",
+            "instructions": "Pilih jawaban yang paling tepat.",
+            "activity_mode": "learning",
+            "pass_score": 70,
+            "questions": [
+              {
+                "position": 1,
+                "question_type": "choice",
+                "prompt": "Kenapa form login TIDAK BOLEH memakai method GET?",
+                "points": 1,
+                "explanation": "Data GET nempel di URL, tersimpan di riwayat browser, log server, dan bookmark. Password yang dikirim lewat GET akan tersimpan mentah-mentah di tempat-tempat itu, sangat tidak aman.",
+                "options": [
+                  {"key": "a", "label": "GET lebih lambat dari POST", "is_correct": false},
+                  {"key": "b", "label": "Data GET nempel di URL sehingga tersimpan di riwayat browser, log server, dan bookmark — password jadi tidak aman", "is_correct": true},
+                  {"key": "c", "label": "Browser tidak mendukung GET untuk form", "is_correct": false},
+                  {"key": "d", "label": "GET cuma bisa dipakai sekali per halaman", "is_correct": false}
+                ]
+              },
+              {
+                "position": 2,
+                "question_type": "choice",
+                "prompt": "Method HTTP mana yang sesuai dengan \"Update\" dalam CRUD?",
+                "points": 1,
+                "explanation": "PUT/PATCH digunakan untuk update data yang sudah ada (POST = Create, GET = Read, DELETE = Delete).",
+                "options": [
+                  {"key": "a", "label": "GET", "is_correct": false},
+                  {"key": "b", "label": "POST", "is_correct": false},
+                  {"key": "c", "label": "PUT/PATCH", "is_correct": true},
+                  {"key": "d", "label": "DELETE", "is_correct": false}
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "position": 5,
+          "type": "markdown",
+          "data": {
+            "markdown": "## Anatomi HTTP Response & Status Code\n\nResponse juga punya struktur: **Status Code** (kode 3 digit menandakan hasil), **Headers**, **Body** (konten sesungguhnya — HTML, gambar, JSON).\n\nStatus code adalah \"kode rahasia\" yang dipakai server memberi tahu browser hasil requestnya:\n\n| Kode | Kategori | Contoh | Arti |\n|------|----------|--------|------|\n| 1xx | Informational | 101 | Sedang diproses, lanjutkan |\n| 2xx | Success | **200 OK** ✅ | Berhasil, halaman ditemukan |\n| 3xx | Redirection | 301, 302 | Halaman pindah, buka yang baru |\n| 4xx | Client Error | 400, 401, 403, **404 Not Found** ❌ | Kesalahan dari sisi client |\n| 5xx | Server Error | **500 Internal Server Error** 💥 | Server bermasalah (biasanya kode error) |"
+          }
+        },
+        {
+          "position": 6,
+          "type": "markdown",
+          "data": {
+            "markdown": "| Kode | Arti | Kapan Muncul |\n|------|------|----------------|\n| **201 Created** | Data baru berhasil dibuat | Setelah submit form yang berhasil menyimpan data baru (relevan mulai minggu 14) |\n| **204 No Content** | Berhasil, tapi tidak ada isi dikembalikan | Setelah aksi hapus data yang berhasil |\n| **401 Unauthorized** | Kamu belum login | Mencoba akses halaman admin tanpa login (relevan mulai minggu 15) |\n| **403 Forbidden** | Kamu login, tapi tidak punya izin | Mencoba akses halaman yang bukan levelmu |\n| **429 Too Many Requests** | Kamu mengirim request terlalu sering | Sering muncul di API publik yang membatasi jumlah request |"
+          }
+        }
+      ]
+    },
+    {
+      "position": 6,
+      "title": "Kode yang Boleh Dilihat vs Rahasia",
+      "description": "Membedakan client-side dan server-side programming, termasuk alur eksekusi dan alasan keamanan kode server.",
+      "blocks": [
+        {
+          "position": 1,
+          "type": "markdown",
+          "data": {
+            "markdown": "## Client-Side vs Server-Side Programming\n\n**Client-side programming:** kode yang dijalankan **di browser** pengguna.\n**Server-side programming:** kode yang dijalankan **di server**, sebelum hasilnya dikirim ke browser.\n\n| Aspek | Client-Side (Frontend) | Server-Side (Backend) |\n|-------|------------------------|------------------------|\n| Lokasi eksekusi | Di browser pengguna | Di server web |\n| Bahasa utama | HTML, CSS, JavaScript | PHP, Node.js, Python, Java |\n| Bisa dilihat user? | **YA** — lewat `Ctrl+U` atau Inspect | **TIDAK** — user cuma lihat output HTML |\n| Koneksi database | ❌ Tidak langsung (tidak aman) | ✅ Bisa (lewat kode backend) |\n| Fungsi utama | Tampilan, struktur, interaksi | Logika bisnis, keamanan, data |\n| Keamanan | Rendah (source terbuka) | Tinggi (kode tak terlihat) |"
+          }
+        },
+        {
+          "position": 2,
+          "type": "callout",
+          "data": {
+            "variant": "info",
+            "title": "Analogi: Pelayan vs Dapur",
+            "body": "**Client-side** = pelayan dan interior restoran — ramah, jelaskan menu (tampilan/UI), dekorasi meja, pencahayaan (desain visual). Semua ini **terlihat** pelanggan.\n\n**Server-side** = dapur dan resep rahasia koki — memotong, memasak, meracik bumbu (logika bisnis), resep rahasia yang tidak boleh bocor ke kompetitor (keamanan). Semua ini **tidak terlihat** pelanggan — mereka cuma lihat hasil masakan."
+          }
+        },
+        {
+          "position": 3,
+          "type": "practice",
+          "data": {
+            "instruction": "**Coba sekarang:**\n\n1. Buka `https://www.politap.ac.id`.\n2. Tekan `Ctrl+U` (atau klik kanan → **View Page Source**).\n3. Perhatikan: yang muncul adalah kode HTML — **bukan** kode PHP yang mungkin dipakai server untuk membuat halaman ini (kalaupun website itu pakai PHP di baliknya, kamu tidak akan pernah melihatnya lewat cara ini).\n4. Bandingkan `Ctrl+U` (View Page Source, menampilkan HTML ASLI dari server) dengan tab **Elements** di DevTools (menampilkan HTML SETELAH diproses JavaScript, bisa berbeda!)."
+          }
+        },
+        {
+          "position": 4,
+          "type": "code",
+          "data": {
+            "language": "html",
+            "code": "<!-- Kode ini bisa dilihat siapa saja -->\n<html>\n<body>\n  <h1>Profil Mahasiswa</h1>\n  <p>Nama: Budi Santoso</p>\n</body>\n</html>",
+            "runnable": false
+          }
+        },
+        {
+          "position": 5,
+          "type": "code",
+          "data": {
+            "language": "php",
+            "code": "<?php\n// Kode PHP ini dijalankan di SERVER\n// User TIDAK BISA melihat kode ini, sekeras apapun mereka coba Ctrl+U!\n$pdo = new PDO(\"mysql:host=localhost;dbname=db_politap\", \"root\", \"\");\n$stmt = $pdo->query(\"SELECT * FROM mahasiswa\");\nwhile ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {\n  echo \"<tr><td>\" . $row['nama'] . \"</td></tr>\";\n}\n?>",
+            "runnable": false
+          }
+        },
+        {
+          "position": 6,
+          "type": "callout",
+          "data": {
+            "variant": "tip",
+            "title": "Yang Sampai ke Browser",
+            "body": "Yang sampai ke browser dari kode PHP di atas **hanyalah** HTML hasil `echo`-nya (misalnya `<tr><td>Budi Santoso</td></tr>`) — variabel `$pdo`, query SQL, dan logika `while` selamanya tersembunyi di server."
+          }
+        }
+      ]
+    },
+    {
+      "position": 7,
+      "title": "Install dan Nyalakan Laragon",
+      "description": "Menyiapkan server lokal dengan Laragon, memahami Apache, PHP, MySQL, document root, dan phpMyAdmin.",
+      "blocks": [
+        {
+          "position": 1,
+          "type": "markdown",
+          "data": {
+            "markdown": "## Kenapa Kita Butuh \"Server\" di Laptop Sendiri?\n\nSemua yang kita lakukan tadi adalah **mengamati** server orang lain. Sekarang kita butuh server milik sendiri, supaya bisa **membuat** website sungguhan — termasuk nanti yang pakai PHP.\n\nDi dunia nyata, website di-hosting di server jarak jauh (AWS, Google Cloud, atau hosting murah seperti Niagahoster). Tapi untuk belajar dan mengembangkan, kita cukup pakai **localhost** — komputer kita sendiri yang berperan sebagai server.\n\n**localhost = komputer kamu sendiri yang berperan sebagai server.**\n\nKenapa tidak langsung belajar di server sungguhan (hosting berbayar)? Tiga alasan:\n1. **Biaya** — hosting berbayar butuh biaya bulanan, tidak masuk akal untuk latihan yang errornya wajar terjadi puluhan kali sehari\n2. **Kecepatan** — mengetes perubahan kode di localhost instan, sementara upload ke hosting jarak jauh butuh waktu\n3. **Keamanan** — kalau salah konfigurasi di localhost, cuma laptop sendiri yang kena, bukan website yang diakses publik"
+          }
+        },
+        {
+          "position": 2,
+          "type": "markdown",
+          "data": {
+            "markdown": "## Kenalan dengan Laragon\n\n**Laragon** adalah paket software (*local development environment*) yang membawa semua yang dibutuhkan untuk menjalankan website dinamis di komputer lokal, tanpa perlu internet atau hosting. Satu instalasi Laragon sudah membawa:\n\n| Komponen | Fungsi | Dalam Analogi Restoran |\n|----------|--------|--------------------------|\n| **Apache** | Web Server | Bangunan restoran + dapur |\n| **MySQL** | Database Server | Kulkas, gudang bahan baku |\n| **PHP** | Bahasa pemrograman server | Koki yang memasak |\n| **phpMyAdmin** | Interface web untuk kelola MySQL | Petugas gudang yang atur stok |\n\n> 📌 **Catatan:** phpMyAdmin dan MySQL baru benar-benar kita pakai mulai **minggu ke-12**. Untuk sekarang, cukup pastikan Laragon terpasang dan Apache+PHP bisa jalan."
+          }
+        },
+        {
+          "position": 3,
+          "type": "callout",
+          "data": {
+            "variant": "warning",
+            "title": "Catatan Kritis (Ingat Baik-baik!)",
+            "body": "- ✅ `http://localhost/...` = akses lewat Apache (PHP berjalan!)\n- ❌ `file:///D:/laragon/www/...` = akses langsung ke file (PHP TIDAK berjalan!)\n\nIni akan sangat penting mulai Bagian 8 dan seterusnya!"
+          }
+        },
+        {
+          "position": 4,
+          "type": "markdown",
+          "data": {
+            "markdown": "## Coba Sekarang: Install Laragon\n\nIkuti persis, langkah demi langkah:\n\n1. Buka browser → kunjungi `https://laragon.org/download/`\n2. Download **Laragon Full** (sudah termasuk Apache, MySQL, PHP, phpMyAdmin sekaligus)\n3. Buka file installer `.exe` → klik **Next**\n4. Saat diminta lokasi instalasi, pilih **`D:\\laragon`** (kalau drive D tidak tersedia di laptopmu, boleh `C:\\laragon`)\n5. Selesaikan instalasi → klik **Finish**\n6. Buka aplikasi **Laragon** — muncul jendela utama dengan tombol-tombol di sisi kanan\n7. Klik tombol besar **\"Start All\"** — Apache dan MySQL akan menyala (status berubah jadi hijau/aktif)\n8. Buka browser → ketik `http://localhost` → kalau muncul halaman selamat datang Laragon, instalasi **berhasil!**"
+          }
+        },
+        {
+          "position": 5,
+          "type": "image",
+          "data": {
+            "src": "/images/placeholder-laragon-start-all.png",
+            "alt": "Screenshot jendela utama Laragon setelah klik Start All — Apache dan MySQL berstatus aktif/hijau",
+            "caption": "Laragon dengan Apache dan MySQL aktif"
+          }
+        },
+        {
+          "position": 6,
+          "type": "image",
+          "data": {
+            "src": "/images/placeholder-laragon-welcome-page.png",
+            "alt": "Screenshot halaman selamat datang Laragon di browser saat mengakses http://localhost",
+            "caption": "Halaman welcome Laragon di browser"
+          }
+        },
+        {
+          "position": 7,
+          "type": "markdown",
+          "data": {
+            "markdown": "## Mengenal Antarmuka Laragon\n\n| Tombol/Menu | Fungsi |\n|-------------|--------|\n| **Start All** | Menyalakan semua service (Apache + MySQL) sekaligus |\n| **Stop All** | Mematikan semua service |\n| **Root** | Membuka folder `www` langsung di File Explorer — di sinilah semua proyek website kita disimpan |\n| **Menu (kanan atas, ikon hamburger) → phpMyAdmin** | Membuka phpMyAdmin di browser (dipakai mulai minggu 12) |\n| **www** (klik kanan di jendela Laragon) | Cara alternatif membuka folder proyek |\n| **Terminal** (klik kanan) | Membuka terminal langsung dari Laragon, sudah dikonfigurasi mengenali PHP/MySQL |"
+          }
+        },
+        {
+          "position": 8,
+          "type": "practice",
+          "data": {
+            "instruction": "**Coba sekarang:** klik tombol **Root**, lihat File Explorer terbuka langsung di `D:\\laragon\\www\\`. Ini akan jadi kebiasaan harianmu: buka Laragon → Start All → Root → mulai kerja."
+          }
+        },
+        {
+          "position": 9,
+          "type": "quiz",
+          "data": {
+            "title": "Cek Pemahaman: Laragon",
+            "instructions": "Pilih jawaban yang paling tepat.",
+            "activity_mode": "learning",
+            "pass_score": 70,
+            "questions": [
+              {
+                "position": 1,
+                "question_type": "choice",
+                "prompt": "Kalau proyekmu ada di `D:\\laragon\\www\\toko-kue-manis\\`, URL yang benar untuk mengaksesnya lewat Apache adalah...",
+                "points": 1,
+                "explanation": "Format URL untuk mengakses proyek di localhost adalah http://localhost/nama-folder/",
+                "options": [
+                  {"key": "a", "label": "D:\\laragon\\www\\toko-kue-manis\\", "is_correct": false},
+                  {"key": "b", "label": "http://localhost/toko-kue-manis/", "is_correct": true},
+                  {"key": "c", "label": "file:///D:/laragon/www/toko-kue-manis/", "is_correct": false},
+                  {"key": "d", "label": "localhost.exe/toko-kue-manis/", "is_correct": false}
+                ]
+              },
+              {
+                "position": 2,
+                "question_type": "choice",
+                "prompt": "Komponen Laragon yang berperan sebagai 'koki' dalam analogi restoran adalah...",
+                "points": 1,
+                "explanation": "PHP adalah bahasa pemrograman server yang memproses logika, seperti koki yang memasak.",
+                "options": [
+                  {"key": "a", "label": "Apache", "is_correct": false},
+                  {"key": "b", "label": "MySQL", "is_correct": false},
+                  {"key": "c", "label": "PHP", "is_correct": true},
+                  {"key": "d", "label": "phpMyAdmin", "is_correct": false}
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "position": 10,
+          "type": "callout",
+          "data": {
+            "variant": "tip",
+            "title": "Milestone 6 — Laragon Hidup",
+            "body": "Kalau kamu sudah melihat tampilan seperti dua gambar di atas, server lokalmu sudah menyala. Ini fondasi untuk SEMUA praktikum sisa semester — tanpa ini, tidak ada satu pun kode PHP yang bisa dites nanti."
+          }
+        }
+      ]
+    },
+    {
+      "position": 8,
+      "title": "Buktikan localhost vs file://",
+      "description": "Membuktikan perbedaan membuka file PHP melalui file:// dan http://localhost serta memahami peran web server dalam eksekusi PHP.",
+      "blocks": [
+        {
+          "position": 1,
+          "type": "markdown",
+          "data": {
+            "markdown": "## Buktikan Sendiri: localhost vs file://\n\nSekarang kita buktikan sendiri kenapa perbedaan `http://localhost/` dan `file:///` itu **sangat penting** — ini akan jadi dasar kebiasaan kalian sepanjang semester, terutama mulai minggu 11 saat proyek mulai pakai PHP.\n\n**Coba sekarang, ikuti persis:**\n\n1. Pastikan Laragon sudah **Start All** (Apache menyala).\n2. Buka VS Code, buat file baru: `D:\\laragon\\www\\dpw\\tes.txt`, isi dengan teks bebas \"Hello POLITAP\".\n3. **Akses lewat localhost:** buka browser, ketik `http://localhost/dpw/tes.txt` → teksnya muncul ✅\n4. **Akses langsung lewat file:** buka browser tab baru, ketik `file:///D:/laragon/www/dpw/tes.txt` → teksnya juga muncul ✅ (untuk file teks biasa, dua cara ini sama saja)"
+          }
+        },
+        {
+          "position": 2,
+          "type": "code",
+          "data": {
+            "language": "php",
+            "code": "<?php echo \"Tanggal hari ini: \" . date(\"d/m/Y\"); ?>",
+            "runnable": false
+          }
+        },
+        {
+          "position": 3,
+          "type": "markdown",
+          "data": {
+            "markdown": "5. Buat file PHP: `D:\\laragon\\www\\dpw\\tes.php`, isinya kode di atas.\n6. **Akses lewat localhost:** `http://localhost/dpw/tes.php` → muncul \"Tanggal hari ini: 24/08/2026\" ✅ (PHP-nya benar-benar dijalankan!)\n7. **Akses langsung lewat file:** `file:///D:/laragon/www/dpw/tes.php` → yang muncul adalah **kode PHP mentah**, `<?php echo ... ?>` tertulis apa adanya, tidak dieksekusi sama sekali ❌\n\n**Kesimpulan yang harus kamu ingat sampai akhir semester:** file `.php` **HARUS** diakses lewat `http://localhost/` supaya Apache bisa menjalankan PHP-nya. Buka lewat `file:///` (misalnya double-click file dari File Explorer) tidak akan pernah menjalankan kode PHP-nya — cuma menampilkan teksnya mentah-mentah."
+          }
+        },
+        {
+          "position": 4,
+          "type": "image",
+          "data": {
+            "src": "/images/placeholder-localhost-vs-file.png",
+            "alt": "Screenshot dua jendela browser berdampingan — kiri via http://localhost/dpw/tes.php menampilkan tanggal, kanan via file:/// menampilkan kode PHP mentah",
+            "caption": "Perbedaan hasil akses file PHP lewat localhost vs file://"
+          }
+        },
+        {
+          "position": 5,
+          "type": "markdown",
+          "data": {
+            "markdown": "## Kenapa Bisa Begitu? Penjelasan Teknis Singkat\n\nWaktu kamu buka `file:///...`, browser **langsung** membaca isi file dari hard disk-mu tanpa perantara apapun — Apache tidak dilibatkan sama sekali. Browser tidak tahu (dan tidak peduli) bahwa isi file itu ditulis dalam bahasa PHP; ia cuma menampilkan teksnya apa adanya, sama seperti membuka file `.txt`.\n\nSebaliknya, waktu kamu buka `http://localhost/...`, permintaanmu **lewat Apache dulu**. Apache melihat ekstensi filenya `.php`, lalu memanggil PHP interpreter untuk **menjalankan** kode itu — hasil eksekusinya (bukan kode aslinya) yang dikirim balik sebagai response HTML ke browser."
+          }
+        },
+        {
+          "position": 6,
+          "type": "markdown",
+          "data": {
+            "markdown": "| Aspek | `file:///` | `http://localhost/` |\n|-------|-----------|----------------------|\n| Menggunakan server? | ❌ Tidak | ✅ Ya (Apache) |\n| Bisa menjalankan PHP? | ❌ Tidak | ✅ Ya |\n| Tercatat di tab Network? | ❌ Tidak | ✅ Ya, dengan Status 200 |\n| Cocok untuk | File statis (HTML/CSS/JS) saat latihan super cepat | Proyek nyata, WAJIB begitu ada PHP |"
+          }
+        },
+        {
+          "position": 7,
+          "type": "quiz",
+          "data": {
+            "title": "Cek Pemahaman: localhost vs file://",
+            "instructions": "Pilih jawaban yang paling tepat.",
+            "activity_mode": "learning",
+            "pass_score": 70,
+            "questions": [
+              {
+                "position": 1,
+                "question_type": "choice",
+                "prompt": "Kalau kalian buka `kalkulator.php` dengan double-click dari File Explorer (lewat `file:///`), apa yang akan terjadi?",
+                "points": 1,
+                "explanation": "File PHP harus diakses lewat Apache (http://localhost/) agar PHP interpreter bisa menjalankannya. Lewat file:///, browser hanya menampilkan kode mentah.",
+                "options": [
+                  {"key": "a", "label": "Hasil perhitungan tampil normal", "is_correct": false},
+                  {"key": "b", "label": "Muncul kode PHP mentah apa adanya, tidak dieksekusi", "is_correct": true},
+                  {"key": "c", "label": "Browser menampilkan halaman error 404", "is_correct": false},
+                  {"key": "d", "label": "File otomatis terbuka di VS Code", "is_correct": false}
+                ]
+              },
+              {
+                "position": 2,
+                "question_type": "choice",
+                "prompt": "Kenapa `http://localhost/` bisa menjalankan PHP sementara `file:///` tidak?",
+                "points": 1,
+                "explanation": "http://localhost/ melewati Apache dulu, yang memanggil PHP interpreter sebelum hasil dikirim ke browser.",
+                "options": [
+                  {"key": "a", "label": "`file:///` cuma untuk gambar", "is_correct": false},
+                  {"key": "b", "label": "`http://localhost/` melewati Apache dulu, yang memanggil PHP interpreter sebelum hasil dikirim ke browser", "is_correct": true},
+                  {"key": "c", "label": "Sebenarnya keduanya sama saja", "is_correct": false},
+                  {"key": "d", "label": "PHP butuh koneksi internet", "is_correct": false}
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "position": 9,
+      "title": "Install dan Setting VS Code plus Emmet",
+      "description": "Menyiapkan editor, format-on-save, Emmet, Live Server, DevTools, dan workflow dasar untuk menulis halaman web.",
+      "blocks": [
+        {
+          "position": 1,
+          "type": "markdown",
+          "data": {
+            "markdown": "## Install VS Code dan Ekstensi Wajib\n\nVS Code (Visual Studio Code) adalah text editor gratis buatan Microsoft, saat ini menjadi editor paling populer di dunia untuk web development — bukan cuma karena gratis, tapi karena ekosistem ekstensinya sangat luas dan performanya ringan dibanding IDE yang lebih berat.\n\n**Coba sekarang:**\n\n1. Download dari `https://code.visualstudio.com/`, install dengan opsi default.\n2. Buka VS Code → klik ikon **Extensions** di sidebar kiri (atau `Ctrl+Shift+X`).\n3. Cari dan install 4 ekstensi berikut satu per satu:\n   - **Live Server** (Ritwick Dey) — auto-reload browser tiap file disimpan\n   - **Prettier** (Charles Chang / Prettier) — auto-format kode HTML/CSS/JS\n   - **Auto Rename Tag** (Jun Han) — rename tag pembuka otomatis rename tag penutup\n   - **Path Intellisense** — autocomplete path file saat menulis `src`/`href`"
+          }
+        },
+        {
+          "position": 2,
+          "type": "image",
+          "data": {
+            "src": "/images/placeholder-vscode-extensions.png",
+            "alt": "Screenshot panel Extensions VS Code menampilkan keempat ekstensi wajib sudah terinstal",
+            "caption": "Ekstensi wajib VS Code untuk web development"
+          }
+        },
+        {
+          "position": 3,
+          "type": "code",
+          "data": {
+            "language": "json",
+            "code": "{\n  \"editor.formatOnSave\": true,\n  \"editor.defaultFormatter\": \"esbenp.prettier-vscode\",\n  \"html.format.wrapLineLength\": 120\n}",
+            "runnable": false
+          }
+        },
+        {
+          "position": 4,
+          "type": "callout",
+          "data": {
+            "variant": "tip",
+            "title": "Konfigurasi Format-on-Save",
+            "body": "Sekarang setiap kamu `Ctrl+S`, kode otomatis rapi — tidak perlu manual atur indentasi lagi sepanjang semester. Ini terlihat sepele, tapi kebiasaan kode rapi sejak awal akan sangat membantu saat kalian nanti membaca ulang kode sendiri di minggu ke-10, atau saat dosen/teman membaca kode kalian untuk membantu debug."
+          }
+        },
+        {
+          "position": 5,
+          "type": "markdown",
+          "data": {
+            "markdown": "## Kenalan dengan Emmet (Sihir Cepat Nulis HTML)\n\nEmmet sudah **built-in** di VS Code, tidak perlu install apapun. Emmet mengubah singkatan jadi struktur HTML lengkap dalam satu tekan `Tab`.\n\n| Shortcut | Hasil setelah `Tab` |\n|----------|----------------------|\n| `!` | Dokumen HTML5 lengkap (skeleton) |\n| `h1` | `<h1></h1>` |\n| `.container` | `<div class=\"container\"></div>` |\n| `#header` | `<div id=\"header\"></div>` |\n| `ul>li*3` | `<ul><li></li><li></li><li></li></ul>` |\n| `nav>ul>li*5>a` | Struktur navbar lengkap! |\n| `.card>h3+p+button` | Skeleton kartu (card) lengkap |\n| `input:text` | `<input type=\"text\">` |\n| `input:email` | `<input type=\"email\">` |\n| `p{Teks contoh}` | `<p>Teks contoh</p>` (isi teks langsung) |\n| `.item$*3` | `<div class=\"item1\"></div><div class=\"item2\"></div><div class=\"item3\"></div>` (angka otomatis increment) |\n| `img[src alt]` | `<img src=\"\" alt=\"\">` (atribut langsung disiapkan) |"
+          }
+        },
+        {
+          "position": 6,
+          "type": "practice",
+          "data": {
+            "instruction": "**Coba sekarang:**\n\n1. Buat file `D:\\laragon\\www\\dpw\\emmet-demo.html`.\n2. Ketik `!` lalu tekan `Tab` — lihat skeleton HTML5 lengkap muncul otomatis.\n3. Di dalam `<body>`, ketik `.container>h1+p` lalu `Tab` — perhatikan struktur bersarang (nested) langsung jadi.\n4. Ketik `ul>li.item*5` lalu `Tab` — lihat 5 list item langsung muncul.\n5. Ketik `table>thead>tr>th*3+tbody>tr>td*3` lalu `Tab` — struktur tabel lengkap dalam sekali ketik.\n6. Ketik `.card$*3` lalu `Tab` — lihat 3 div dengan class `card1`, `card2`, `card3` otomatis muncul."
+          }
+        }
+      ]
+    },
+    {
+      "position": 10,
+      "title": "Project Kickoff: Bangun Rumah Proyek Semester",
+      "description": "Memulai proyek semester dengan membaca brief, memilih tema UMKM, membuat struktur folder, mengaktifkan Git, dan menyusun wireframe.",
+      "blocks": [
+        {
+          "position": 1,
+          "type": "markdown",
+          "data": {
+            "markdown": "## Langkah 10.1: Baca Project Brief\n\n**Coba sekarang:** buka dokumen **PROJECT_BRIEF.md** di repo materi ini. Baca seluruhnya (tidak panjang, sekitar 5 menit). Dokumen ini adalah **satu-satunya sumber kebenaran** tentang bentuk akhir proyek kalian dan target tiap minggu — akan terus dirujuk sepanjang semester, jadi tandai (bookmark) halaman ini supaya gampang dibuka lagi."
+          }
+        },
+        {
+          "position": 2,
+          "type": "markdown",
+          "data": {
+            "markdown": "## Langkah 10.2: Pilih Tema UMKM\n\nDari bagian \"Pilihan Tema untuk Tugas Mahasiswa\" di PROJECT_BRIEF.md, pilih **satu**:\n\n1. Kedai Kopi / Kafe\n2. Toko Kue & Roti\n3. Laundry / Jasa Cuci Kiloan\n4. Barbershop / Salon Kecantikan\n5. Toko Pakaian / Fashion Lokal\n6. Warung Makan / Kuliner Rumahan\n7. Toko Oleh-Oleh Khas Daerah\n8. Toko Elektronik / Aksesoris HP\n\nTips memilih tema: pilih usaha yang **kalian atau keluarga/teman kalian benar-benar kenal** (bukan sekadar ngarang), supaya nanti mengisi nama produk, harga, dan deskripsi terasa natural, bukan dikarang-karang di menit terakhir.\n\n**Coba sekarang:** tentukan nama proyek dalam format huruf kecil + tanda hubung, misalnya `roti-manis-kartika` atau `barbershop-jaya`.\n\nAturan penamaan folder proyek:\n- Hanya huruf kecil, angka, dan tanda hubung (`-`) — **tidak boleh spasi, huruf besar, atau karakter aneh** (`@`, `#`, `&`, dst)\n- Jangan terlalu panjang (maksimal sekitar 4-5 kata)\n- Nama ini akan jadi bagian dari URL proyekmu (`http://localhost/nama-ini/`) sepanjang semester"
+          }
+        },
+        {
+          "position": 3,
+          "type": "markdown",
+          "data": {
+            "markdown": "## Langkah 10.3: Buat Folder Proyek di `www` Laragon\n\n**Coba sekarang:**\n\n1. Buka Laragon → pastikan **Start All** sudah aktif.\n2. Klik tombol **Root** → File Explorer terbuka di `D:\\laragon\\www\\`.\n3. Buat folder baru dengan nama proyekmu, contoh: `D:\\laragon\\www\\roti-manis-kartika\\`.\n4. Buka folder itu di VS Code (**File → Open Folder**).\n5. Buat struktur folder awal:\n\n```\nroti-manis-kartika/\n├── index.html          ← akan diisi mulai minggu depan (W02)\n└── assets/\n    ├── css/\n    ├── js/\n    └── img/\n```\n\n6. Uji akses: buka browser, ketik `http://localhost/roti-manis-kartika/`. Karena `index.html` belum ada isinya, boleh muncul halaman kosong atau daftar folder — yang penting **tidak** muncul error \"This site can't be reached\"."
+          }
+        },
+        {
+          "position": 4,
+          "type": "image",
+          "data": {
+            "src": "/images/placeholder-vscode-folder-structure.png",
+            "alt": "Screenshot sidebar VS Code menampilkan struktur folder proyek awal (index.html + folder assets)",
+            "caption": "Struktur folder proyek awal"
+          }
+        },
+        {
+          "position": 5,
+          "type": "code",
+          "data": {
+            "language": "bash",
+            "code": "git init\ngit add .\ngit commit -m \"Inisialisasi proyek: struktur folder awal\"",
+            "runnable": false
+          }
+        },
+        {
+          "position": 6,
+          "type": "markdown",
+          "data": {
+            "markdown": "## Langkah 10.4: Inisialisasi Git\n\nGit adalah sistem version control yang menyimpan riwayat perubahan kode proyekmu — dipakai setiap kali kalian menyimpan progres sepanjang semester. Bayangkan Git seperti \"tombol simpan\" versi lanjutan: bukan cuma menyimpan keadaan terakhir file (seperti `Ctrl+S` biasa), tapi menyimpan **seluruh riwayat** perubahan, sehingga kalau suatu saat kalian merusak kode dan tidak tahu caranya kembali seperti semula, kalian bisa \"putar balik waktu\" ke commit sebelumnya.\n\n**Coba sekarang:**\n\n1. Di folder proyek, buka **Terminal** di VS Code (`` Ctrl+` `` atau menu Terminal → New Terminal).\n2. Jalankan perintah di atas.\n3. Kalau muncul pesan meminta identitas Git, jalankan dulu:\n\n```bash\ngit config --global user.name \"Nama Kamu\"\ngit config --global user.email \"email_kamu@example.com\"\n```\nlalu ulangi perintah `git commit` di atas."
+          }
+        },
+        {
+          "position": 7,
+          "type": "markdown",
+          "data": {
+            "markdown": "## Tiga Perintah Git yang Perlu Diingat Minggu Ini\n\n| Perintah | Artinya | Kapan Dipakai |\n|----------|---------|-----------------|\n| `git init` | \"Mulai catat riwayat perubahan folder ini\" | Sekali saja, di awal proyek (hari ini) |\n| `git add .` | \"Tandai semua file yang berubah untuk disimpan\" | Setiap kali sebelum commit |\n| `git commit -m \\\"pesan\\\"` | \"Simpan permanen perubahan yang ditandai, dengan catatan pesan ini\" | Setiap kali menyelesaikan progres berarti |"
+          }
+        },
+        {
+          "position": 8,
+          "type": "callout",
+          "data": {
+            "variant": "info",
+            "title": "Milestone 7 — Proyek Dimulai",
+            "body": "Folder proyek sudah ada, Git aktif, minimal 2 commit tercatat. Ini rumah yang akan kalian bangun 16 minggu ke depan — pondasinya sudah kuat!"
+          }
+        }
+      ]
+    },
+    {
+      "position": 11,
+      "title": "Penutup: Ringkasan, Diskusi, Quiz, dan Tugas",
+      "description": "Menguatkan konsep Week 1 melalui ringkasan, diskusi, mini challenge, quiz teori, dan tugas analisis teknologi web.",
+      "blocks": [
+        {
+          "position": 1,
+          "type": "markdown",
+          "data": {
+            "markdown": "## Ringkasan\n\nHari ini, mengalir dari Bagian 1 sampai 10, kita sudah:\n\n1. **Sepakati aturan main** — kehadiran, penilaian, dan alur PBL 16 minggu\n2. **Buktikan lewat DevTools** bahwa Internet ≠ Web ≠ Browser, dan satu halaman = banyak file\n3. **Kenali 3 jenis website** (statis, dinamis, interaktif) dan tebak sendiri dari contoh nyata\n4. **Bongkar arsitektur client-server** lewat analogi restoran, buktikan 7 langkah alurnya lewat DevTools\n5. **Kupas HTTP** — method GET/POST/PUT/DELETE (CRUD), status code 2xx-5xx\n6. **Bedakan client-side vs server-side** — kode yang boleh dilihat vs yang rahasia\n7. **Install & nyalakan Laragon** — server lokal pribadi, siap dipakai 15 minggu ke depan\n8. **Buktikan localhost vs file://** — kenapa PHP wajib diakses lewat `http://localhost/`\n9. **Install & setting VS Code + Emmet** — alat tempur ngoding sepanjang semester\n10. **Project Kickoff** — pilih tema UMKM, buat folder di `www`, `git init` dengan 2 commit, wireframe kasar\n\nSemua ini adalah **fondasi**. Minggu depan kita mulai menulis HTML sungguhan untuk proyek semester — dan setiap konsep hari ini akan terus dipakai berulang-ulang."
+          }
+        },
+        {
+          "position": 2,
+          "type": "markdown",
+          "data": {
+            "markdown": "## Kesalahan yang Sering Dilakukan\n\n### 1. Menganggap Internet = Web\n**Salah:** \"Internet lemot nih, web-nya gak bisa dibuka.\"\n**Benar:** Internet adalah jalannya, web adalah kendaraannya.\n\n### 2. Menganggap Semua Website Dibuat dengan HTML Saja\n**Salah:** \"Website kan cuma HTML doang, masa susah?\"\n**Benar:** Website modern memakai HTML + CSS + JavaScript + PHP + MySQL.\n\n### 3. Menganggap HTTP = HTTPS\n**Salah:** \"Sama aja kok HTTP sama HTTPS.\"\n**Benar:** HTTPS punya lapisan enkripsi (SSL/TLS) yang membuat data terkirim tidak bisa dibaca pihak ketiga.\n\n### 4. Menganggap PHP Berjalan di Browser\n**Salah:** \"Kode PHP-nya bisa dilihat kan lewat Inspect Element?\"\n**Benar:** Kode PHP **tidak pernah** sampai ke browser. Yang sampai hanya **output HTML**-nya.\n\n### 5. Mengakses File PHP Lewat `file:///`\n**Salah:** Membuka file PHP langsung dari File Explorer (double-click).\n**Benar:** File PHP **harus** dibuka lewat `http://localhost/` supaya Apache menjalankan PHP-nya.\n\n### 6. Lupa `git commit` Setelah Progres Penting\n**Salah:** Mengerjakan berjam-jam tanpa sekalipun commit.\n**Benar:** Biasakan commit setiap menyelesaikan satu bagian kecil yang berarti."
+          }
+        },
+        {
+          "position": 3,
+          "type": "markdown",
+          "data": {
+            "markdown": "## Best Practice\n\n1. Gunakan browser modern (Chrome, Edge, Firefox)\n2. Kuasai Chrome DevTools (`F12`) — ini senjata utama web developer\n3. Selalu akses proyek yang sudah pakai PHP lewat `http://localhost/`, jangan `file:///`\n4. Bedakan dengan jelas Internet, Web, dan Browser saat menjelaskan ke orang lain\n5. Pahami alur request-response — ini fondasi debugging ke depannya\n6. Jangan panik dengan error — 404, 500, 403 adalah \"teman\" developer\n7. Biasakan `git commit` setiap kali menyelesaikan progres, bukan cuma di akhir\n8. Jangan pernah taruh password/API key di kode client-side (HTML/CSS/JS)"
+          }
+        },
+        {
+          "position": 4,
+          "type": "practice",
+          "data": {
+            "instruction": "## Mini Challenge (15 menit)\n\n**Tugas:** Buktikan kamu memahami arsitektur client-server dengan caramu sendiri.\n\nBuat **diagram manual** (di kertas/buku, foto kalau perlu) yang menjelaskan alur: kamu mengetik `https://www.politap.ac.id` di browser → apa yang terjadi langkah demi langkah hingga halaman muncul.\n\nGunakan elemen berikut dalam diagrammu: Client (Browser), Internet, DNS, Server POLITAP, HTTP Request, HTTP Response, File HTML, Kode PHP (kalau ada), Database MySQL (kalau ada)."
+          }
+        },
+        {
+          "position": 5,
+          "type": "quiz",
+          "data": {
+            "title": "Quiz Teori Week 1",
+            "instructions": "Pilih jawaban yang paling tepat.",
+            "activity_mode": "graded",
+            "pass_score": 70,
+            "questions": [
+              {
+                "position": 1,
+                "question_type": "choice",
+                "prompt": "Manakah pernyataan yang PALING TEPAT tentang hubungan Internet dan Web?",
+                "points": 1,
+                "explanation": "Web adalah salah satu layanan yang berjalan di atas infrastruktur Internet.",
+                "options": [
+                  {"key": "a", "label": "Internet dan Web adalah dua hal yang sama", "is_correct": false},
+                  {"key": "b", "label": "Internet adalah layanan yang berjalan di atas Web", "is_correct": false},
+                  {"key": "c", "label": "Web adalah salah satu layanan yang berjalan di atas Internet", "is_correct": true},
+                  {"key": "d", "label": "Web tidak membutuhkan Internet", "is_correct": false}
+                ]
+              },
+              {
+                "position": 2,
+                "question_type": "choice",
+                "prompt": "Protokol yang digunakan browser dan server untuk berkomunikasi adalah...",
+                "points": 1,
+                "explanation": "HTTP (HyperText Transfer Protocol) adalah protokol standar untuk komunikasi web.",
+                "options": [
+                  {"key": "a", "label": "FTP", "is_correct": false},
+                  {"key": "b", "label": "SMTP", "is_correct": false},
+                  {"key": "c", "label": "HTTP", "is_correct": true},
+                  {"key": "d", "label": "TCP/IP", "is_correct": false}
+                ]
+              },
+              {
+                "position": 3,
+                "question_type": "choice",
+                "prompt": "Status code HTTP yang menunjukkan 'halaman tidak ditemukan' adalah...",
+                "points": 1,
+                "explanation": "404 Not Found berarti server tidak dapat menemukan file/halaman yang diminta.",
+                "options": [
+                  {"key": "a", "label": "200", "is_correct": false},
+                  {"key": "b", "label": "301", "is_correct": false},
+                  {"key": "c", "label": "404", "is_correct": true},
+                  {"key": "d", "label": "500", "is_correct": false}
+                ]
+              },
+              {
+                "position": 4,
+                "question_type": "choice",
+                "prompt": "Berikut ini yang BUKAN termasuk website statis adalah...",
+                "points": 1,
+                "explanation": "Portal berita yang update tiap hari adalah website dinamis karena kontennya berubah dari database.",
+                "options": [
+                  {"key": "a", "label": "Halaman profil perusahaan yang isinya tetap", "is_correct": false},
+                  {"key": "b", "label": "Landing page sederhana", "is_correct": false},
+                  {"key": "c", "label": "Portal berita yang update tiap hari", "is_correct": true},
+                  {"key": "d", "label": "Portofolio pribadi dengan HTML murni", "is_correct": false}
+                ]
+              },
+              {
+                "position": 5,
+                "question_type": "choice",
+                "prompt": "PHP termasuk dalam kategori...",
+                "points": 1,
+                "explanation": "PHP adalah bahasa server-side yang dijalankan di server, bukan di browser.",
+                "options": [
+                  {"key": "a", "label": "Client-side programming", "is_correct": false},
+                  {"key": "b", "label": "Server-side programming", "is_correct": true},
+                  {"key": "c", "label": "Database management", "is_correct": false},
+                  {"key": "d", "label": "Frontend framework", "is_correct": false}
+                ]
+              },
+              {
+                "position": 6,
+                "question_type": "choice",
+                "prompt": "Fungsi dari Laragon adalah...",
+                "points": 1,
+                "explanation": "Laragon adalah paket local development environment yang berisi Apache, MySQL, PHP untuk server lokal.",
+                "options": [
+                  {"key": "a", "label": "Text editor untuk menulis kode", "is_correct": false},
+                  {"key": "b", "label": "Paket yang berisi Apache, MySQL, PHP untuk server lokal", "is_correct": true},
+                  {"key": "c", "label": "Browser khusus developer", "is_correct": false},
+                  {"key": "d", "label": "Framework CSS", "is_correct": false}
+                ]
+              },
+              {
+                "position": 7,
+                "question_type": "choice",
+                "prompt": "Manakah URL yang BENAR untuk mengakses file PHP di localhost?",
+                "points": 1,
+                "explanation": "File PHP harus diakses lewat http://localhost/ agar Apache bisa menjalankan PHP interpreter.",
+                "options": [
+                  {"key": "a", "label": "file:///D:/laragon/www/index.php", "is_correct": false},
+                  {"key": "b", "label": "http://localhost/index.php", "is_correct": true},
+                  {"key": "c", "label": "D:\\laragon\\www\\index.php", "is_correct": false},
+                  {"key": "d", "label": "localhost.exe/index.php", "is_correct": false}
+                ]
+              },
+              {
+                "position": 8,
+                "question_type": "choice",
+                "prompt": "Database dalam arsitektur web berfungsi sebagai...",
+                "points": 1,
+                "explanation": "Database menyimpan data terstruktur yang bisa diakses oleh aplikasi web.",
+                "options": [
+                  {"key": "a", "label": "Tempat menyimpan file HTML", "is_correct": false},
+                  {"key": "b", "label": "Tempat menyimpan data terstruktur", "is_correct": true},
+                  {"key": "c", "label": "Web server", "is_correct": false},
+                  {"key": "d", "label": "Aplikasi browser", "is_correct": false}
+                ]
+              },
+              {
+                "position": 9,
+                "question_type": "choice",
+                "prompt": "HTTP method yang digunakan untuk mengirim data login username dan password adalah:",
+                "points": 1,
+                "explanation": "POST digunakan untuk mengirim data sensitif seperti login karena data tidak nempel di URL.",
+                "options": [
+                  {"key": "a", "label": "GET", "is_correct": false},
+                  {"key": "b", "label": "POST", "is_correct": true},
+                  {"key": "c", "label": "PUT", "is_correct": false},
+                  {"key": "d", "label": "DELETE", "is_correct": false}
+                ]
+              },
+              {
+                "position": 10,
+                "question_type": "choice",
+                "prompt": "Jika server mengalami error pada kode PHP-nya, status code yang muncul adalah...",
+                "points": 1,
+                "explanation": "500 Internal Server Error menandakan ada masalah di server (biasanya error di kode).",
+                "options": [
+                  {"key": "a", "label": "200 OK", "is_correct": false},
+                  {"key": "b", "label": "301 Redirect", "is_correct": false},
+                  {"key": "c", "label": "404 Not Found", "is_correct": false},
+                  {"key": "d", "label": "500 Internal Server Error", "is_correct": true}
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "position": 6,
+          "type": "assignment",
+          "data": {
+            "title": "Tugas 1: Analisis Teknologi & Arsitektur Website",
+            "instructions": "**Tujuan:** Memahami teknologi yang dipakai website populer dan menganalisis arsitektur client-server-nya secara mandiri.\n\n**Deskripsi:** Pilih **3 website** dari kategori berbeda (portal berita, e-commerce, media sosial, atau website kampus), lalu analisis mendalam pakai Chrome DevTools (F12 → Network tab).\n\n**Ketentuan:**\n1. Setiap website dianalisis via **Chrome DevTools (F12 → Network tab)**\n2. Screenshot tab Network untuk setiap website\n3. Analisis minimal mencakup:\n   - Jenis Website: Statis / Dinamis / Interaktif? Alasan?\n   - Jumlah Request: Berapa banyak file yang diminta browser?\n   - Total Ukuran: Berapa KB/MB total data yang di-download?\n   - Teknologi Client: HTML, CSS, JavaScript apa yang terlihat?\n   - Status Code: Apakah ada 200, 301, 404, 500?\n   - Alur Request-Response: Jelaskan langkah demi langkah\n\n**Format Pengumpulan:** File PDF (maksimal 5 halaman), dikumpulkan lewat platform LMS, deadline Jumat 23:59 WIB.",
+            "max_score": 100,
+            "deadline": null,
+            "submission_limit": 1,
+            "allowed_file_types": ["pdf"],
+            "is_bonus": false,
+            "required": true,
+            "rubric": "Ketepatan Analisis 40% (jenis website, alur komunikasi, status code benar); Kelengkapan Data 30% (screenshot Network tab, jumlah request, ukuran file); Penggunaan DevTools 20% (mampu mengidentifikasi komponen request/response); Kerapihan & Bahasa 10% (penulisan rapi, bahasa Indonesia baku)."
+          }
+        },
+        {
+          "position": 7,
+          "type": "callout",
+          "data": {
+            "variant": "info",
+            "title": "Progress Proyek Semester",
+            "body": "Sesuai milestone W01 di PROJECT_BRIEF.md, yang harus sudah dimiliki setelah pertemuan ini:\n\n1. ✅ Memahami gambaran besar proyek semester (sudah baca PROJECT_BRIEF.md)\n2. ✅ Membentuk kelompok (atau individu, sesuai kesepakatan kelas)\n3. ✅ Memilih **satu** tema UMKM dari 8 pilihan\n4. ✅ Laragon terinstal, Apache & MySQL berjalan (Start All)\n5. ✅ VS Code terinstal dengan 4 ekstensi wajib\n6. ✅ Folder proyek sudah dibuat di `D:/laragon/www/<nama-proyek>/`\n7. ✅ Repositori Git sudah di-`init`, minimal 2 commit\n8. ✅ Wireframe kasar halaman Beranda sudah digambar"
+          }
+        },
+        {
+          "position": 8,
+          "type": "callout",
+          "data": {
+            "variant": "tip",
+            "title": "Persiapan Pertemuan Berikutnya",
+            "body": "Untuk minggu depan (W02 — HTML5 Semantic Markup, Forms & Accessibility Basics):\n\n1. **Selesaikan Tugas Mandiri** minggu ini, kumpulkan tepat waktu\n2. **Pastikan Laragon & VS Code** berfungsi normal (Start All tanpa error)\n3. **Pastikan folder proyek** `D:\\laragon\\www\\<nama-proyek>\\` sudah dibuat sesuai tema UMKM pilihanmu\n4. **Baca referensi** HTML dasar di MDN Web Docs: https://developer.mozilla.org/en-US/docs/Web/HTML\n5. **Bawa foto/logo usaha** (file .jpg/.png, boleh placeholder) — dipakai untuk latihan tag `<img>` di halaman beranda proyek minggu depan\n6. **Bawa wireframe kasar** halaman beranda yang sudah dibuat"
+          }
+        }
+      ]
+    }
+  ]
+}
